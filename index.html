@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vật Lí 1 — Hệ Thống Kiểm Tra & Ôn Tập</title>
+  <title>Vật Lí Đại Cương 1 — Hệ Thống Thi Kết Thúc Học Phần (11 Chương)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,24 +17,6 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
-    }
-    .formula {
-      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
-      font-style: italic;
-      background: #f1f5f9;
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: #1e293b;
-      white-space: nowrap;
-    }
-    .formula-block {
-      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 12px;
-      color: #0f172a;
-      display: inline-block;
     }
     .option-card {
       transition: all 0.16s ease;
@@ -46,20 +31,11 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .vec {
-      display: inline-block;
-      position: relative;
-      font-style: italic;
+    .katex {
+      font-size: 1.05em;
     }
-    .vec::after {
-      content: "→";
-      position: absolute;
-      top: -0.58em;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.65em;
-      font-style: normal;
-      line-height: 1;
+    .formula-box .katex {
+      font-size: 1.08em;
     }
   </style>
 </head>
@@ -74,13 +50,13 @@
         </div>
         <div class="leading-tight">
           <div class="font-bold text-slate-900 text-sm sm:text-base">Vật Lí 1</div>
-          <div class="text-[11px] text-slate-500 hidden sm:block">Kiểm tra &amp; Ôn tập 7.0102.01</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">Ôn thi kết thúc học phần · 11 chương</div>
         </div>
       </button>
 
       <nav class="flex items-center gap-1 sm:gap-2">
         <button id="navHome" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-indigo-50 text-indigo-700">
-          Tạo đề
+          Bộ đề
         </button>
         <button id="navFormulas" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:bg-slate-100">
           Công thức
@@ -117,17 +93,18 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
-    <!-- VIEW 1: HOME / CONFIG -->
+    <!-- VIEW 1: HOME / PRESETS & CUSTOM BUILDER -->
     <section id="viewHome" class="fade-in space-y-6">
+      <!-- Hero Banner -->
       <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
         <div class="relative z-10 max-w-2xl">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium mb-3">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            25 câu hỏi chuẩn bám sát 5 chương tài liệu
+            Đầy đủ 11 chương · 66 câu hỏi · Trắc nghiệm, Đúng/Sai &amp; Trả lời ngắn
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hệ thống Kiểm tra Vật Lí 1</h1>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ôn Thi Kết Thúc Học Phần Vật Lí 1</h1>
           <p class="text-indigo-100 text-sm sm:text-base mt-2 leading-relaxed">
-            Chọn chế độ thi thử có bấm giờ hoặc luyện tập chấm ngay cùng nhận xét chi tiết của giảng viên để phát hiện và lấp đầy lỗ hổng kiến thức.
+            Bao phủ trọn bộ 5 phần Cơ học – Nhiệt học – Điện từ – Quang học sóng – Vật lí lượng tử theo chuẩn đại học năm nhất.
           </p>
         </div>
         <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/15 max-w-lg text-center sm:text-left">
@@ -146,11 +123,39 @@
         </div>
       </div>
 
-      <!-- Config Card -->
+      <!-- PRESET EXAM SETS -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+              Bộ đề thi kết thúc học phần có sẵn
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Chọn nhanh bộ đề chuẩn thi cuối kỳ theo từng chuyên đề hoặc theo dạng câu hỏi.</p>
+          </div>
+          <button id="btnStartWeak" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 transition flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span id="btnStartWeakLabel">Ôn câu từng sai</span>
+          </button>
+        </div>
+        <div id="presetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- CUSTOM QUIZ BUILDER -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+              Hoặc tự tạo đề theo ý muốn
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tùy chọn chương học, dạng câu hỏi (Trắc nghiệm / Đúng-Sai / Trả lời ngắn) và mức độ.</p>
+          </div>
+        </div>
+
         <!-- Mode Selection -->
         <div>
-          <label class="block text-sm font-bold text-slate-900 mb-3">1. Chọn chế độ kiểm tra</label>
+          <label class="block text-sm font-bold text-slate-900 mb-3">1. Chọn chế độ làm bài</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" data-mode="practice" class="mode-card text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition">
               <div class="flex items-center justify-between">
@@ -160,7 +165,7 @@
                 </span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Khuyên dùng</span>
               </div>
-              <p class="text-xs text-slate-600 mt-1.5">Xem ngay đáp án đúng/sai và phân tích bản chất từ giảng viên sau từng câu.</p>
+              <p class="text-xs text-slate-600 mt-1.5">Xem ngay đáp án đúng/sai và lời giải chi tiết sau mỗi câu hỏi.</p>
             </button>
 
             <button type="button" data-mode="exam" class="mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
@@ -169,30 +174,44 @@
                   <i data-lucide="timer" class="w-4 h-4 text-rose-600"></i>
                   Thi thử (Bấm giờ)
                 </span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Nghiêm túc</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Giống thi thật</span>
               </div>
-              <p class="text-xs text-slate-600 mt-1.5">Ẩn đáp án cho đến khi nộp bài, có đồng hồ đếm ngược (1 phút/câu) và đánh giá điểm.</p>
+              <p class="text-xs text-slate-600 mt-1.5">Ẩn đáp án cho đến khi nộp bài, có đồng hồ đếm ngược và phân tích điểm từng chương.</p>
             </button>
           </div>
         </div>
 
-        <!-- Chapter Filter -->
+        <!-- Chapter Filter (All 11 Chapters) -->
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <label class="text-sm font-bold text-slate-900">2. Phạm vi kiến thức</label>
-            <button id="btnToggleAllChapters" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">Chọn tất cả</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label class="text-sm font-bold text-slate-900">2. Phạm vi kiến thức (11 chương)</label>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnSelectPart12" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 transition">Cơ – Nhiệt (1–5)</button>
+              <button id="btnSelectPart345" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 transition">Điện – Quang – LT (6–11)</button>
+              <button id="btnToggleAllChapters" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[11px] font-semibold text-indigo-700 transition">Chọn tất cả</button>
+            </div>
           </div>
-          <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- Count & Difficulty -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+        <!-- Type, Count, Difficulty, Shuffle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 border-t border-slate-100">
           <div>
-            <label for="selectCount" class="block text-xs font-bold text-slate-700 mb-1.5">Số lượng câu hỏi</label>
+            <label for="selectType" class="block text-xs font-bold text-slate-700 mb-1.5">Dạng câu hỏi</label>
+            <select id="selectType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all" selected>Tất cả (TN + Đ/S + TLN)</option>
+              <option value="mcq">Chỉ Trắc nghiệm (4 lựa chọn)</option>
+              <option value="tf">Chỉ Đúng / Sai</option>
+              <option value="short">Chỉ Trả lời ngắn (Tính toán)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectCount" class="block text-xs font-bold text-slate-700 mb-1.5">Số lượng câu</label>
             <select id="selectCount" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="5">5 câu (Nhanh)</option>
-              <option value="10" selected>10 câu (Tiêu chuẩn)</option>
-              <option value="15">15 câu (Tổng hợp)</option>
+              <option value="10">10 câu (Cơ bản)</option>
+              <option value="15" selected>15 câu (Tiêu chuẩn)</option>
+              <option value="25">25 câu (Thi thử)</option>
               <option value="99">Toàn bộ câu khớp lọc</option>
             </select>
           </div>
@@ -200,31 +219,25 @@
             <label for="selectDifficulty" class="block text-xs font-bold text-slate-700 mb-1.5">Mức độ</label>
             <select id="selectDifficulty" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all" selected>Tất cả mức độ</option>
-              <option value="basic">Cơ bản (Bản chất &amp; khái niệm)</option>
-              <option value="applied">Vận dụng (Tính toán &amp; suy luận)</option>
+              <option value="basic">Cơ bản (Lý thuyết &amp; bản chất)</option>
+              <option value="applied">Vận dụng (Bài tập &amp; suy luận)</option>
             </select>
           </div>
           <div class="flex items-end">
             <label class="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer select-none">
               <input id="chkShuffle" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
-              <span class="text-sm font-medium text-slate-700">Xáo trộn câu &amp; đáp án</span>
+              <span class="text-sm font-medium text-slate-700">Xáo trộn đề</span>
             </label>
           </div>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- Start Button -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          <div id="matchingCountHint" class="text-xs text-slate-500">Đang có 25 câu hỏi khả dụng.</div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="btnStartWeak" type="button" class="hidden px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 transition flex items-center gap-2">
-              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-              <span id="btnStartWeakLabel">Ôn câu từng sai</span>
-            </button>
-            <button id="btnStartQuiz" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition flex items-center gap-2">
-              <i data-lucide="play" class="w-4 h-4"></i>
-              Bắt đầu làm bài
-            </button>
-          </div>
+          <div id="matchingCountHint" class="text-xs text-slate-500">Đang có 66 câu hỏi khả dụng.</div>
+          <button id="btnStartQuiz" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition flex items-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            Bắt đầu làm đề tùy chọn
+          </button>
         </div>
       </div>
     </section>
@@ -238,11 +251,12 @@
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="quizModeBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Luyện tập</span>
-              <span id="quizProgressText" class="text-sm font-bold text-slate-800">Câu 1 / 10</span>
+              <span id="quizTitleBadge" class="text-xs font-semibold text-slate-500 hidden sm:inline"></span>
+              <span id="quizProgressText" class="text-sm font-bold text-slate-800">Câu 1 / 15</span>
             </div>
-            <div class="w-36 sm:w-52 h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+            <div class="w-36 sm:w-56 h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
               <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%"></div>
             </div>
           </div>
@@ -251,7 +265,7 @@
         <div class="flex items-center gap-2 sm:gap-3">
           <div id="timerBox" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-mono text-sm font-bold border border-rose-200">
             <i data-lucide="clock" class="w-4 h-4"></i>
-            <span id="timerDisplay">10:00</span>
+            <span id="timerDisplay">15:00</span>
           </div>
           <button id="btnFlag" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
             <i data-lucide="flag" class="w-3.5 h-3.5"></i>
@@ -268,7 +282,10 @@
         <!-- Question Card -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="qChapterTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Chương 1</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="qChapterTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Chương 1</span>
+              <span id="qTypeTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700">Trắc nghiệm</span>
+            </div>
             <span id="qDiffTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700">Cơ bản</span>
           </div>
 
@@ -285,7 +302,7 @@
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
               Câu trước
             </button>
-            <span class="text-[11px] text-slate-400 hidden sm:inline">Phím tắt: 1-4 chọn đáp án, ← / → chuyển câu</span>
+            <span id="shortcutHint" class="text-[11px] text-slate-400 hidden sm:inline">Phím tắt: 1-4 chọn đáp án, ← / → chuyển câu</span>
             <button id="btnNextQ" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition flex items-center gap-1.5">
               <span>Câu tiếp</span>
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -297,12 +314,12 @@
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-800">Danh sách câu hỏi</h3>
-            <span id="answeredSummary" class="text-xs font-semibold text-slate-500">0/10 đã làm</span>
+            <span id="answeredSummary" class="text-xs font-semibold text-slate-500">0/15 đã làm</span>
           </div>
           <div id="paletteGrid" class="grid grid-cols-5 gap-2"></div>
           <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-500">
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đang xem</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Đã chọn</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Đã trả lời</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Chưa làm</div>
           </div>
@@ -316,7 +333,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
             <span id="resGradeBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 mb-2">Xuất sắc</span>
-            <h2 class="text-2xl font-extrabold text-slate-900">Kết quả kiểm tra</h2>
+            <h2 id="resHeading" class="text-2xl font-extrabold text-slate-900">Kết quả kiểm tra</h2>
             <p id="resComment" class="text-sm text-slate-600 mt-1"></p>
           </div>
           <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 shrink-0">
@@ -346,7 +363,7 @@
           </button>
           <button id="btnNewQuizFromRes" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition flex items-center gap-2">
             <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            Tạo đề mới
+            Quay về chọn bộ đề
           </button>
         </div>
       </div>
@@ -365,12 +382,12 @@
       </div>
     </section>
 
-    <!-- VIEW 4: FORMULA CHEAT SHEET -->
+    <!-- VIEW 4: FORMULA CHEAT SHEET (ALL 11 CHAPTERS) -->
     <section id="viewFormulas" class="hidden fade-in space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Kho công thức cốt lõi Vật Lí 1</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Tổng hợp chuẩn từ 5 chương trong slide bài giảng để tra cứu nhanh trước khi thi.</p>
+          <h2 class="text-xl font-extrabold text-slate-900">Kho công thức trọn bộ 11 chương Vật Lí 1</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Đầy đủ Cơ – Nhiệt – Điện từ – Quang học sóng – Lượng tử hiển thị chuẩn toán học.</p>
         </div>
         <input id="formulaSearch" type="text" placeholder="Tìm công thức, định luật..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
@@ -382,7 +399,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-extrabold text-slate-900">Lịch sử &amp; Tiến độ ôn tập</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Theo dõi các lần kiểm tra và danh sách câu hỏi bạn cần củng cố.</p>
+          <p class="text-sm text-slate-500 mt-0.5">Theo dõi các lần thi thử, điểm số và danh sách câu cần củng cố.</p>
         </div>
         <button id="btnClearHistory" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
           Xóa dữ liệu tiến độ
@@ -395,392 +412,846 @@
 
   <script>
     const CHAPTERS = [
-      { id: 1, short: 'Chương 1', name: 'Cơ học chất điểm', color: 'indigo' },
-      { id: 2, short: 'Chương 2', name: 'Cơ học vật rắn', color: 'violet' },
-      { id: 4, short: 'Chương 4', name: 'Thuyết ĐHPT & Khí lí tưởng', color: 'amber' },
-      { id: 5, short: 'Chương 5', name: 'Nguyên lí Nhiệt động lực học', color: 'rose' },
-      { id: 6, short: 'Chương 6', name: 'Trường tĩnh điện', color: 'sky' }
+      { id: 1, part: 1, short: 'Chương 1', name: 'Cơ học chất điểm' },
+      { id: 2, part: 1, short: 'Chương 2', name: 'Cơ học vật rắn' },
+      { id: 3, part: 1, short: 'Chương 3', name: 'Thuyết tương đối hẹp' },
+      { id: 4, part: 2, short: 'Chương 4', name: 'Thuyết ĐHPT & Khí lí tưởng' },
+      { id: 5, part: 2, short: 'Chương 5', name: 'Nguyên lí Nhiệt động lực học' },
+      { id: 6, part: 3, short: 'Chương 6', name: 'Trường tĩnh điện' },
+      { id: 7, part: 3, short: 'Chương 7', name: 'Từ trường & Cảm ứng điện từ' },
+      { id: 8, part: 3, short: 'Chương 8', name: 'Trường & Sóng điện từ' },
+      { id: 9, part: 4, short: 'Chương 9', name: 'Quang học sóng' },
+      { id: 10, part: 4, short: 'Chương 10', name: 'Bức xạ nhiệt & Lượng tử AS' },
+      { id: 11, part: 5, short: 'Chương 11', name: 'Cơ học lượng tử' }
     ];
 
+    // 66 VERIFIED QUESTIONS (6 per chapter: 3 MCQ + 2 True/False + 1 Short Answer)
     const QUESTION_BANK = [
-      // CHƯƠNG 1: CƠ HỌC CHẤT ĐIỂM
+      // ===================== CHƯƠNG 1: CƠ HỌC CHẤT ĐIỂM =====================
       {
-        id: 'c1_1', chapter: 1, difficulty: 'basic',
-        text: 'Một chiếc ô tô chạy với tốc độ không đổi 40 km/h đi qua một khúc cua hình cung tròn bán kính r. Kết luận nào sau đây là đúng?',
+        id: 'c1_1', chapter: 1, type: 'mcq', difficulty: 'basic',
+        text: 'Một chiếc ô tô chạy với tốc độ không đổi $40\\text{ km/h}$ đi qua một khúc cua hình cung tròn bán kính $r$. Kết luận nào sau đây là đúng?',
         options: [
-          'Gia tốc tiếp tuyến a_t = 0, nhưng gia tốc pháp tuyến a_n = v²/r ≠ 0 nên tổng hợp lực tác dụng lên xe khác 0.',
-          'Vì tốc độ không đổi nên vectơ gia tốc bằng 0 và tổng hợp lực tác dụng lên xe bằng 0.',
-          'Gia tốc tiếp tuyến a_t ≠ 0, còn gia tốc pháp tuyến a_n = 0.',
-          'Gia tốc của xe bằng 0 vì xe chuyển động tròn đều.'
+          'Gia tốc tiếp tuyến $a_t = 0$, nhưng gia tốc pháp tuyến $a_n = \\dfrac{v^2}{r} \\ne 0$ nên tổng hợp lực tác dụng lên xe khác $0$.',
+          'Vì tốc độ không đổi nên vectơ gia tốc bằng $0$ và tổng hợp lực tác dụng lên xe bằng $0$.',
+          'Gia tốc tiếp tuyến $a_t \\ne 0$, còn gia tốc pháp tuyến $a_n = 0$.',
+          'Gia tốc của xe bằng $0$ vì xe chuyển động tròn đều.'
         ],
         answer: 0,
-        explanation: 'Vận tốc là đại lượng vectơ. Khi vào cua, độ lớn v không đổi nên gia tốc tiếp tuyến a_t = dv/dt = 0, nhưng phương vận tốc liên tục đổi nên có gia tốc pháp tuyến (hướng tâm) a_n = v²/r ≠ 0. Theo định luật 2 Newton (∑F = ma), tổng hợp lực tác dụng lên xe bắt buộc khác 0.'
+        explanation: 'Vận tốc là vectơ. Độ lớn $v$ không đổi nên $a_t = \\dfrac{dv}{dt} = 0$, nhưng phương vận tốc đổi liên tục nên $a_n = \\dfrac{v^2}{r} \\ne 0$. Theo định luật 2 Newton $\\sum \\vec{F} = m\\vec{a}$, tổng hợp lực bắt buộc khác $0$.'
       },
       {
-        id: 'c1_2', chapter: 1, difficulty: 'basic',
-        text: 'Trong chuyển động ném xiên trong trường trọng lực (bỏ qua sức cản không khí), tầm xa được tính bằng công thức x_max = (v₀²·sin 2α)/g. Với cùng vận tốc đầu v₀, tầm xa đạt lớn nhất khi góc ném α bằng bao nhiêu?',
+        id: 'c1_2', chapter: 1, type: 'mcq', difficulty: 'applied',
+        text: 'Một vật khối lượng $m$ trượt xuống mặt phẳng nghiêng góc $\\theta$ có hệ số ma sát trượt $\\mu_k$. Biểu thức gia tốc của vật dọc theo mặt phẳng nghiêng là:',
         options: [
-          'α = 45°',
-          'α = 60°',
-          'α = 30°',
-          'α = 90°'
+          '$a = (\\sin\\theta - \\mu_k \\cos\\theta)g$',
+          '$a = (\\cos\\theta - \\mu_k \\sin\\theta)g$',
+          '$a = (\\sin\\theta + \\mu_k \\cos\\theta)g$',
+          '$a = g\\sin\\theta$'
         ],
         answer: 0,
-        explanation: 'Tầm xa x_max = (v₀²·sin 2α)/g đạt cực đại khi sin 2α = 1, tức 2α = 90° hay α = 45°. (Còn độ cao cực đại y_max = v₀²sin²α / (2g) đạt lớn nhất khi α = 90°).'
+        explanation: 'Chiếu lên phương vuông góc: $N = mg\\cos\\theta \\Rightarrow f_k = \\mu_k mg\\cos\\theta$. Chiếu dọc mặt nghiêng: $mg\\sin\\theta - f_k = ma \\Rightarrow a = (\\sin\\theta - \\mu_k \\cos\\theta)g$.'
       },
       {
-        id: 'c1_3', chapter: 1, difficulty: 'applied',
-        text: 'Một vật khối lượng m trượt xuống một mặt phẳng nghiêng góc θ so với phương ngang, hệ số ma sát trượt là μ_k. Biểu thức gia tốc của vật dọc theo mặt phẳng nghiêng là:',
+        id: 'c1_3', chapter: 1, type: 'mcq', difficulty: 'basic',
+        text: 'Trong hệ quy chiếu phi quán tính $O\'$ chuyển động tịnh tiến với gia tốc $\\vec{A} \\ne 0$ so với hệ quán tính $O$, lực quán tính tác dụng lên vật khối lượng $m$ là:',
         options: [
-          'a = (sin θ − μ_k·cos θ)·g',
-          'a = (cos θ − μ_k·sin θ)·g',
-          'a = (sin θ + μ_k·cos θ)·g',
-          'a = g·sin θ'
-        ],
-        answer: 0,
-        explanation: 'Chiếu định luật 2 Newton lên trục vuông góc mặt phẳng nghiêng: N = mg·cos θ ⇒ f_k = μ_k·mg·cos θ. Chiếu lên trục song song hướng xuống: mg·sin θ − f_k = ma ⇒ a = (sin θ − μ_k·cos θ)·g.'
-      },
-      {
-        id: 'c1_4', chapter: 1, difficulty: 'basic',
-        text: 'Xét một hệ quy chiếu phi quán tính O\' chuyển động tịnh tiến với gia tốc A ≠ 0 so với hệ quy chiếu quán tính O. Lực quán tính tác dụng lên vật khối lượng m trong hệ O\' có đặc điểm nào?',
-        options: [
-          'F_qt = −m·A, luôn ngược chiều với gia tốc của hệ quy chiếu và chỉ xuất hiện trong hệ phi quán tính.',
-          'F_qt = +m·A, luôn cùng chiều với gia tốc của hệ quy chiếu.',
+          '$\\vec{F}_{qt} = -m\\vec{A}$, luôn ngược chiều với gia tốc của hệ quy chiếu.',
+          '$\\vec{F}_{qt} = +m\\vec{A}$, luôn cùng chiều với gia tốc của hệ quy chiếu.',
           'Xuất hiện trong cả hệ quy chiếu quán tính và phi quán tính.',
-          'Có độ lớn tỉ lệ với vận tốc của hệ quy chiếu O\'.'
+          'Tỉ lệ thuận với vận tốc của hệ quy chiếu $O\'$.'
         ],
         answer: 0,
-        explanation: 'Từ quy tắc cộng gia tốc a\' = a − A ⇒ ma\' = F − mA. Số hạng F_qt = −mA là lực quán tính, luôn ngược chiều gia tốc A của hệ quy chiếu và chỉ xuất hiện khi khảo sát trong hệ phi quán tính.'
+        explanation: 'Từ $\\vec{a}\' = \\vec{a} - \\vec{A} \\Rightarrow m\\vec{a}\' = \\vec{F} - m\\vec{A}$. Số hạng $\\vec{F}_{qt} = -m\\vec{A}$ luôn ngược chiều gia tốc hệ quy chiếu và chỉ có trong hệ phi quán tính.'
       },
       {
-        id: 'c1_5', chapter: 1, difficulty: 'applied',
-        text: 'Một ngoại lực không đổi F tác dụng lên chất điểm đang chuyển động, hợp với vectơ dịch chuyển s một góc θ > 90°. Nếu đây là ngoại lực duy nhất sinh công, kết luận nào đúng?',
-        options: [
-          'Lực thực hiện công cản (A < 0) và làm động năng của chất điểm giảm.',
-          'Lực thực hiện công phát động (A > 0) và làm động năng tăng.',
-          'Công của lực bằng 0 và động năng không đổi.',
-          'Công luôn dương vì lực có độ lớn dương.'
-        ],
-        answer: 0,
-        explanation: 'A = F·s·cos θ. Khi θ > 90° thì cos θ < 0 ⇒ A < 0 (công cản). Theo định lí động năng: E_d2 − E_d1 = A < 0, do đó động năng giảm.'
+        id: 'c1_tf1', chapter: 1, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Nếu ngoại lực duy nhất tác dụng lên chất điểm hợp với vectơ dịch chuyển một góc $\\theta > 90^\\circ$ thì công của lực là công cản ($A < 0$) và làm động năng của chất điểm giảm."',
+        answer: true,
+        explanation: 'Đúng. Công $A = Fs\\cos\\theta < 0$ khi $\\theta > 90^\\circ$. Theo định lí động năng $E_{d2} - E_{d1} = A < 0$, động năng của chất điểm giảm.'
+      },
+      {
+        id: 'c1_tf2', chapter: 1, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Trong mặt phẳng $Oxy$, chất điểm có phương trình chuyển động $x = 5 - 10\\sin(2t)$ và $y = 4 + 10\\sin(2t)$ sẽ chuyển động trên một quỹ đạo hình tròn."',
+        answer: false,
+        explanation: 'Sai. Cộng hai phương trình lại ta khử được $\\sin(2t)$: $x + y = 9$. Đây là phương trình đường thẳng (đoạn thẳng), không phải đường tròn.'
+      },
+      {
+        id: 'c1_short', chapter: 1, type: 'short', difficulty: 'applied',
+        text: 'Một vật được ném xiên từ mặt đất với vận tốc đầu $v_0 = 20\\text{ m/s}$ theo góc ném $\\alpha = 45^\\circ$ so với phương ngang (bỏ qua sức cản, lấy $g = 10\\text{ m/s}^2$). Tính tầm xa cực đại $x_{\\max}$ của vật.',
+        expectedNumber: 40, tolerance: 0.5, unit: 'm', displayAnswer: '$40\\text{ m}$',
+        explanation: 'Áp dụng công thức tầm xa $x_{\\max} = \\dfrac{v_0^2 \\sin 2\\alpha}{g} = \\dfrac{20^2 \\cdot \\sin 90^\\circ}{10} = \\dfrac{400}{10} = 40\\text{ m}$.'
       },
 
-      // CHƯƠNG 2: CƠ HỌC VẬT RẮN
+      // ===================== CHƯƠNG 2: CƠ HỌC VẬT RẮN =====================
       {
-        id: 'c2_1', chapter: 2, difficulty: 'basic',
-        text: 'Phương trình cơ bản của chuyển động quay của vật rắn quanh một trục cố định Δ là biểu thức nào sau đây?',
+        id: 'c2_1', chapter: 2, type: 'mcq', difficulty: 'basic',
+        text: 'Phương trình cơ bản của chuyển động quay của vật rắn quanh một trục cố định $\\Delta$ là:',
         options: [
-          'M_Δ = I·β (với M_Δ là momen ngoại lực đối với trục, I là momen quán tính, β là gia tốc góc)',
-          'M_Δ = m·β',
-          'M_Δ = I·ω',
-          'F = I·a_t'
+          '$\\vec{M}_\\Delta = I\\vec{\\beta}$',
+          '$\\vec{M}_\\Delta = m\\vec{\\beta}$',
+          '$\\vec{M}_\\Delta = I\\vec{\\omega}$',
+          '$\\vec{F} = I\\vec{a}_t$'
         ],
         answer: 0,
-        explanation: 'Trong chuyển động quay quanh trục cố định, momen lực M_Δ đóng vai trò như lực F, momen quán tính I = ∑m_i·r_i² đóng vai trò như khối lượng m, và gia tốc góc β tương ứng với gia tốc a: M_Δ = I·β.'
+        explanation: 'Gia tốc góc $\\vec{\\beta}$ tỉ lệ thuận với momen ngoại lực $\\vec{M}_\\Delta$ và tỉ lệ nghịch với momen quán tính $I$: $\\vec{M}_\\Delta = I\\vec{\\beta}$.'
       },
       {
-        id: 'c2_2', chapter: 2, difficulty: 'applied',
-        text: 'Biết momen quán tính của thanh đồng chất dài l, khối lượng m đối với trục đi qua khối tâm và vuông góc với thanh là I_CM = (1/12)ml². Áp dụng định lí Huyghens–Steiner, momen quán tính đối với trục song song đi qua một đầu thanh là:',
-        options: [
-          'I = (1/3)ml²',
-          'I = (1/4)ml²',
-          'I = (7/12)ml²',
-          'I = (1/2)ml²'
-        ],
-        answer: 0,
-        explanation: 'Khoảng cách giữa hai trục song song là d = l/2. Theo định lí Huyghens–Steiner: I = I_CM + m·d² = (1/12)ml² + m(l/2)² = (1/12 + 3/12)ml² = (1/3)ml².'
-      },
-      {
-        id: 'c2_3', chapter: 2, difficulty: 'basic',
-        text: 'Một vật rắn khối lượng m, momen quán tính đối với trục qua khối tâm là I_CM đang lăn không trượt trên mặt phẳng với vận tốc khối tâm v_CM và vận tốc góc ω. Động năng toàn phần của vật là:',
-        options: [
-          'E_d = (1/2)m·v_CM² + (1/2)I_CM·ω²',
-          'E_d = (1/2)I_CM·ω²',
-          'E_d = (1/2)m·v_CM²',
-          'E_d = I_CM·ω² + m·v_CM²'
-        ],
-        answer: 0,
-        explanation: 'Chuyển động lăn không trượt là sự kết hợp của chuyển động tịnh tiến khối tâm và chuyển động quay quanh khối tâm, nên động năng bằng tổng động năng tịnh tiến (1/2)mv_CM² và động năng quay (1/2)I_CM·ω².'
-      },
-      {
-        id: 'c2_4', chapter: 2, difficulty: 'applied',
-        text: 'Thả đồng thời 3 vật đồng chất cùng khối lượng M, cùng bán kính R lăn không trượt từ đỉnh một mặt phẳng nghiêng: quả cầu đặc (I = 2/5 MR²), trụ đặc (I = 1/2 MR²) và vành tròn mỏng (I = MR²). Vật nào tới chân dốc đầu tiên?',
+        id: 'c2_2', chapter: 2, type: 'mcq', difficulty: 'applied',
+        text: 'Thả đồng thời 3 vật đồng chất cùng khối lượng $M$, cùng bán kính $R$ lăn không trượt từ đỉnh mặt phẳng nghiêng: quả cầu đặc ($I = \\dfrac{2}{5}MR^2$), trụ đặc ($I = \\dfrac{1}{2}MR^2$) và vành tròn mỏng ($I = MR^2$). Vật nào xuống chân dốc đầu tiên?',
         options: [
           'Quả cầu đặc tới đầu tiên, vành tròn mỏng tới sau cùng.',
           'Vành tròn mỏng tới đầu tiên, quả cầu đặc tới sau cùng.',
-          'Cả ba vật tới chân dốc cùng một lúc vì có cùng khối lượng M.',
+          'Cả ba vật tới chân dốc cùng lúc vì cùng khối lượng $M$.',
           'Trụ đặc tới đầu tiên.'
         ],
         answer: 0,
-        explanation: 'Gia tốc khối tâm khi lăn không trượt là a_CM = (g·sin θ) / (1 + I/(MR²)). Quả cầu đặc có tỉ số I/(MR²) = 2/5 nhỏ nhất nên tốn ít thế năng cho việc quay nhất, chuyển nhiều năng lượng thành tịnh tiến nhất ⇒ gia tốc lớn nhất và về đích đầu tiên.'
+        explanation: 'Gia tốc lăn không trượt $a_{CM} = \\dfrac{g\\sin\\theta}{1 + \\frac{I}{MR^2}}$. Quả cầu đặc có hệ số $\\dfrac{2}{5}$ nhỏ nhất nên gia tốc lớn nhất và về đích trước tiên.'
       },
       {
-        id: 'c2_5', chapter: 2, difficulty: 'basic',
-        text: 'Theo định lí momen động lượng đối với một trục cố định (dL_Δ/dt = M_Δ), khi nào momen động lượng L_Δ = I·ω của hệ được bảo toàn?',
+        id: 'c2_3', chapter: 2, type: 'mcq', difficulty: 'basic',
+        text: 'Động năng toàn phần của một vật rắn khối lượng $m$, momen quán tính khối tâm $I_{CM}$ đang lăn không trượt với vận tốc khối tâm $v_{CM}$ và vận tốc góc $\\omega$ là:',
         options: [
-          'Khi tổng momen ngoại lực đối với trục quay bằng 0 (M_Δ = 0).',
-          'Khi tổng ngoại lực bằng 0 và vận tốc góc luôn bằng 0.',
-          'Khi momen quán tính I không đổi theo thời gian.',
-          'Khi vật chỉ có chuyển động tịnh tiến.'
+          '$E_d = \\dfrac{1}{2}mv_{CM}^2 + \\dfrac{1}{2}I_{CM}\\omega^2$',
+          '$E_d = \\dfrac{1}{2}I_{CM}\\omega^2$',
+          '$E_d = \\dfrac{1}{2}mv_{CM}^2$',
+          '$E_d = I_{CM}\\omega^2 + mv_{CM}^2$'
         ],
         answer: 0,
-        explanation: 'Từ dL_Δ/dt = M_Δ, nếu M_Δ = 0 thì L_Δ = I·ω = const. Nhờ đó, nếu nội lực làm thay đổi sự phân bố khối lượng (I thay đổi), vận tốc góc ω sẽ tự điều chỉnh ngược lại để tích I·ω không đổi.'
-      },
-
-      // CHƯƠNG 4: THUYẾT ĐỘNG HỌC PHÂN TỬ - KHÍ LÍ TƯỞNG
-      {
-        id: 'c4_1', chapter: 4, difficulty: 'basic',
-        text: 'Theo thuyết động học phân tử, công thức cơ bản liên hệ áp suất p của khối khí lí tưởng với mật độ phân tử n₀ và động năng tịnh tiến trung bình E_dtt của một phân tử là:',
-        options: [
-          'p = (2/3)·n₀·E_dtt',
-          'p = (3/2)·n₀·E_dtt',
-          'p = (1/3)·n₀·E_dtt',
-          'p = n₀·E_dtt'
-        ],
-        answer: 0,
-        explanation: 'Từ phân tích va chạm đàn hồi của phân tử lên thành bình: p = (1/3)n₀·m·v²_tb = (2/3)n₀·(m·v²_tb / 2) = (2/3)n₀·E_dtt.'
+        explanation: 'Chuyển động lăn không trượt là tổng hợp của chuyển động tịnh tiến khối tâm và chuyển động quay quanh khối tâm nên $E_d = \\dfrac{1}{2}mv_{CM}^2 + \\dfrac{1}{2}I_{CM}\\omega^2$.'
       },
       {
-        id: 'c4_2', chapter: 4, difficulty: 'basic',
-        text: 'Trong tài liệu Chương 4, số bậc tự do i của các phân tử khí lí tưởng 1 nguyên tử (như He), 2 nguyên tử (như O₂) và 3 nguyên tử trở lên (như NH₃, CO₂) lần lượt là:',
-        options: [
-          'i = 3; i = 5; i = 6',
-          'i = 1; i = 2; i = 3',
-          'i = 3; i = 4; i = 5',
-          'i = 2; i = 4; i = 6'
-        ],
-        answer: 0,
-        explanation: 'Phân tử 1 nguyên tử chỉ tịnh tiến theo 3 trục (i = 3); phân tử 2 nguyên tử thêm 2 bậc quay (i = 5); phân tử từ 3 nguyên tử trở lên (theo bảng trong slide Chương 4) có 3 bậc tịnh tiến + 3 bậc quay (i = 6).'
+        id: 'c2_tf1', chapter: 2, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Khi một vận động viên trượt băng đang xoay tròn thu sát hai tay vào người (bỏ qua ma sát), momen quán tính $I$ giảm nên tốc độ góc $\\omega$ tăng lên do bảo toàn momen động lượng."',
+        answer: true,
+        explanation: 'Đúng. Vì tổng momen ngoại lực đối với trục quay bằng $0$, $L_\\Delta = I\\omega = \\text{const}$. Khi thu tay, $I$ giảm nên $\\omega$ tăng lên.'
       },
       {
-        id: 'c4_3', chapter: 4, difficulty: 'basic',
-        text: 'Theo định luật phân đều động năng cho các bậc tự do của Maxwell, động năng trung bình ứng với MỘT bậc tự do của một phân tử khí ở nhiệt độ tuyệt đối T bằng:',
-        options: [
-          '(1/2)·k_B·T',
-          '(3/2)·k_B·T',
-          'k_B·T',
-          '(1/2)·R·T'
-        ],
-        answer: 0,
-        explanation: 'Maxwell chứng minh động năng trung bình của phân tử phân đều cho các bậc tự do, mỗi bậc tự do nhận đúng (1/2)k_B·T (với k_B = 1,38×10⁻²³ J/K là hằng số Boltzmann).'
+        id: 'c2_tf2', chapter: 2, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Theo định lí Huyghens–Steiner, momen quán tính của vật rắn đối với trục đi qua khối tâm luôn LỚN HƠN momen quán tính đối với mọi trục song song khác."',
+        answer: false,
+        explanation: 'Sai. Công thức $I = I_{CM} + md^2$ với $md^2 \\ge 0$ cho thấy $I_{CM}$ luôn là giá trị NHỎ NHẤT trong số mọi trục quay song song.'
       },
       {
-        id: 'c4_4', chapter: 4, difficulty: 'applied',
-        text: 'Một khối khí lí tưởng gồm 2 mol khí O₂ (phân tử 2 nguyên tử, i = 5) ở nhiệt độ tuyệt đối T. Nội năng U của khối khí này là:',
-        options: [
-          'U = 5RT',
-          'U = 3RT',
-          'U = (5/2)RT',
-          'U = 6RT'
-        ],
-        answer: 0,
-        explanation: 'Nội năng khí lí tưởng là tổng động năng các phân tử: U = (m/M)·(i/2)·RT. Với số mol n = m/M = 2 và i = 5, ta có U = 2·(5/2)RT = 5RT.'
-      },
-      {
-        id: 'c4_5', chapter: 4, difficulty: 'basic',
-        text: 'Phát biểu nào sau đây KHÔNG đúng với mô hình khí lí tưởng trong Thuyết động học phân tử?',
-        options: [
-          'Các phân tử khí luôn tương tác hút/đẩy mạnh với nhau ở mọi khoảng cách.',
-          'Kích thước của các phân tử rất nhỏ so với khoảng cách giữa chúng.',
-          'Các phân tử chuyển động hỗn loạn không ngừng và va chạm đàn hồi.',
-          'Nhiệt độ tuyệt đối tỉ lệ với động năng phân tử trung bình.'
-        ],
-        answer: 0,
-        explanation: 'Trong mô hình khí lí tưởng, các phân tử không tương tác với nhau trừ lúc va chạm, do đó thế năng tương tác phân tử bằng 0 và nội năng chỉ còn là tổng động năng của các phân tử.'
+        id: 'c2_short', chapter: 2, type: 'short', difficulty: 'applied',
+        text: 'Một thanh đồng chất dài $l = 3\\text{ m}$, khối lượng $m = 4\\text{ kg}$. Tính momen quán tính của thanh đối với trục vuông góc đi qua một đầu thanh (biết $I_{CM} = \\dfrac{1}{12}ml^2$).',
+        expectedNumber: 12, tolerance: 0.1, unit: 'kg·m²', displayAnswer: '$12\\text{ kg}\\cdot\\text{m}^2$',
+        explanation: 'Áp dụng định lí Huyghens–Steiner: $I = I_{CM} + m\\left(\\dfrac{l}{2}\\right)^2 = \\dfrac{1}{3}ml^2 = \\dfrac{1}{3}\\cdot 4 \\cdot 3^2 = 12\\text{ kg}\\cdot\\text{m}^2$.'
       },
 
-      // CHƯƠNG 5: CÁC NGUYÊN LÍ NHIỆT ĐỘNG LỰC HỌC
+      // ===================== CHƯƠNG 3: THUYẾT TƯƠNG ĐỐI HẸP EINSTEIN =====================
       {
-        id: 'c5_1', chapter: 5, difficulty: 'basic',
-        text: 'Trong nhiệt động lực học, cặp đại lượng nào sau đây đều là HÀM TRẠNG THÁI (độ biến thiên chỉ phụ thuộc trạng thái đầu và cuối, không phụ thuộc cách thức biến đổi)?',
+        id: 'c3_1', chapter: 3, type: 'mcq', difficulty: 'basic',
+        text: 'Nội dung nào sau đây là một trong hai tiên đề của Thuyết tương đối hẹp Einstein?',
         options: [
-          'Nội năng (U) và Entropy (S)',
-          'Công (A) và Nhiệt lượng (Q)',
-          'Nội năng (U) và Công (A)',
-          'Nhiệt lượng (Q) và Entropy (S)'
+          'Vận tốc ánh sáng trong chân không $c$ có giá trị như nhau trong mọi hệ quy chiếu quán tính, không phụ thuộc vận tốc nguồn sáng.',
+          'Thời gian trôi qua là tuyệt đối và giống hệt nhau trong mọi hệ quy chiếu.',
+          'Không có vật nào có thể chuyển động nhanh hơn vận tốc âm thanh.',
+          'Khối lượng của vật không thay đổi khi vận tốc tiến gần tới $c$.'
         ],
         answer: 0,
-        explanation: 'Nội năng U và Entropy S là hàm trạng thái (trong một chu trình kín, ΔU = 0 và ΔS = 0). Ngược lại, công A và nhiệt lượng Q phụ thuộc vào đường đi trên đồ thị p–V nên là hàm quá trình.'
+        explanation: 'Hai tiên đề Einstein gồm: (1) Nguyên lí tương đối (mọi định luật vật lí như nhau trong mọi hệ quy chiếu quán tính) và (2) Nguyên lí bất biến của vận tốc ánh sáng $c$ trong chân không.'
       },
       {
-        id: 'c5_2', chapter: 5, difficulty: 'applied',
-        text: 'Một khối khí lí tưởng thực hiện quá trình giãn nở ĐẲNG NHIỆT (T = const). Theo Nguyên lí I nhiệt động lực học (ΔU = A + Q), kết luận nào đúng?',
+        id: 'c3_2', chapter: 3, type: 'mcq', difficulty: 'applied',
+        text: 'Một hạt có khối lượng nghỉ $m_0$ chuyển động với vận tốc $v = 0{,}6c$. Khối lượng tương đối tính $m$ của hạt bằng bao nhiêu lần $m_0$?',
         options: [
-          'ΔU = 0; nhiệt lượng khối khí nhận vào chuyển hoàn toàn thành công mà khí sinh ra (Q = −A = A\').',
-          'Q = 0; công sinh ra lấy từ độ giảm nội năng.',
-          'A = 0; toàn bộ nhiệt lượng làm tăng nội năng.',
-          'Nội năng tăng tỉ lệ thuận với thể tích V.'
+          '$1{,}25\\,m_0$',
+          '$0{,}8\\,m_0$',
+          '$1{,}67\\,m_0$',
+          '$2{,}0\\,m_0$'
         ],
         answer: 0,
-        explanation: 'Với khí lí tưởng, U = (m/M)(i/2)RT chỉ phụ thuộc T. Khi T = const thì ΔU = 0 ⇒ A + Q = 0 ⇒ Q = −A = A\'. Toàn bộ nhiệt nhận được dùng để sinh công giãn nở.'
+        explanation: 'Ta có $m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}} = \\dfrac{m_0}{\\sqrt{1 - 0{,}36}} = \\dfrac{m_0}{0{,}8} = 1{,}25\\,m_0$.'
       },
       {
-        id: 'c5_3', chapter: 5, difficulty: 'basic',
-        text: 'Trong quá trình ĐOẠN NHIỆT thuận nghịch (Q = 0) của khí lí tưởng, phương trình liên hệ p–V và độ biến thiên Entropy ΔS là:',
+        id: 'c3_3', chapter: 3, type: 'mcq', difficulty: 'basic',
+        text: 'Hệ thức liên hệ giữa năng lượng toàn phần $E$, động năng $E_d$ và năng lượng nghỉ $E_0 = m_0 c^2$ của một hạt tương đối tính là:',
         options: [
-          'p·V^γ = const (với γ = C_p/C_V = (i+2)/i) và ΔS = 0 (đẳng entropy).',
-          'p·V = const và ΔS > 0.',
-          'p/T = const và ΔS = 0.',
-          'p·V^γ = const và ΔS < 0.'
+          '$E = E_0 + E_d = mc^2 \\Rightarrow E_d = (m - m_0)c^2$',
+          '$E_d = \\dfrac{1}{2}m_0 c^2$',
+          '$E = m_0 v^2$',
+          '$E_d = mc^2 + m_0 c^2$'
         ],
         answer: 0,
-        explanation: 'Quá trình đoạn nhiệt không trao đổi nhiệt (δQ = 0) nên tuân theo phương trình Poisson p·V^γ = const. Vì thuận nghịch và δQ = 0 nên dS = δQ/T = 0 ⇒ ΔS = 0 (còn gọi là quá trình đẳng entropy).'
+        explanation: 'Năng lượng toàn phần $E = mc^2$ bằng tổng năng lượng nghỉ $E_0 = m_0 c^2$ và động năng $E_d$, suy ra $E_d = (m - m_0)c^2$.'
       },
       {
-        id: 'c5_4', chapter: 5, difficulty: 'basic',
-        text: 'Nguyên lí tăng Entropy khẳng định điều gì về động cơ vĩnh cửu loại II (động cơ hoạt động tuần hoàn, sinh công chỉ bằng cách lấy nhiệt từ MỘT nguồn nhiệt duy nhất)?',
-        options: [
-          'Không tồn tại; muốn tạo động cơ nhiệt sinh công phải có ít nhất 2 nguồn nhiệt (nguồn nóng và nguồn lạnh).',
-          'Có thể tồn tại nếu loại bỏ hoàn toàn lực ma sát.',
-          'Tồn tại miễn là tuân thủ định luật bảo toàn năng lượng (Nguyên lí I).',
-          'Chỉ tồn tại khi tác nhân là khí lí tưởng đơn nguyên tử.'
-        ],
-        answer: 0,
-        explanation: 'Với 1 nguồn nhiệt T, sau 1 chu trình ΔS_tác nhân = 0 nên ΔS_hệ = −Q/T ≥ 0 ⇒ Q ≤ 0. Kết hợp ΔU = A + Q = 0 ⇒ công sinh ra A\' = −A = Q ≤ 0. Do đó không thể sinh công dương chỉ từ 1 nguồn nhiệt.'
+        id: 'c3_tf1', chapter: 3, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Một thanh thước chuyển động dọc theo chiều dài của nó với vận tốc gần bằng $c$ sẽ được người quan sát đứng yên đo thấy NGẮN HƠN chiều dài riêng $l_0$ của nó."',
+        answer: true,
+        explanation: 'Đúng. Hiện tượng co độ dài Lorentz: $l = l_0\\sqrt{1 - \\dfrac{v^2}{c^2}} < l_0$.'
       },
       {
-        id: 'c5_5', chapter: 5, difficulty: 'applied',
-        text: 'Một động cơ nhiệt chạy theo chu trình Carnot thuận nghịch giữa nguồn nóng có nhiệt độ T₁ = 600 K và nguồn lạnh T₂ = 300 K. Hiệu suất cực đại của động cơ là bao nhiêu?',
-        options: [
-          '50%',
-          '100%',
-          '25%',
-          '66,7%'
-        ],
-        answer: 0,
-        explanation: 'Theo định lí Carnot, hiệu suất của động cơ chạy theo chu trình Carnot là η_C = 1 − T₂/T₁ = 1 − 300/600 = 0,5 = 50%. Mọi động cơ thực tế cùng hai nguồn này đều có hiệu suất nhỏ hơn 50%.'
+        id: 'c3_tf2', chapter: 3, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Theo thuyết tương đối hẹp, khi hạt chuyển động với vận tốc $v \\ll c$, phép biến đổi Lorentz không thể quy về phép biến đổi Galileo."',
+        answer: false,
+        explanation: 'Sai. Khi $v \\ll c$ thì $\\dfrac{v}{c} \\to 0$ và $\\gamma \\to 1$, phép biến đổi Lorentz quy về đúng phép biến đổi Galileo cổ điển.'
+      },
+      {
+        id: 'c3_short', chapter: 3, type: 'short', difficulty: 'applied',
+        text: 'Chiều dài của một con tàu vũ trụ đang chuyển động trong hệ quy chiếu người quan sát đo được đúng bằng một nửa chiều dài tĩnh của nó ($l = \\dfrac{1}{2}l_0$). Hỏi đồng hồ trên tàu chạy chậm hơn mấy lần so với đồng hồ của người quan sát?',
+        expectedNumber: 2, tolerance: 0.05, unit: 'lần', displayAnswer: '$2\\text{ lần}$',
+        explanation: 'Từ $l = l_0\\sqrt{1 - v^2/c^2} = \\dfrac{1}{2}l_0 \\Rightarrow \\sqrt{1 - v^2/c^2} = \\dfrac{1}{2}$. Khi đó $\\Delta t = \\dfrac{\\Delta t_0}{\\sqrt{1 - v^2/c^2}} = 2\\Delta t_0$, tức đồng hồ trên tàu chạy chậm hơn $2$ lần.'
       },
 
-      // CHƯƠNG 6: TRƯỜNG TĨNH ĐIỆN
+      // ===================== CHƯƠNG 4: THUYẾT ĐHPT & KHÍ LÍ TƯỞNG =====================
       {
-        id: 'c6_1', chapter: 6, difficulty: 'basic',
-        text: 'Tính chất thế của trường tĩnh điện được thể hiện qua hệ thức lưu số của vectơ cường độ điện trường dọc theo một đường cong kín bất kỳ như thế nào?',
+        id: 'c4_1', chapter: 4, type: 'mcq', difficulty: 'basic',
+        text: 'Theo thuyết động học phân tử, áp suất $p$ của khí lí tưởng liên hệ với mật độ phân tử $n_0$ và động năng tịnh tiến trung bình $\\bar{E}_{dtt}$ theo công thức:',
         options: [
-          '∮ E·ds = 0 (công của lực tĩnh điện không phụ thuộc hình dạng đường đi).',
-          '∮ E·ds = ∑q_i / ε₀',
-          '∮ E·ds = V₁ − V₂ ≠ 0',
-          '∮ E·ds luôn dương nếu có điện tích dương bên trong.'
+          '$p = \\dfrac{2}{3}n_0 \\bar{E}_{dtt}$',
+          '$p = \\dfrac{3}{2}n_0 \\bar{E}_{dtt}$',
+          '$p = \\dfrac{1}{3}n_0 \\bar{E}_{dtt}$',
+          '$p = n_0 \\bar{E}_{dtt}$'
         ],
         answer: 0,
-        explanation: 'Công dịch chuyển điện tích q₀ trong trường tĩnh điện chỉ phụ thuộc điểm đầu và điểm cuối. Khi đi hết một đường cong kín (điểm đầu trùng điểm cuối), công A = 0 ⇒ ∮ E·ds = 0.'
+        explanation: 'Từ va chạm đàn hồi lên thành bình: $p = \\dfrac{1}{3}n_0 m\\overline{v^2} = \\dfrac{2}{3}n_0 \\bar{E}_{dtt}$.'
       },
       {
-        id: 'c6_2', chapter: 6, difficulty: 'basic',
-        text: 'Theo định lí Ostrogradski–Gauss trong môi trường đồng nhất, đẳng hướng, điện thông Φ_e = ∮ D·dS gửi qua một mặt kín (S) bằng:',
+        id: 'c4_2', chapter: 4, type: 'mcq', difficulty: 'basic',
+        text: 'Theo định luật phân đều động năng của Maxwell, động năng trung bình ứng với MỘT bậc tự do của phân tử khí ở nhiệt độ tuyệt đối $T$ bằng:',
         options: [
-          'Tổng đại số các điện tích nằm bên trong mặt kín (S).',
-          'Tổng đại số tất cả các điện tích nằm bên ngoài mặt kín (S).',
-          'Luôn bằng 0 với mọi mặt kín.',
-          'Tích của cường độ điện trường và diện tích mặt kín.'
+          '$\\dfrac{1}{2}k_B T$',
+          '$\\dfrac{3}{2}k_B T$',
+          '$k_B T$',
+          '$\\dfrac{1}{2}RT$'
         ],
         answer: 0,
-        explanation: 'Định lí Ostrogradski–Gauss: Φ_e = ∮_(S) D·dS = ∑q_i (với q_i nằm trong S). Các điện tích nằm ngoài mặt kín đóng góp điện thông tổng cộng bằng 0.'
+        explanation: 'Mỗi bậc tự do nhận trung bình $\\dfrac{1}{2}k_B T$ (với $k_B = 1{,}38\\times 10^{-23}\\text{ J/K}$). Phân tử có $i$ bậc tự do có động năng trung bình $\\dfrac{i}{2}k_B T$.'
       },
       {
-        id: 'c6_3', chapter: 6, difficulty: 'applied',
-        text: 'Một mặt phẳng rộng vô hạn tích điện đều với mật độ điện mặt σ đặt trong môi trường đồng nhất có hằng số điện môi ε. Cường độ điện trường tại điểm cách mặt phẳng một khoảng h có độ lớn là:',
+        id: 'c4_3', chapter: 4, type: 'mcq', difficulty: 'applied',
+        text: 'Số bậc tự do $i$ của khí lí tưởng 1 nguyên tử ($\\text{He}$), 2 nguyên tử ($\\text{O}_2$) và 3 nguyên tử trở lên ($\\text{NH}_3, \\text{CO}_2$) theo giáo trình lần lượt là:',
         options: [
-          'E = σ / (2εε₀) — là điện trường đều, không phụ thuộc khoảng cách h.',
-          'E = σ / (εε₀) — giảm theo khoảng cách h.',
-          'E = σ / (4πεε₀h²)',
-          'E = σ·h / (2εε₀)'
+          '$i = 3$; $i = 5$; $i = 6$',
+          '$i = 1$; $i = 2$; $i = 3$',
+          '$i = 3$; $i = 4$; $i = 5$',
+          '$i = 2$; $i = 4$; $i = 6$'
         ],
         answer: 0,
-        explanation: 'Chọn mặt kín Gauss hình trụ dài 2h xuyên vuông góc qua mặt phẳng, ta được 2D·S_đáy = σ·S_đáy ⇒ D = σ/2 ⇒ E = D/(εε₀) = σ/(2εε₀), hoàn toàn không phụ thuộc h.'
+        explanation: '1 nguyên tử chỉ có 3 bậc tịnh tiến ($i=3$); 2 nguyên tử thêm 2 bậc quay ($i=5$); từ 3 nguyên tử trở lên có 3 bậc tịnh tiến + 3 bậc quay ($i=6$).'
       },
       {
-        id: 'c6_4', chapter: 6, difficulty: 'basic',
-        text: 'Khi một vật dẫn ở trạng thái cân bằng tĩnh điện, phát biểu nào sau đây là SAI?',
-        options: [
-          'Điện tích phân bố đều khắp toàn bộ thể tích bên trong lòng vật dẫn.',
-          'Cường độ điện trường bên trong vật dẫn bằng 0.',
-          'Vật dẫn là một khối đẳng thế (điện thế bên trong và trên bề mặt bằng nhau).',
-          'Ở sát bên ngoài mặt vật dẫn, các đường sức điện trường vuông góc với mặt vật dẫn.'
-        ],
-        answer: 0,
-        explanation: 'Ở trạng thái cân bằng tĩnh điện, E_trong = 0. Áp dụng định lí Gauss cho bất kỳ mặt kín nào nằm trong lòng vật dẫn sẽ suy ra ∑q_trong = 0. Do đó điện tích chỉ phân bố trên bề mặt ngoài của vật dẫn.'
+        id: 'c4_tf1', chapter: 4, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Nội năng của một khối khí lí tưởng chỉ phụ thuộc vào nhiệt độ tuyệt đối $T$ của khối khí, không phụ thuộc vào thể tích $V$."',
+        answer: true,
+        explanation: 'Đúng. Khí lí tưởng bỏ qua thế năng tương tác giữa các phân tử nên $U = \\dfrac{m}{M}\\dfrac{i}{2}RT$, chỉ phụ thuộc vào $T$.'
       },
       {
-        id: 'c6_5', chapter: 6, difficulty: 'applied',
-        text: 'Điện dung C của tụ điện phẳng (diện tích mỗi bản S, khoảng cách giữa hai bản d, hằng số điện môi ε) và mật độ năng lượng điện trường w giữa hai bản tụ lần lượt có biểu thức:',
+        id: 'c4_tf2', chapter: 4, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Ở cùng nhiệt độ $T$, phân tử khí $\\text{H}_2$ và phân tử khí $\\text{O}_2$ có vận tốc căn quân phương $v_c = \\sqrt{\\dfrac{3RT}{M}}$ bằng nhau."',
+        answer: false,
+        explanation: 'Sai. Cùng nhiệt độ $T$ thì động năng tịnh tiến trung bình bằng nhau, nhưng khối lượng mol $M$ của $\\text{H}_2$ nhỏ hơn $16$ lần so với $\\text{O}_2$ nên vận tốc căn quân phương của $\\text{H}_2$ lớn hơn $4$ lần.'
+      },
+      {
+        id: 'c4_short', chapter: 4, type: 'short', difficulty: 'applied',
+        text: 'Tính nội năng $U$ (đơn vị $\\text{kJ}$, làm tròn 2 chữ số thập phân) của $2\\text{ mol}$ khí lí tưởng đơn nguyên tử ($\\text{He}$, $i = 3$) ở nhiệt độ $T = 300\\text{ K}$. Lấy $R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$.',
+        expectedNumber: 7.48, tolerance: 0.05, unit: 'kJ', displayAnswer: '$7{,}48\\text{ kJ}$ (hoặc $7{,}5\\text{ kJ}$)',
+        explanation: '$U = n\\dfrac{i}{2}RT = 2\\cdot\\dfrac{3}{2}\\cdot 8{,}31\\cdot 300 = 7479\\text{ J} \\approx 7{,}48\\text{ kJ}$.'
+      },
+
+      // ===================== CHƯƠNG 5: NGUYÊN LÍ NHIỆT ĐỘNG LỰC HỌC =====================
+      {
+        id: 'c5_1', chapter: 5, type: 'mcq', difficulty: 'basic',
+        text: 'Cặp đại lượng nào sau đây đều là HÀM TRẠNG THÁI trong nhiệt động lực học?',
         options: [
-          'C = (εε₀S)/d  và  w = (1/2)E·D = (1/2)εε₀E²',
-          'C = (εε₀d)/S  và  w = E·D',
-          'C = (εε₀S)/(2d)  và  w = (1/2)C·U²',
-          'C = S/(εε₀d)  và  w = (1/2)ε₀E'
+          'Nội năng ($U$) và Entropy ($S$)',
+          'Công ($A$) và Nhiệt lượng ($Q$)',
+          'Nội năng ($U$) và Công ($A$)',
+          'Nhiệt lượng ($Q$) và Entropy ($S$)'
         ],
         answer: 0,
-        explanation: 'Tụ phẳng có C = q/(V₁−V₂) = εε₀S/d. Năng lượng tích trữ W = (1/2)C(V₁−V₂)² = (1/2)(εε₀E)·E·(S·d). Chia cho thể tích S·d ta được mật độ năng lượng điện trường w = (1/2)E·D = (1/2)εε₀E².'
+        explanation: 'Nội năng $U$ và Entropy $S$ chỉ phụ thuộc trạng thái đầu và cuối (hàm trạng thái), còn $A$ và $Q$ phụ thuộc đường đi của quá trình (hàm quá trình).'
+      },
+      {
+        id: 'c5_2', chapter: 5, type: 'mcq', difficulty: 'applied',
+        text: 'Trong quá trình ĐOẠN NHIỆT thuận nghịch ($Q = 0$) của khí lí tưởng, phương trình trạng thái và độ biến thiên Entropy $\\Delta S$ là:',
+        options: [
+          '$pV^\\gamma = \\text{const}$ với $\\gamma = \\dfrac{C_p}{C_V} = \\dfrac{i+2}{i}$, và $\\Delta S = 0$.',
+          '$pV = \\text{const}$ và $\\Delta S > 0$.',
+          '$\\dfrac{p}{T} = \\text{const}$ và $\\Delta S = 0$.',
+          '$pV^\\gamma = \\text{const}$ và $\\Delta S < 0$.'
+        ],
+        answer: 0,
+        explanation: 'Quá trình đoạn nhiệt thuận nghịch có $\\delta Q = 0$ nên $pV^\\gamma = \\text{const}$ và $dS = \\dfrac{\\delta Q}{T} = 0 \\Rightarrow \\Delta S = 0$ (đẳng entropy).'
+      },
+      {
+        id: 'c5_3', chapter: 5, type: 'mcq', difficulty: 'basic',
+        text: 'Theo Nguyên lí II nhiệt động lực học, vì sao không thể chế tạo động cơ vĩnh cửu loại II?',
+        options: [
+          'Không thể biến đổi hoàn toàn nhiệt từ MỘT nguồn nhiệt duy nhất thành công theo chu trình; cần ít nhất 2 nguồn (nóng và lạnh).',
+          'Vì năng lượng không tự sinh ra (đây là nội dung Nguyên lí I).',
+          'Vì không có vật liệu nào chịu được nhiệt độ cao.',
+          'Vì công không thể biến đổi hoàn toàn thành nhiệt.'
+        ],
+        answer: 0,
+        explanation: 'Với 1 nguồn nhiệt duy nhất $T$, nguyên lí tăng entropy cho $\\Delta S = \\dfrac{-Q}{T} \\ge 0 \\Rightarrow Q \\le 0 \\Rightarrow A\' = Q \\le 0$, không thể sinh công dương tuần hoàn.'
+      },
+      {
+        id: 'c5_tf1', chapter: 5, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Trong quá trình đẳng nhiệt của khí lí tưởng, toàn bộ nhiệt lượng mà khí nhận vào đều chuyển hóa hoàn toàn thành công mà khí sinh ra."',
+        answer: true,
+        explanation: 'Đúng. Vì $T = \\text{const}$ nên $\\Delta U = 0$. Theo Nguyên lí I: $\\Delta U = A + Q = 0 \\Rightarrow Q = -A = A\'$.'
+      },
+      {
+        id: 'c5_tf2', chapter: 5, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Với mọi động cơ nhiệt hoạt động giữa hai nguồn nhiệt $T_1 > T_2$, hiệu suất có thể đạt $100\\%$ nếu loại bỏ hoàn toàn ma sát."',
+        answer: false,
+        explanation: 'Sai. Ngay cả động cơ lí tưởng thuận nghịch (Carnot) không ma sát cũng chỉ đạt $\\eta_C = 1 - \\dfrac{T_2}{T_1} < 1$ (vì $T_2 > 0\\text{ K}$).'
+      },
+      {
+        id: 'c5_short', chapter: 5, type: 'short', difficulty: 'applied',
+        text: 'Một động cơ Carnot hoạt động giữa nguồn nóng $T_1 = 500\\text{ K}$ và nguồn lạnh $T_2 = 300\\text{ K}$. Tính hiệu suất cực đại của động cơ theo đơn vị phần trăm ($\\%$).',
+        expectedNumber: 40, tolerance: 0.2, unit: '%', displayAnswer: '$40\\%$',
+        explanation: '$\\eta_C = \\left(1 - \\dfrac{T_2}{T_1}\\right)\\times 100\\% = \\left(1 - \\dfrac{300}{500}\\right)\\times 100\\% = 40\\%$.'
+      },
+
+      // ===================== CHƯƠNG 6: TRƯỜNG TĨNH ĐIỆN =====================
+      {
+        id: 'c6_1', chapter: 6, type: 'mcq', difficulty: 'basic',
+        text: 'Theo định lí Ostrogradski–Gauss trong môi trường đồng nhất, đẳng hướng, điện thông $\\Phi_e = \\oint_{(S)} \\vec{D}\\cdot d\\vec{S}$ qua mặt kín $(S)$ bằng:',
+        options: [
+          'Tổng đại số các điện tích nằm BÊN TRONG mặt kín $(S)$: $\\sum q_i$.',
+          'Tổng đại số các điện tích nằm bên ngoài mặt kín $(S)$.',
+          'Luôn bằng $0$ với mọi mặt kín.',
+          'Tích cường độ điện trường và diện tích mặt kín.'
+        ],
+        answer: 0,
+        explanation: 'Định lí Ostrogradski–Gauss: $\\Phi_e = \\oint_{(S)} \\vec{D}\\cdot d\\vec{S} = \\sum_{q_i \\subset (S)} q_i$. Các điện tích bên ngoài đóng góp điện thông bằng $0$.'
+      },
+      {
+        id: 'c6_2', chapter: 6, type: 'mcq', difficulty: 'applied',
+        text: 'Cường độ điện trường gây bởi một mặt phẳng rộng vô hạn tích điện đều mật độ $\\sigma$ trong môi trường hằng số điện môi $\\varepsilon$ tại điểm cách mặt phẳng khoảng $h$ là:',
+        options: [
+          '$E = \\dfrac{\\sigma}{2\\varepsilon\\varepsilon_0}$ (điện trường đều, không phụ thuộc $h$).',
+          '$E = \\dfrac{\\sigma}{\\varepsilon\\varepsilon_0}$ (giảm theo $h$).',
+          '$E = \\dfrac{\\sigma}{4\\pi\\varepsilon\\varepsilon_0 h^2}$',
+          '$E = \\dfrac{\\sigma h}{2\\varepsilon\\varepsilon_0}$'
+        ],
+        answer: 0,
+        explanation: 'Dùng mặt trụ Gauss đối xứng: $2D\\cdot S_{\\text{đáy}} = \\sigma S_{\\text{đáy}} \\Rightarrow E = \\dfrac{\\sigma}{2\\varepsilon\\varepsilon_0}$.'
+      },
+      {
+        id: 'c6_3', chapter: 6, type: 'mcq', difficulty: 'basic',
+        text: 'Khi vật dẫn ở trạng thái cân bằng tĩnh điện, phát biểu nào sau đây là SAI?',
+        options: [
+          'Điện tích phân bố đều khắp toàn bộ thể tích bên trong vật dẫn.',
+          'Cường độ điện trường bên trong vật dẫn bằng $0$.',
+          'Vật dẫn là một khối đẳng thế.',
+          'Đường sức điện trường ở sát bên ngoài luôn vuông góc với mặt vật dẫn.'
+        ],
+        answer: 0,
+        explanation: 'Do $\\vec{E}_{\\text{trong}} = 0$, áp dụng định lí Gauss cho mọi mặt kín trong vật dẫn suy ra $\\sum q_{\\text{trong}} = 0$: điện tích chỉ nằm trên mặt ngoài vật dẫn.'
+      },
+      {
+        id: 'c6_tf1', chapter: 6, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Lưu số của vectơ cường độ điện trường tĩnh dọc theo một đường cong kín bất kỳ luôn bằng $0$: $\\oint \\vec{E}\\cdot d\\vec{s} = 0$."',
+        answer: true,
+        explanation: 'Đúng. Đây chính là biểu thức toán học của tính chất thế (bảo toàn) của trường tĩnh điện.'
+      },
+      {
+        id: 'c6_tf2', chapter: 6, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Nếu tăng khoảng cách $d$ giữa hai bản tụ điện phẳng lên gấp đôi (giữ nguyên điện môi và diện tích bản), điện dung $C$ của tụ sẽ tăng gấp đôi."',
+        answer: false,
+        explanation: 'Sai. Điện dung tụ phẳng $C = \\dfrac{\\varepsilon\\varepsilon_0 S}{d}$ tỉ lệ NGHỊCH với khoảng cách $d$, nên tăng $d$ gấp đôi thì $C$ giảm một nửa.'
+      },
+      {
+        id: 'c6_short', chapter: 6, type: 'short', difficulty: 'applied',
+        text: 'Một tụ điện có điện dung $C = 4\\;\\mu\\text{F}$ được tích điện đến hiệu điện thế $U = 100\\text{ V}$. Tính năng lượng điện trường tích trữ trong tụ theo đơn vị miliJun ($\\text{mJ}$).',
+        expectedNumber: 20, tolerance: 0.2, unit: 'mJ', displayAnswer: '$20\\text{ mJ}$',
+        explanation: '$W = \\dfrac{1}{2}CU^2 = \\dfrac{1}{2}\\cdot (4\\times 10^{-6})\\cdot 100^2 = 0{,}02\\text{ J} = 20\\text{ mJ}$.'
+      },
+
+      // ===================== CHƯƠNG 7: TỪ TRƯỜNG & CẢM ỨNG ĐIỆN TỪ =====================
+      {
+        id: 'c7_1', chapter: 7, type: 'mcq', difficulty: 'basic',
+        text: 'Theo định luật Biot–Savart–Laplace, cảm ứng từ $B$ do một dòng điện thẳng dài vô hạn cường độ $I$ gây ra tại điểm cách dây một khoảng $r$ trong môi trường có độ từ thẩm $\\mu$ là:',
+        options: [
+          '$B = \\dfrac{\\mu\\mu_0 I}{2\\pi r}$',
+          '$B = \\dfrac{\\mu\\mu_0 I}{2r}$',
+          '$B = \\dfrac{\\mu\\mu_0 I}{4\\pi r^2}$',
+          '$B = \\mu\\mu_0 n I$'
+        ],
+        answer: 0,
+        explanation: 'Dây thẳng dài vô hạn: $B = \\dfrac{\\mu\\mu_0 I}{2\\pi r}$. (Còn tâm vòng dây tròn là $\\dfrac{\\mu\\mu_0 I}{2R}$, trong lòng ống dây solenoid dài là $\\mu\\mu_0 n I$).'
+      },
+      {
+        id: 'c7_2', chapter: 7, type: 'mcq', difficulty: 'basic',
+        text: 'Biểu thức định luật Faraday–Lenz cho suất điện động cảm ứng $\\mathcal{E}_c$ xuất hiện trong mạch kín khi từ thông $\\Phi_m$ gửi qua mạch biến thiên theo thời gian là:',
+        options: [
+          '$\\mathcal{E}_c = -\\dfrac{d\\Phi_m}{dt}$',
+          '$\\mathcal{E}_c = +\\dfrac{d\\Phi_m}{dt}$',
+          '$\\mathcal{E}_c = -\\Phi_m \\cdot t$',
+          '$\\mathcal{E}_c = -L\\cdot I$'
+        ],
+        answer: 0,
+        explanation: 'Độ lớn suất điện động cảm ứng tỉ lệ với tốc độ biến thiên từ thông, còn dấu trừ biểu thị định luật Lenz (chống lại nguyên nhân sinh ra nó): $\\mathcal{E}_c = -\\dfrac{d\\Phi_m}{dt}$.'
+      },
+      {
+        id: 'c7_3', chapter: 7, type: 'mcq', difficulty: 'applied',
+        text: 'Một điện tích $q$ bay vào từ trường đều $\\vec{B}$ với vận tốc $\\vec{v}$ vuông góc với $\\vec{B}$. Lực từ Lorentz $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ gây ra tác dụng nào sau đây?',
+        options: [
+          'Đóng vai trò lực hướng tâm làm hạt chuyển động tròn đều, không làm thay đổi độ lớn vận tốc (không sinh công).',
+          'Làm tăng tốc độ của hạt theo phương của đường sức từ.',
+          'Sinh công dương làm tăng động năng của hạt.',
+          'Làm hạt chuyển động thẳng biến đổi đều.'
+        ],
+        answer: 0,
+        explanation: 'Vì $\\vec{F} = q(\\vec{v} \\times \\vec{B}) \\perp \\vec{v}$ nên công suất $P = \\vec{F}\\cdot\\vec{v} = 0$. Lực Lorentz chỉ bẻ cong quỹ đạo thành đường tròn bán kính $R = \\dfrac{mv}{|q|B}$, không đổi tốc độ $v$.'
+      },
+      {
+        id: 'c7_tf1', chapter: 7, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Từ thông gửi qua một mặt kín $(S)$ bất kỳ luôn bằng $0$: $\\oint_{(S)} \\vec{B}\\cdot d\\vec{S} = 0$, chứng tỏ trong tự nhiên không tồn tại từ tích (đơn cực từ) cô lập."',
+        answer: true,
+        explanation: 'Đúng. Các đường sức từ luôn khép kín (vào bao nhiêu đường thì ra bấy nhiêu đường qua mọi mặt kín), khác với đường sức tĩnh điện.'
+      },
+      {
+        id: 'c7_tf2', chapter: 7, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Hai dây dẫn thẳng song song mang dòng điện cùng chiều sẽ ĐẨY nhau bằng lực từ."',
+        answer: false,
+        explanation: 'Sai. Áp dụng quy tắc nắm tay phải và bàn tay trái (lực Ampère): hai dòng điện song song CÙNG CHIỀU thì HÚT nhau, ngược chiều mới đẩy nhau.'
+      },
+      {
+        id: 'c7_short', chapter: 7, type: 'short', difficulty: 'applied',
+        text: 'Một dây dẫn thẳng dài vô hạn đặt trong không khí mang dòng điện $I = 10\\text{ A}$. Tính độ lớn cảm ứng từ $B$ tại điểm cách dây $r = 10\\text{ cm}$ theo đơn vị microTesla ($\\mu\\text{T}$). Biết $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$.',
+        expectedNumber: 20, tolerance: 0.2, unit: 'μT', displayAnswer: '$20\\;\\mu\\text{T}$',
+        explanation: '$B = \\dfrac{\\mu_0 I}{2\\pi r} = 2\\times 10^{-7}\\cdot\\dfrac{10}{0{,}1} = 2\\times 10^{-5}\\text{ T} = 20\\;\\mu\\text{T}$.'
+      },
+
+      // ===================== CHƯƠNG 8: TRƯỜNG ĐIỆN TỪ & SÓNG ĐIỆN TỪ =====================
+      {
+        id: 'c8_1', chapter: 8, type: 'mcq', difficulty: 'basic',
+        text: 'Theo hai luận điểm cơ bản của Maxwell về trường điện từ, nguồn gốc sinh ra điện trường xoáy và dòng điện dịch lần lượt là:',
+        options: [
+          'Từ trường biến thiên sinh điện trường xoáy; điện trường biến thiên tương đương dòng điện dịch $\\vec{j}_d = \\dfrac{\\partial \\vec{D}}{\\partial t}$ sinh ra từ trường.',
+          'Điện tích đứng yên sinh ra từ trường xoáy; từ trường đều sinh ra dòng điện dịch.',
+          'Chỉ dòng điện dẫn trong kim loại mới sinh ra được từ trường.',
+          'Điện trường đều sinh ra điện trường xoáy.'
+        ],
+        answer: 0,
+        explanation: 'Maxwell thống nhất Điện và Từ bằng 2 luận điểm: từ trường biến thiên sinh điện trường xoáy (khép kín), và điện trường biến thiên sinh dòng điện dịch tạo ra từ trường.'
+      },
+      {
+        id: 'c8_2', chapter: 8, type: 'mcq', difficulty: 'basic',
+        text: 'Phát biểu nào sau đây mô tả ĐÚNG bản chất của sóng điện từ phẳng truyền trong môi trường đồng nhất, đẳng hướng?',
+        options: [
+          'Là sóng ngang; ba vectơ $\\vec{E}, \\vec{B}, \\vec{v}$ đôi một vuông góc tạo thành tam diện thuận và $\\vec{E}, \\vec{B}$ dao động cùng pha.',
+          'Là sóng dọc; $\\vec{E}$ và $\\vec{B}$ dao động cùng phương truyền sóng.',
+          '$\\vec{E}$ và $\\vec{B}$ vuông góc nhau nhưng dao động vuông pha ($\\pi/2$).',
+          'Sóng điện từ không truyền được trong chân không.'
+        ],
+        answer: 0,
+        explanation: 'Sóng điện từ là sóng ngang ($\\vec{E} \\perp \\vec{B} \\perp \\vec{v}$), truyền được trong chân không với vận tốc $c$, và tại mọi điểm dao động của $\\vec{E}$ và $\\vec{B}$ luôn cùng pha.'
+      },
+      {
+        id: 'c8_3', chapter: 8, type: 'mcq', difficulty: 'applied',
+        text: 'Tốc độ truyền sóng điện từ $v$ trong môi trường đồng nhất có hằng số điện môi $\\varepsilon$ và độ từ thẩm $\\mu$ được xác định bởi:',
+        options: [
+          '$v = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}}$ với $c = \\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$',
+          '$v = c\\sqrt{\\varepsilon\\mu}$',
+          '$v = \\dfrac{c}{\\varepsilon\\mu}$',
+          '$v = \\sqrt{\\varepsilon_0\\mu_0}$'
+        ],
+        answer: 0,
+        explanation: 'Từ hệ phương trình Maxwell: $v = \\dfrac{1}{\\sqrt{\\varepsilon\\varepsilon_0\\mu\\mu_0}} = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}}$, do đó chiết suất tuyệt đối của môi trường là $n = \\dfrac{c}{v} = \\sqrt{\\varepsilon\\mu}$.'
+      },
+      {
+        id: 'c8_tf1', chapter: 8, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Đường sức của điện trường xoáy (sinh ra bởi từ trường biến thiên) là những đường cong KHÉP KÍN, khác với đường sức tĩnh điện."',
+        answer: true,
+        explanation: 'Đúng. Vì $\\oint \\vec{E}_x\\cdot d\\vec{s} = -\\dfrac{d\\Phi_m}{dt} \\ne 0$, điện trường xoáy không phải trường thế và có các đường sức khép kín.'
+      },
+      {
+        id: 'c8_tf2', chapter: 8, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Vectơ mật độ dòng năng lượng điện từ (vectơ Poynting $\\vec{P} = \\vec{E} \\times \\vec{H}$) luôn hướng NGƯỢC chiều truyền của sóng điện từ."',
+        answer: false,
+        explanation: 'Sai. Vectơ Poynting $\\vec{P} = \\vec{E} \\times \\vec{H}$ luôn hướng CÙNG chiều truyền năng lượng (cùng chiều truyền sóng điện từ).'
+      },
+      {
+        id: 'c8_short', chapter: 8, type: 'short', difficulty: 'applied',
+        text: 'Một sóng điện từ truyền trong chân không ($c = 3\\times 10^8\\text{ m/s}$) có tần số $f = 100\\text{ MHz}$ ($10^8\\text{ Hz}$). Tính bước sóng $\\lambda$ của sóng điện từ đó.',
+        expectedNumber: 3, tolerance: 0.05, unit: 'm', displayAnswer: '$3\\text{ m}$',
+        explanation: '$\\lambda = \\dfrac{c}{f} = \\dfrac{3\\times 10^8}{10^8} = 3\\text{ m}$.'
+      },
+
+      // ===================== CHƯƠNG 9: QUANG HỌC SÓNG =====================
+      {
+        id: 'c9_1', chapter: 9, type: 'mcq', difficulty: 'basic',
+        text: 'Trong hiện tượng giao thoa ánh sáng hai sóng kết hợp cùng pha ban đầu, điều kiện để tại một điểm có CỰC ĐẠI giao thoa theo hiệu quang lộ $\\Delta L$ là:',
+        options: [
+          '$\\Delta L = k\\lambda \\quad (k = 0, \\pm 1, \\pm 2, \\dots)$',
+          '$\\Delta L = \\left(k + \\dfrac{1}{2}\\right)\\lambda$',
+          '$\\Delta L = \\dfrac{k\\lambda}{4}$',
+          '$\\Delta L = (2k+1)\\lambda$'
+        ],
+        answer: 0,
+        explanation: 'Cực đại giao thoa xảy ra khi hai sóng tới cùng pha, tức hiệu quang lộ bằng số nguyên lần bước sóng: $\\Delta L = k\\lambda$.'
+      },
+      {
+        id: 'c9_2', chapter: 9, type: 'mcq', difficulty: 'applied',
+        text: 'Trong thí nghiệm nhiễu xạ ánh sáng đơn sắc bước sóng $\\lambda$ qua MỘT khe hẹp bề rộng $b$, điều kiện xuất hiện các CỰC TIỂU nhiễu xạ theo góc lệch $\\varphi$ là:',
+        options: [
+          '$b\\sin\\varphi = k\\lambda \\quad (k = \\pm 1, \\pm 2, \\dots)$',
+          '$b\\sin\\varphi = \\left(k + \\dfrac{1}{2}\\right)\\lambda$',
+          '$b\\cos\\varphi = k\\lambda$',
+          '$b\\sin\\varphi = 0$'
+        ],
+        answer: 0,
+        explanation: 'Theo phương pháp đới cầu Fresnel cho nhiễu xạ 1 khe hẹp: $b\\sin\\varphi = k\\lambda$ ($k = \\pm 1, \\pm 2, \\dots$) chia khe thành số chẵn đới khử nhau từng đôi một $\\Rightarrow$ cực tiểu nhiễu xạ.'
+      },
+      {
+        id: 'c9_3', chapter: 9, type: 'mcq', difficulty: 'basic',
+        text: 'Chiếu một chùm sáng phân cực thẳng có cường độ $I_0$ qua một kính phân tích có quang trục hợp với phương dao động sáng góc $\\alpha$. Theo định luật Malus, cường độ sáng $I$ sau kính phân tích là:',
+        options: [
+          '$I = I_0 \\cos^2\\alpha$',
+          '$I = I_0 \\sin^2\\alpha$',
+          '$I = I_0 \\cos\\alpha$',
+          '$I = \\dfrac{I_0}{2}$'
+        ],
+        answer: 0,
+        explanation: 'Định luật Malus cho ánh sáng phân cực thẳng đi qua kính phân tích: $I = I_0\\cos^2\\alpha$. Khi $\\alpha = 90^\\circ$ thì $I = 0$ (tắt hoàn toàn).'
+      },
+      {
+        id: 'c9_tf1', chapter: 9, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Khi ánh sáng tự nhiên chiếu tới mặt phân cách hai môi trường điện môi dưới góc tới Brewster ($\\tan i_B = n_{21}$), tia phản xạ là ánh sáng phân cực toàn phần và vuông góc với tia khúc xạ."',
+        answer: true,
+        explanation: 'Đúng. Tại góc Brewster ($\\tan i_B = n_{21}$), tia phản xạ và tia khúc xạ vuông góc nhau ($i_B + r = 90^\\circ$), tia phản xạ phân cực thẳng toàn phần.'
+      },
+      {
+        id: 'c9_tf2', chapter: 9, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Khi ánh sáng phản xạ trên mặt phân cách từ môi trường chiết suất nhỏ ($n_1$) sang môi trường chiết suất lớn hơn ($n_2 > n_1$), quang lộ của tia phản xạ KHÔNG thay đổi (không bị mất nửa bước sóng)."',
+        answer: false,
+        explanation: 'Sai. Phản xạ trên môi trường chiết quang hơn ($n_2 > n_1$) làm sóng đổi pha $\\pi$, tương đương quang lộ tăng thêm (hoặc giảm) một lượng $\\dfrac{\\lambda}{2}$.'
+      },
+      {
+        id: 'c9_short', chapter: 9, type: 'short', difficulty: 'applied',
+        text: 'Trong thí nghiệm giao thoa khe Young với bước sóng $\\lambda = 0{,}6\\;\\mu\\text{m}$, khoảng cách hai khe $a = 1\\text{ mm}$, khoảng cách từ hai khe đến màn $D = 2\\text{ m}$. Tính khoảng vân $i$ theo đơn vị milimét ($\\text{mm}$).',
+        expectedNumber: 1.2, tolerance: 0.03, unit: 'mm', displayAnswer: '$1{,}2\\text{ mm}$',
+        explanation: '$i = \\dfrac{\\lambda D}{a} = \\dfrac{0{,}6\\times 10^{-6}\\cdot 2}{10^{-3}} = 1{,}2\\times 10^{-3}\\text{ m} = 1{,}2\\text{ mm}$.'
+      },
+
+      // ===================== CHƯƠNG 10: BỨC XẠ NHIỆT & LƯỢNG TỬ ÁNH SÁNG =====================
+      {
+        id: 'c10_1', chapter: 10, type: 'mcq', difficulty: 'basic',
+        text: 'Theo định luật Stefan–Boltzmann, năng suất phát xạ toàn phần $R_T$ của vật đen tuyệt đối tỉ lệ với nhiệt độ tuyệt đối $T$ theo quy luật nào?',
+        options: [
+          '$R_T = \\sigma T^4$ (tỉ lệ với lũy thừa bậc 4 của nhiệt độ tuyệt đối $T$)',
+          '$R_T = \\sigma T^2$',
+          '$R_T = \\sigma T$',
+          '$R_T = \\dfrac{\\sigma}{T^4}$'
+        ],
+        answer: 0,
+        explanation: 'Định luật Stefan–Boltzmann: $R_T = \\sigma T^4$ với $\\sigma = 5{,}67\\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4\\text{)}$. Nếu tăng $T$ gấp đôi, công suất bức xạ tăng $2^4 = 16$ lần!'
+      },
+      {
+        id: 'c10_2', chapter: 10, type: 'mcq', difficulty: 'basic',
+        text: 'Theo thuyết lượng tử ánh sáng của Planck–Einstein, phương trình Einstein cho hiệu ứng quang điện ngoài là:',
+        options: [
+          '$hf = \\dfrac{hc}{\\lambda} = A + \\dfrac{1}{2}mv_{0\\max}^2$',
+          '$hf = A - \\dfrac{1}{2}mv_{0\\max}^2$',
+          '$A = hf + \\dfrac{1}{2}mv_{0\\max}^2$',
+          '$\\dfrac{1}{2}mv_{0\\max}^2 = A$'
+        ],
+        answer: 0,
+        explanation: 'Năng lượng mỗi photon $\\varepsilon = hf$ truyền cho electron dùng để thắng công thoát $A$ và phần dư biến thành động năng ban đầu cực đại $\\dfrac{1}{2}mv_{0\\max}^2$.'
+      },
+      {
+        id: 'c10_3', chapter: 10, type: 'mcq', difficulty: 'applied',
+        text: 'Trong hiệu ứng Compton (tán xạ tia X lên electron tự do), độ tăng bước sóng $\\Delta\\lambda = \\lambda\' - \\lambda$ phụ thuộc vào đại lượng nào?',
+        options: [
+          'Chỉ phụ thuộc vào góc tán xạ $\\theta$: $\\Delta\\lambda = \\Lambda_C(1 - \\cos\\theta)$, không phụ thuộc bản chất chất tán xạ hay bước sóng tới $\\lambda$.',
+          'Phụ thuộc trực tiếp vào bước sóng tới $\\lambda$.',
+          'Phụ thuộc mạnh vào bản chất vật liệu làm bia tán xạ.',
+          'Luôn bằng $0$ với mọi góc tán xạ.'
+        ],
+        answer: 0,
+        explanation: 'Công thức Compton: $\\Delta\\lambda = \\dfrac{h}{m_e c}(1 - \\cos\\theta) = \\Lambda_C(1 - \\cos\\theta)$ với $\\Lambda_C \\approx 2{,}426\\times 10^{-12}\\text{ m}$. Hiệu ứng này khẳng định tính chất hạt (mang động lượng) của photon.'
+      },
+      {
+        id: 'c10_tf1', chapter: 10, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Hiện tượng quang điện ngoài chỉ xảy ra khi bước sóng ánh sáng kích thích $\\lambda$ NHỎ HƠN HOẶC BẰNG giới hạn quang điện $\\lambda_0 = \\dfrac{hc}{A}$, bất kể cường độ chùm sáng mạnh đến đâu."',
+        answer: true,
+        explanation: 'Đúng. Điều kiện xảy ra quang điện là $hf \\ge A \\Leftrightarrow \\lambda \\le \\lambda_0$. Nếu $\\lambda > \\lambda_0$, tăng cường độ sáng đến mấy cũng không bứt được electron.'
+      },
+      {
+        id: 'c10_tf2', chapter: 10, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Trong hiện tượng phát xạ cảm ứng (nguyên lí hoạt động của Laser), photon phát ra có tần số và pha hoàn toàn NGẪU NHIÊN so với photon kích thích."',
+        answer: false,
+        explanation: 'Sai. Photon phát xạ cảm ứng hoàn toàn GIỐNG HỆT photon kích thích về tần số, phương truyền, phân cực và pha — nhờ đó tia Laser có tính kết hợp và định hướng cực cao.'
+      },
+      {
+        id: 'c10_short', chapter: 10, type: 'short', difficulty: 'applied',
+        text: 'Theo định luật dịch chuyển Wien ($\\lambda_m T = b$, lấy $b = 2{,}9\\times 10^{-3}\\text{ m}\\cdot\\text{K}$), một vật đen tuyệt đối có nhiệt độ $T = 2900\\text{ K}$ sẽ phát xạ cực đại tại bước sóng $\\lambda_m$ bằng bao nhiêu micrômét ($\\mu\\text{m}$)?',
+        expectedNumber: 1, tolerance: 0.02, unit: 'μm', displayAnswer: '$1\\;\\mu\\text{m}$',
+        explanation: '$\\lambda_m = \\dfrac{b}{T} = \\dfrac{2{,}9\\times 10^{-3}}{2900} = 10^{-6}\\text{ m} = 1\\;\\mu\\text{m}$.'
+      },
+
+      // ===================== CHƯƠNG 11: CƠ HỌC LƯỢNG TỬ =====================
+      {
+        id: 'c11_1', chapter: 11, type: 'mcq', difficulty: 'basic',
+        text: 'Theo giả thuyết lưỡng tính sóng – hạt của Louis de Broglie, một vi hạt khối lượng $m$ chuyển động với động lượng $p = mv$ gắn liền với bước sóng vật chất:',
+        options: [
+          '$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv}$',
+          '$\\lambda = h\\cdot p$',
+          '$\\lambda = \\dfrac{p}{h}$',
+          '$\\lambda = \\dfrac{hc}{p}$'
+        ],
+        answer: 0,
+        explanation: 'Bước sóng de Broglie của hạt vi mô: $\\lambda = \\dfrac{h}{p}$. Với vận tốc không tương đối tính ($v \\ll c$), $\\lambda = \\dfrac{h}{mv}$.'
+      },
+      {
+        id: 'c11_2', chapter: 11, type: 'mcq', difficulty: 'basic',
+        text: 'Hệ thức bất định Heisenberg giữa độ bất định tọa độ $\\Delta x$ và độ bất định động lượng $\\Delta p_x$ của một vi hạt là:',
+        options: [
+          '$\\Delta x \\cdot \\Delta p_x \\ge \\dfrac{\\hbar}{2}$ (với $\\hbar = \\dfrac{h}{2\\pi}$)',
+          '$\\Delta x \\cdot \\Delta p_x = 0$',
+          '$\\Delta x \\cdot \\Delta p_x \\le \\dfrac{\\hbar}{2}$',
+          '$\\dfrac{\\Delta x}{\\Delta p_x} \\ge h$'
+        ],
+        answer: 0,
+        explanation: 'Hệ thức bất định Heisenberg khẳng định không thể xác định đồng thời chính xác tuyệt đối cả vị trí và động lượng của vi hạt: $\\Delta x \\cdot \\Delta p_x \\ge \\dfrac{\\hbar}{2}$ (một số giáo trình viết ước lượng $\\Delta x \\cdot \\Delta p_x \\ge \\hbar$ hoặc $h$).'
+      },
+      {
+        id: 'c11_3', chapter: 11, type: 'mcq', difficulty: 'applied',
+        text: 'Ý nghĩa vật lí của bình phương môđun hàm sóng $|\\psi(x,y,z,t)|^2$ trong Cơ học lượng tử (theo cách giải thích thống kê của Max Born) là gì?',
+        options: [
+          'Mật độ xác suất tìm thấy vi hạt tại vị trí $(x,y,z)$ ở thời điểm $t$.',
+          'Quỹ đạo chuyển động chính xác của vi hạt trong không gian.',
+          'Năng lượng toàn phần của vi hạt tại điểm đó.',
+          'Khối lượng riêng của vi hạt.'
+        ],
+        answer: 0,
+        explanation: 'Theo Max Born, xác suất tìm thấy hạt trong thể tích vi phân $dV$ quanh điểm $(x,y,z)$ là $dP = |\\psi|^2 dV$, nên $|\\psi|^2$ là mật độ xác suất (điều kiện chuẩn hóa $\\int |\\psi|^2 dV = 1$).'
+      },
+      {
+        id: 'c11_tf1', chapter: 11, type: 'tf', difficulty: 'basic',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Trong cơ học lượng tử, một vi hạt có năng lượng $E$ NHỎ HƠN chiều cao $U_0$ của hàng rào thế hữu hạn vẫn có xác suất khác $0$ xuyên qua rào thế đó (hiệu ứng xuyên hầm)."',
+        answer: true,
+        explanation: 'Đúng. Khác với cơ học cổ điển (hạt chắc chắn bị bật ngược lại), trong cơ học lượng tử hàm sóng tắt dần hàm mũ bên trong rào thế hữu hạn nên vẫn còn biên độ khác $0$ ở phía bên kia.'
+      },
+      {
+        id: 'c11_tf2', chapter: 11, type: 'tf', difficulty: 'applied',
+        text: 'Nhận định sau ĐÚNG hay SAI: "Năng lượng của một hạt bị giam trong giếng thế 1 chiều thành cao vô hạn có thể nhận MỌI giá trị liên tục lớn hơn $0$."',
+        answer: false,
+        explanation: 'Sai. Do điều kiện biên của hàm sóng tại hai thành giếng, năng lượng bị lượng tử hóa gián đoạn: $E_n = \\dfrac{n^2 h^2}{8mL^2}$ với $n = 1, 2, 3, \\dots$ (không liên tục và $E_{\\min} = E_1 > 0$).'
+      },
+      {
+        id: 'c11_short', chapter: 11, type: 'short', difficulty: 'applied',
+        text: 'Một hạt vi mô bị giam trong giếng thế 1 chiều bề rộng $L$ có năng lượng ở trạng thái cơ bản ($n = 1$) là $E_1 = 2\\text{ eV}$. Biết $E_n = n^2 E_1$, tính năng lượng của hạt ở mức $n = 3$ (đơn vị $\\text{eV}$).',
+        expectedNumber: 18, tolerance: 0.05, unit: 'eV', displayAnswer: '$18\\text{ eV}$',
+        explanation: 'Năng lượng mức $n = 3$ là $E_3 = 3^2 \\cdot E_1 = 9 \\cdot 2 = 18\\text{ eV}$.'
       }
     ];
 
+    // PRESET EXAM SETS FOR FINAL EXAM PREP
+    const PRESET_EXAMS = [
+      {
+        id: 'final_1',
+        title: 'Đề thi kết thúc học phần số 1',
+        subtitle: 'Tổng hợp đủ 11 chương (Cơ – Nhiệt – Điện – Quang – Lượng tử)',
+        badge: 'Chuẩn thi cuối kỳ',
+        badgeCls: 'bg-indigo-100 text-indigo-700',
+        timeMin: 30,
+        build: () => {
+          const mcqs = shuffleArr(QUESTION_BANK.filter(q => q.type === 'mcq')).slice(0, 12);
+          const tfs = shuffleArr(QUESTION_BANK.filter(q => q.type === 'tf')).slice(0, 6);
+          const shorts = shuffleArr(QUESTION_BANK.filter(q => q.type === 'short')).slice(0, 4);
+          return [...mcqs, ...tfs, ...shorts];
+        },
+        countLabel: '22 câu (12 TN · 6 Đ/S · 4 TLN)'
+      },
+      {
+        id: 'final_2',
+        title: 'Đề chuyên đề 1: Cơ học & Nhiệt học',
+        subtitle: 'Bao phủ trọn bộ Chương 1 đến Chương 5 (gồm Tương đối hẹp)',
+        badge: 'Phần 1 & 2',
+        badgeCls: 'bg-violet-100 text-violet-700',
+        timeMin: 25,
+        build: () => {
+          const pool = QUESTION_BANK.filter(q => q.chapter <= 5);
+          const mcqs = shuffleArr(pool.filter(q => q.type === 'mcq')).slice(0, 10);
+          const tfs = shuffleArr(pool.filter(q => q.type === 'tf')).slice(0, 5);
+          const shorts = shuffleArr(pool.filter(q => q.type === 'short')).slice(0, 3);
+          return [...mcqs, ...tfs, ...shorts];
+        },
+        countLabel: '18 câu (10 TN · 5 Đ/S · 3 TLN)'
+      },
+      {
+        id: 'final_3',
+        title: 'Đề chuyên đề 2: Điện – Quang – Lượng tử',
+        subtitle: 'Bao phủ trọn bộ Chương 6 đến Chương 11',
+        badge: 'Phần 3, 4 & 5',
+        badgeCls: 'bg-sky-100 text-sky-700',
+        timeMin: 25,
+        build: () => {
+          const pool = QUESTION_BANK.filter(q => q.chapter >= 6);
+          const mcqs = shuffleArr(pool.filter(q => q.type === 'mcq')).slice(0, 10);
+          const tfs = shuffleArr(pool.filter(q => q.type === 'tf')).slice(0, 5);
+          const shorts = shuffleArr(pool.filter(q => q.type === 'short')).slice(0, 3);
+          return [...mcqs, ...tfs, ...shorts];
+        },
+        countLabel: '18 câu (10 TN · 5 Đ/S · 3 TLN)'
+      },
+      {
+        id: 'tf_all',
+        title: 'Bộ đề Đúng / Sai — Bẫy lý thuyết',
+        subtitle: '22 mệnh đề dễ nhầm kinh điển trải đều 11 chương',
+        badge: 'Đúng / Sai',
+        badgeCls: 'bg-emerald-100 text-emerald-700',
+        timeMin: 15,
+        build: () => shuffleArr(QUESTION_BANK.filter(q => q.type === 'tf')),
+        countLabel: '22 câu Đúng / Sai'
+      },
+      {
+        id: 'short_all',
+        title: 'Bộ đề Trả lời ngắn — Bấm máy tính',
+        subtitle: '11 bài tập tính ra số cụ thể từ 11 chương (tự chấm sai số)',
+        badge: 'Trả lời ngắn',
+        badgeCls: 'bg-amber-100 text-amber-800',
+        timeMin: 20,
+        build: () => shuffleArr(QUESTION_BANK.filter(q => q.type === 'short')),
+        countLabel: '11 bài tính toán'
+      },
+      {
+        id: 'hard_all',
+        title: 'Đề tổng ôn Vận dụng & Nâng cao',
+        subtitle: 'Tuyển chọn 20 câu mức độ Vận dụng tổng hợp toàn môn',
+        badge: 'Vận dụng cao',
+        badgeCls: 'bg-rose-100 text-rose-700',
+        timeMin: 30,
+        build: () => shuffleArr(QUESTION_BANK.filter(q => q.difficulty === 'applied')).slice(0, 20),
+        countLabel: '20 câu Vận dụng'
+      }
+    ];
+
+    // COMPLETE FORMULAS FOR ALL 11 CHAPTERS
     const FORMULAS = [
       {
         chapter: 'Chương 1 — Cơ học chất điểm',
         badge: 'bg-indigo-100 text-indigo-700',
         items: [
-          { name: 'Vận tốc & Gia tốc', eq: 'v = dr/dt ;  a = dv/dt = a_t + a_n' },
-          { name: 'Gia tốc tiếp tuyến & pháp tuyến', eq: 'a_t = dv/dt ;  a_n = v² / r' },
-          { name: 'Chuyển động tròn', eq: 'v = ω × r ;  a_t = β × r ;  a_n = ω × v' },
-          { name: 'Định luật 2 Newton & Lực quán tính', eq: '∑F = m·a ;  F_qt = −m·A' },
-          { name: 'Động lượng & Định lí động lượng', eq: 'p = m·v ;  dp/dt = ∑F_ngoại lực' },
-          { name: 'Công, Động năng & Cơ năng', eq: 'A = ∫F·ds ;  E_d = mv²/2 ;  E_d2 − E_d1 = A' }
+          { name: 'Vận tốc & Gia tốc', eq: '$\\vec{v} = \\dfrac{d\\vec{r}}{dt} \\;;\\quad \\vec{a} = \\dfrac{d\\vec{v}}{dt} = \\vec{a}_t + \\vec{a}_n$', keywords: 'van toc gia toc' },
+          { name: 'Gia tốc tiếp tuyến & pháp tuyến', eq: '$a_t = \\dfrac{dv}{dt} \\;;\\quad a_n = \\dfrac{v^2}{r} \\;;\\quad a = \\sqrt{a_t^2 + a_n^2}$', keywords: 'tiep tuyen phap tuyen huong tam' },
+          { name: 'Định luật 2 Newton & Lực quán tính', eq: '$\\sum \\vec{F} = m\\vec{a} \\;;\\quad \\vec{F}_{qt} = -m\\vec{A}$', keywords: 'newton luc quan tinh' },
+          { name: 'Động lượng, Công & Định lí động năng', eq: '$\\dfrac{d\\vec{p}}{dt} = \\sum \\vec{F}_{\\text{ng}} \\;;\\quad A = \\int \\vec{F}\\cdot d\\vec{s} = E_{d2} - E_{d1}$', keywords: 'dong luong cong dong nang' }
         ]
       },
       {
         chapter: 'Chương 2 — Cơ học vật rắn',
         badge: 'bg-violet-100 text-violet-700',
         items: [
-          { name: 'Tọa độ khối tâm', eq: 'r_CM = (1/M)·∑m_i·r_i = (1/M)∫r·dm' },
-          { name: 'Momen lực & PT chuyển động quay', eq: 'M = r × F ;  M_Δ = I·β' },
-          { name: 'Momen quán tính & Huyghens–Steiner', eq: 'I = ∑m_i·r_i² ;  I = I_CM + m·d²' },
-          { name: 'I_CM một số vật hay gặp', eq: 'Thanh: ml²/12 ; Đĩa/trụ đặc: MR²/2 ; Cầu đặc: 2MR²/5' },
-          { name: 'Momen động lượng', eq: 'L_Δ = I·ω ;  dL_Δ/dt = M_Δ' },
-          { name: 'Động năng lăn không trượt', eq: 'E_d = (1/2)m·v_CM² + (1/2)I_CM·ω²  (v_CM = R·ω)' }
+          { name: 'Khối tâm & PT chuyển động quay', eq: '$\\vec{r}_{CM} = \\dfrac{1}{M}\\sum m_i \\vec{r}_i \\;;\\quad \\vec{M}_\\Delta = I\\vec{\\beta}$', keywords: 'khoi tam momen luc quay' },
+          { name: 'Momen quán tính & Huyghens–Steiner', eq: '$I = \\sum m_i r_i^2 \\;;\\quad I = I_{CM} + md^2$', keywords: 'momen quan tinh huyghens steiner' },
+          { name: '$I_{CM}$ vật đối xứng hay gặp', eq: 'Thanh: $\\dfrac{1}{12}ml^2$ ; Đĩa đặc: $\\dfrac{1}{2}MR^2$ ; Cầu đặc: $\\dfrac{2}{5}MR^2$', keywords: 'thanh dia tru cau dac' },
+          { name: 'Momen động lượng & Động năng lăn', eq: '$\\vec{L}_\\Delta = I\\vec{\\omega} \\;;\\quad E_d = \\dfrac{1}{2}mv_{CM}^2 + \\dfrac{1}{2}I_{CM}\\omega^2$', keywords: 'momen dong luong lan khong truot' }
+        ]
+      },
+      {
+        chapter: 'Chương 3 — Thuyết tương đối hẹp Einstein',
+        badge: 'bg-fuchsia-100 text-fuchsia-700',
+        items: [
+          { name: 'Hệ số Lorentz $\\gamma$', eq: '$\\gamma = \\dfrac{1}{\\sqrt{1 - \\dfrac{v^2}{c^2}}} \\ge 1 \\quad (c = 3\\times 10^8\\text{ m/s})$', keywords: 'lorentz gamma tuong doi' },
+          { name: 'Co độ dài & Giãn thời gian', eq: '$l = l_0\\sqrt{1 - \\dfrac{v^2}{c^2}} = \\dfrac{l_0}{\\gamma} \\;;\\quad \\Delta t = \\gamma\\,\\Delta t_0$', keywords: 'co do dai gian thoi gian' },
+          { name: 'Khối lượng & Năng lượng tương đối tính', eq: '$m = \\gamma m_0 \\;;\\quad E = mc^2 \\;;\\quad E_d = (m - m_0)c^2$', keywords: 'khoi luong nang luong einstein mc2' },
+          { name: 'Hệ thức năng lượng – động lượng', eq: '$E^2 = p^2 c^2 + m_0^2 c^4$', keywords: 'nang luong dong luong tuong doi' }
         ]
       },
       {
         chapter: 'Chương 4 — Thuyết ĐHPT & Khí lí tưởng',
         badge: 'bg-amber-100 text-amber-800',
         items: [
-          { name: 'Áp suất khí lí tưởng', eq: 'p = (2/3)·n₀·E_dtt  với  E_dtt = m·v²_tb / 2' },
-          { name: 'Phân đều động năng Maxwell', eq: 'E_1 bậc tự do = (1/2)·k_B·T  (k_B = 1,38×10⁻²³ J/K)' },
-          { name: 'Số bậc tự do i', eq: '1 nguyên tử: 3 ;  2 nguyên tử: 5 ;  ≥3 nguyên tử: 6' },
-          { name: 'Nội năng khí lí tưởng', eq: 'U = (m/M)·(i/2)·R·T  (R = 8,31 J/mol·K)' },
-          { name: 'Phương trình trạng thái', eq: 'p·V = (m/M)·R·T' }
+          { name: 'Áp suất khí lí tưởng & Phân đều động năng', eq: '$p = \\dfrac{2}{3}n_0 \\bar{E}_{dtt} \\;;\\quad \\bar{E}_{1\\text{ bậc}} = \\dfrac{1}{2}k_B T$', keywords: 'ap suat maxwell boltzmann' },
+          { name: 'Số bậc tự do $i$', eq: '1 nguyên tử: $3$ ; 2 nguyên tử: $5$ ; $\\ge 3$ nguyên tử: $6$', keywords: 'bac tu do nguyen tu' },
+          { name: 'Nội năng & PT trạng thái khí lí tưởng', eq: '$U = \\dfrac{m}{M}\\dfrac{i}{2}RT \\;;\\quad pV = \\dfrac{m}{M}RT$', keywords: 'noi nang phuong trinh trang thai' }
         ]
       },
       {
         chapter: 'Chương 5 — Nguyên lí Nhiệt động lực học',
         badge: 'bg-rose-100 text-rose-700',
         items: [
-          { name: 'Công & Nhiệt lượng nhận vào', eq: 'A = −∫p·dV ;  Q = ∫(m/M)·C·dT' },
-          { name: 'Nguyên lí I Nhiệt động lực học', eq: 'ΔU = A + Q  (Chu trình: ΔU = 0 ⇒ A + Q = 0)' },
-          { name: 'Nhiệt dung phân tử & chỉ số Poisson', eq: 'C_V = (i/2)R ;  C_p = C_V + R ;  γ = C_p/C_V = (i+2)/i' },
-          { name: 'Đẳng nhiệt & Đoạn nhiệt', eq: 'Đẳng nhiệt: pV = const, ΔU = 0 ; Đoạn nhiệt: pV^γ = const, Q = 0' },
-          { name: 'Entropy & Nguyên lí tăng Entropy', eq: 'dS ≥ δQ/T ;  Hệ cô lập thực tế: ΔS > 0' },
-          { name: 'Hiệu suất động cơ & Chu trình Carnot', eq: 'η = A\'/Q₁ = 1 + Q₂/Q₁ ≤ 1 − T₂/T₁ = η_C' }
+          { name: 'Nguyên lí I & Công khí nhận', eq: '$\\Delta U = A + Q \\;;\\quad A = -\\int_{(1)}^{(2)} p\\,dV$', keywords: 'nguyen li 1 cong nhiet' },
+          { name: 'Nhiệt dung phân tử & Đoạn nhiệt', eq: '$C_V = \\dfrac{i}{2}R \\;;\\; C_p = C_V + R \\;;\\; pV^\\gamma = \\text{const}\\;\\left(\\gamma = \\dfrac{i+2}{i}\\right)$', keywords: 'poisson doan nhiet dang nhiet' },
+          { name: 'Entropy & Chu trình Carnot', eq: '$dS \\ge \\dfrac{\\delta Q}{T} \\;;\\quad \\eta = \\dfrac{A\'}{Q_1} \\le 1 - \\dfrac{T_2}{T_1} = \\eta_C$', keywords: 'entropy carnot hieu suat' }
         ]
       },
       {
         chapter: 'Chương 6 — Trường tĩnh điện',
         badge: 'bg-sky-100 text-sky-700',
         items: [
-          { name: 'Định luật Coulomb & Điện trường', eq: 'F = k·|q₁q₂|/(εr²) ;  E = F/q₀ = k·q/(εr²)' },
-          { name: 'Tính chất thế & Hiệu điện thế', eq: '∮E·ds = 0 ;  V₁ − V₂ = ∫E·ds = A₁₂/q₀' },
-          { name: 'Vectơ điện cảm & Định lí Gauss', eq: 'D = εε₀E ;  Φ_e = ∮D·dS = ∑q_trong' },
-          { name: 'Mặt phẳng vô hạn tích điện đều', eq: 'D = σ/2 ;  E = σ/(2εε₀)' },
-          { name: 'Tụ điện phẳng', eq: 'C = q/(V₁−V₂) = εε₀S / d' },
-          { name: 'Năng lượng & Mật độ năng lượng', eq: 'W = (1/2)CU² = (1/2)QV ;  w = (1/2)E·D = (1/2)εε₀E²' }
+          { name: 'Coulomb, Điện trường & Điện thế', eq: '$F = k\\dfrac{|q_1 q_2|}{\\varepsilon r^2} \\;;\\quad \\oint \\vec{E}\\cdot d\\vec{s} = 0 \\;;\\quad V_1 - V_2 = \\int \\vec{E}\\cdot d\\vec{s}$', keywords: 'coulomb dien truong dien the' },
+          { name: 'Định lí Ostrogradski–Gauss & Mặt phẳng vô hạn', eq: '$\\Phi_e = \\oint_{(S)} \\vec{D}\\cdot d\\vec{S} = \\sum q_{\\text{trong}} \\;;\\quad E_{\\text{mp}} = \\dfrac{\\sigma}{2\\varepsilon\\varepsilon_0}$', keywords: 'gauss dien thong mat phang' },
+          { name: 'Tụ điện phẳng & Mật độ năng lượng', eq: '$C = \\dfrac{\\varepsilon\\varepsilon_0 S}{d} \\;;\\quad W = \\dfrac{1}{2}CU^2 \\;;\\quad w = \\dfrac{1}{2}\\varepsilon\\varepsilon_0 E^2$', keywords: 'tu dien nang luong mat do' }
+        ]
+      },
+      {
+        chapter: 'Chương 7 — Từ trường & Cảm ứng điện từ',
+        badge: 'bg-cyan-100 text-cyan-800',
+        items: [
+          { name: 'Biot–Savart–Laplace (Dây thẳng & Vòng tròn)', eq: '$B_{\\text{thẳng}} = \\dfrac{\\mu\\mu_0 I}{2\\pi r} \\;;\\quad B_{\\text{tròn}} = \\dfrac{\\mu\\mu_0 I}{2R} \\;;\\quad B_{\\text{ống}} = \\mu\\mu_0 n I$', keywords: 'biot savart cam ung tu' },
+          { name: 'Lực từ Ampère & Lực Lorentz', eq: '$d\\vec{F} = I\\,d\\vec{l} \\times \\vec{B} \\;;\\quad \\vec{F}_L = q(\\vec{v} \\times \\vec{B})$', keywords: 'ampere lorentz luc tu' },
+          { name: 'Định luật Faraday–Lenz & Tự cảm', eq: '$\\mathcal{E}_c = -\\dfrac{d\\Phi_m}{dt} \\;;\\quad \\mathcal{E}_{tc} = -L\\dfrac{dI}{dt} \\;;\\quad W_m = \\dfrac{1}{2}LI^2$', keywords: 'faraday lenz tu cam nang luong tu truong' }
+        ]
+      },
+      {
+        chapter: 'Chương 8 — Trường điện từ & Sóng điện từ',
+        badge: 'bg-teal-100 text-teal-800',
+        items: [
+          { name: 'Dòng điện dịch Maxwell', eq: '$\\vec{j}_d = \\dfrac{\\partial \\vec{D}}{\\partial t} \\;;\\quad \\oint \\vec{H}\\cdot d\\vec{l} = I_{\\text{dẫn}} + I_{\\text{dịch}}$', keywords: 'maxwell dong dien dich' },
+          { name: 'Vận tốc & Bước sóng điện từ', eq: '$v = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}} \\;;\\quad \\lambda = \\dfrac{c}{f} \\;;\\quad n = \\sqrt{\\varepsilon\\mu}$', keywords: 'song dien tu van toc buoc song' },
+          { name: 'Vectơ Poynting (Dòng năng lượng)', eq: '$\\vec{P} = \\vec{E} \\times \\vec{H} \\;;\\quad w = \\dfrac{1}{2}(\\vec{E}\\cdot\\vec{D} + \\vec{B}\\cdot\\vec{H})$', keywords: 'poynting nang luong dien tu' }
+        ]
+      },
+      {
+        chapter: 'Chương 9 — Quang học sóng',
+        badge: 'bg-emerald-100 text-emerald-800',
+        items: [
+          { name: 'Giao thoa khe Young', eq: '$i = \\dfrac{\\lambda D}{a} \\;;\\quad \\text{Cực đại: } \\Delta L = k\\lambda \\;;\\quad \\text{Cực tiểu: } \\left(k+\\dfrac{1}{2}\\right)\\lambda$', keywords: 'giao thoa young khoang van' },
+          { name: 'Nhiễu xạ 1 khe & Cách tử nhiễu xạ', eq: 'Cực tiểu 1 khe: $b\\sin\\varphi = k\\lambda$ ; Cực đại cách tử: $d\\sin\\varphi = k\\lambda$', keywords: 'nhieu xa khe hep cach tu' },
+          { name: 'Phân cực: Malus & Góc Brewster', eq: '$I = I_0\\cos^2\\alpha \\;;\\quad \\tan i_B = n_{21}$', keywords: 'phan cuc malus brewster' }
+        ]
+      },
+      {
+        chapter: 'Chương 10 — Bức xạ nhiệt & Lượng tử ánh sáng',
+        badge: 'bg-orange-100 text-orange-800',
+        items: [
+          { name: 'Stefan–Boltzmann & Dịch chuyển Wien', eq: '$R_T = \\sigma T^4 \\;;\\quad \\lambda_m T = b \\approx 2{,}898\\times 10^{-3}\\text{ m}\\cdot\\text{K}$', keywords: 'stefan boltzmann wien vat den' },
+          { name: 'Lượng tử Planck & Phương trình quang điện', eq: '$\\varepsilon = hf = \\dfrac{hc}{\\lambda} = A + \\dfrac{1}{2}mv_{0\\max}^2$', keywords: 'planck einstein quang dien cong thoat' },
+          { name: 'Hiệu ứng Compton', eq: '$\\Delta\\lambda = \\lambda\' - \\lambda = \\dfrac{h}{m_e c}(1 - \\cos\\theta) = \\Lambda_C(1 - \\cos\\theta)$', keywords: 'compton tan xa photon' }
+        ]
+      },
+      {
+        chapter: 'Chương 11 — Cơ học lượng tử',
+        badge: 'bg-purple-100 text-purple-800',
+        items: [
+          { name: 'Sóng vật chất de Broglie', eq: '$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv} \\quad (h = 6{,}625\\times 10^{-34}\\text{ J}\\cdot\\text{s})$', keywords: 'de broglie song vat chat' },
+          { name: 'Hệ thức bất định Heisenberg', eq: '$\\Delta x\\cdot\\Delta p_x \\ge \\dfrac{\\hbar}{2} \\;;\\quad \\Delta E\\cdot\\Delta t \\ge \\dfrac{\\hbar}{2} \\quad \\left(\\hbar = \\dfrac{h}{2\\pi}\\right)$', keywords: 'heisenberg bat dinh' },
+          { name: 'Hạt trong giếng thế 1 chiều', eq: '$E_n = \\dfrac{n^2 h^2}{8mL^2} = n^2 E_1 \\quad (n = 1, 2, 3, \\dots)$', keywords: 'gieng the schrodinger nang luong' }
         ]
       }
     ];
 
+    // Safe Math Rendering Helper (KaTeX)
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
     // Safe Storage Helpers
-    const STORAGE_KEY = 'vatli1_quiz_state_v1';
+    const STORAGE_KEY = 'vatli1_quiz_state_v2';
     function loadSavedData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vatli1_quiz_state_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
@@ -803,17 +1274,17 @@
       view: 'home',
       config: {
         mode: 'practice',
-        chapters: [1, 2, 4, 5, 6],
-        count: 10,
+        chapters: CHAPTERS.map(c => c.id),
+        type: 'all',
+        count: 15,
         difficulty: 'all',
         shuffle: true
       },
-      quiz: null, // { mode, questions, currentIndex, userAnswers, flagged, startTime, timerId, remainingSec, finished }
+      quiz: null,
       reviewFilter: 'all',
       modalAction: null
     };
 
-    // DOM Shortcuts
     const $ = (id) => document.getElementById(id);
 
     function showToast(msg) {
@@ -854,6 +1325,31 @@
 
     function getChapterMeta(chId) {
       return CHAPTERS.find(c => c.id === chId) || CHAPTERS[0];
+    }
+
+    function getTypeLabel(type) {
+      if (type === 'tf') return 'Đúng / Sai';
+      if (type === 'short') return 'Trả lời ngắn';
+      return 'Trắc nghiệm';
+    }
+
+    function evaluateAnswer(q, ans) {
+      if (ans === null || ans === undefined || ans === '') return false;
+      if (q.type === 'mcq') return ans === q.correctIndex;
+      if (q.type === 'tf') return ans === q.answer;
+      if (q.type === 'short') {
+        const cleaned = String(ans).trim().replace(/,/g, '.').replace(/\s+/g, '');
+        const num = Number(cleaned);
+        if (Number.isNaN(num)) return false;
+        const tol = q.tolerance !== undefined ? q.tolerance : Math.max(0.01, Math.abs(q.expectedNumber) * 0.02);
+        return Math.abs(num - q.expectedNumber) <= tol;
+      }
+      return false;
+    }
+
+    function isAnswered(q, ans) {
+      if (q.type === 'short') return ans !== null && ans !== undefined && String(ans).trim() !== '';
+      return ans !== null && ans !== undefined;
     }
 
     function switchView(target) {
@@ -913,13 +1409,57 @@
     function getFilteredPool() {
       return QUESTION_BANK.filter(q => {
         const chOk = state.config.chapters.includes(q.chapter);
+        const typeOk = state.config.type === 'all' || q.type === state.config.type;
         const diffOk = state.config.difficulty === 'all' || q.difficulty === state.config.difficulty;
-        return chOk && diffOk;
+        return chOk && typeOk && diffOk;
+      });
+    }
+
+    function renderPresets() {
+      const grid = $('presetGrid');
+      grid.innerHTML = '';
+      PRESET_EXAMS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3 hover:border-indigo-300 transition';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${p.badgeCls}">${p.badge}</span>
+              <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3 h-3"></i> ${p.timeMin} phút
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${p.subtitle}</p>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
+              ${p.countLabel}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-preset="${p.id}" data-launch="exam" class="preset-launch px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              Thi thử
+            </button>
+            <button type="button" data-preset="${p.id}" data-launch="practice" class="preset-launch px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+              Luyện tập
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.preset-launch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = PRESET_EXAMS.find(x => x.id === btn.dataset.preset);
+          if (!preset) return;
+          const qs = preset.build();
+          startQuiz(qs, btn.dataset.launch, preset.title, preset.timeMin * 60);
+        });
       });
     }
 
     function renderHome() {
-      // Stats
       const attempts = savedData.history.length;
       $('statTotalAttempts').textContent = attempts;
       if (attempts > 0) {
@@ -930,7 +1470,6 @@
       }
       $('statWeakCount').textContent = savedData.missedIds.length;
 
-      // Weak review button
       if (savedData.missedIds.length > 0) {
         $('btnStartWeak').classList.remove('hidden');
         $('btnStartWeakLabel').textContent = `Ôn ${savedData.missedIds.length} câu từng sai`;
@@ -938,7 +1477,8 @@
         $('btnStartWeak').classList.add('hidden');
       }
 
-      // Mode buttons
+      renderPresets();
+
       document.querySelectorAll('.mode-card').forEach(card => {
         const active = card.dataset.mode === state.config.mode;
         card.className = active
@@ -946,7 +1486,6 @@
           : 'mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition';
       });
 
-      // Chapter cards
       const grid = $('chapterGrid');
       grid.innerHTML = '';
       CHAPTERS.forEach(ch => {
@@ -955,14 +1494,14 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = selected
-          ? 'flex items-center justify-between p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 text-left transition'
-          : 'flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition';
+          ? 'flex items-center justify-between p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 text-left transition'
+          : 'flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition';
         btn.innerHTML = `
-          <div>
-            <div class="text-xs font-bold ${selected ? 'text-indigo-700' : 'text-slate-500'}">${ch.short}</div>
-            <div class="text-sm font-semibold text-slate-800">${ch.name}</div>
+          <div class="min-w-0 pr-2">
+            <div class="text-[11px] font-bold ${selected ? 'text-indigo-700' : 'text-slate-500'}">${ch.short}</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${ch.name}</div>
           </div>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}">${qCount} câu</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}">${qCount}</span>
         `;
         btn.addEventListener('click', () => {
           if (state.config.chapters.includes(ch.id)) {
@@ -980,7 +1519,7 @@
       });
 
       const allSelected = state.config.chapters.length === CHAPTERS.length;
-      $('btnToggleAllChapters').textContent = allSelected ? 'Chỉ chọn Chương 1' : 'Chọn tất cả';
+      $('btnToggleAllChapters').textContent = allSelected ? 'Chỉ chọn Ch. 1' : 'Chọn tất cả 11 chương';
 
       const pool = getFilteredPool();
       const targetCount = Math.min(pool.length, state.config.count);
@@ -988,27 +1527,31 @@
         ? `Khớp ${pool.length} câu trong ngân hàng — đề sẽ gồm ${targetCount} câu.`
         : 'Không có câu nào khớp bộ lọc hiện tại.';
       $('btnStartQuiz').disabled = pool.length === 0;
+      lucide.createIcons();
     }
 
     // START QUIZ
     function buildQuestionInstance(q, shuffleOptions) {
-      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
-      const finalOpts = shuffleOptions ? shuffleArr(indexed) : indexed;
-      return {
-        ...q,
-        renderedOptions: finalOpts.map(o => o.text),
-        correctIndex: finalOpts.findIndex(o => o.isCorrect)
-      };
+      if (q.type === 'mcq') {
+        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const finalOpts = shuffleOptions ? shuffleArr(indexed) : indexed;
+        return {
+          ...q,
+          renderedOptions: finalOpts.map(o => o.text),
+          correctIndex: finalOpts.findIndex(o => o.isCorrect)
+        };
+      }
+      return { ...q };
     }
 
-    function startQuiz(customQuestions = null, forcedMode = null) {
+    function startQuiz(customQuestions = null, forcedMode = null, customTitle = '', customTimeSec = null) {
       const mode = forcedMode || state.config.mode;
       let pool = customQuestions || getFilteredPool();
       if (pool.length === 0) {
         showToast('Không có câu hỏi nào để bắt đầu.');
         return;
       }
-      if (state.config.shuffle || customQuestions) {
+      if (!customQuestions && state.config.shuffle) {
         pool = shuffleArr(pool);
       }
       const limit = customQuestions ? pool.length : Math.min(pool.length, state.config.count);
@@ -1016,14 +1559,17 @@
 
       if (state.quiz && state.quiz.timerId) clearInterval(state.quiz.timerId);
 
+      const totalSec = customTimeSec || selected.length * 75;
       state.quiz = {
+        title: customTitle || 'Đề tự chọn',
         mode,
         questions: selected,
         currentIndex: 0,
         userAnswers: new Array(selected.length).fill(null),
+        checkedShort: new Array(selected.length).fill(false),
         flagged: new Array(selected.length).fill(false),
         startTime: Date.now(),
-        remainingSec: selected.length * 60,
+        remainingSec: totalSec,
         timerId: null,
         finished: false
       };
@@ -1068,94 +1614,225 @@
         ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700'
         : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700';
 
+      $('quizTitleBadge').textContent = qz.title;
       $('quizProgressText').textContent = `Câu ${idx + 1} / ${total}`;
       $('quizProgressBar').style.width = `${((idx + 1) / total) * 100}%`;
 
       $('qChapterTag').textContent = `${meta.short}: ${meta.name}`;
+      $('qTypeTag').textContent = getTypeLabel(q.type);
+      $('qTypeTag').className = q.type === 'tf'
+        ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700'
+        : q.type === 'short'
+          ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800'
+          : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700';
+
       $('qDiffTag').textContent = q.difficulty === 'basic' ? 'Mức độ: Cơ bản' : 'Mức độ: Vận dụng';
       $('qDiffTag').className = q.difficulty === 'basic'
         ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700'
-        : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800';
+        : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700';
 
       $('qText').textContent = q.text;
 
-      // Flag button state
       const flagged = qz.flagged[idx];
       $('btnFlag').className = flagged
         ? 'px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-xs sm:text-sm font-semibold text-amber-700 transition flex items-center gap-1.5'
         : 'px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5';
 
-      // Options
       const container = $('optionsContainer');
       container.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
-      const lockedInPractice = qz.mode === 'practice' && userAns !== null;
 
-      q.renderedOptions.forEach((optText, optIdx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.disabled = lockedInPractice;
+      let showFeedback = false;
 
-        let style = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800';
-        let badgeStyle = 'bg-slate-100 text-slate-600';
+      if (q.type === 'mcq') {
+        $('shortcutHint').textContent = 'Phím tắt: 1-4 chọn đáp án, ← / → chuyển câu';
+        const letters = ['A', 'B', 'C', 'D'];
+        const locked = qz.mode === 'practice' && userAns !== null;
+        showFeedback = locked;
 
-        if (qz.mode === 'exam') {
-          if (userAns === optIdx) {
-            style = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600';
-            badgeStyle = 'bg-indigo-600 text-white';
+        q.renderedOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = locked;
+
+          let style = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800';
+          let badgeStyle = 'bg-slate-100 text-slate-600';
+
+          if (qz.mode === 'exam') {
+            if (userAns === optIdx) {
+              style = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600';
+              badgeStyle = 'bg-indigo-600 text-white';
+            }
+          } else if (locked) {
+            if (optIdx === q.correctIndex) {
+              style = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white';
+            } else if (optIdx === userAns) {
+              style = 'border-rose-400 bg-rose-50 text-rose-950';
+              badgeStyle = 'bg-rose-600 text-white';
+            } else {
+              style = 'border-slate-200 bg-slate-50/70 text-slate-500 opacity-75';
+            }
           }
-        } else if (lockedInPractice) {
-          if (optIdx === q.correctIndex) {
-            style = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
-            badgeStyle = 'bg-emerald-600 text-white';
-          } else if (optIdx === userAns) {
-            style = 'border-rose-400 bg-rose-50 text-rose-950';
-            badgeStyle = 'bg-rose-600 text-white';
-          } else {
-            style = 'border-slate-200 bg-slate-50/70 text-slate-500 opacity-75';
+
+          btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${style}`;
+          const badge = document.createElement('span');
+          badge.className = `w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}`;
+          badge.textContent = letters[optIdx];
+          const label = document.createElement('span');
+          label.className = 'text-sm sm:text-[15px] leading-relaxed font-medium';
+          label.textContent = optText;
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.addEventListener('click', () => selectOption(optIdx));
+          container.appendChild(btn);
+        });
+      } else if (q.type === 'tf') {
+        $('shortcutHint').textContent = 'Phím tắt: 1 (Đúng) · 2 (Sai), ← / → chuyển câu';
+        const locked = qz.mode === 'practice' && userAns !== null;
+        showFeedback = locked;
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-3';
+
+        [
+          { val: true, title: 'ĐÚNG', sub: 'Mệnh đề chính xác', icon: 'check-circle-2' },
+          { val: false, title: 'SAI', sub: 'Mệnh đề chưa đúng', icon: 'x-circle' }
+        ].forEach(choice => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = locked;
+
+          let style = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800';
+          if (qz.mode === 'exam') {
+            if (userAns === choice.val) {
+              style = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600';
+            }
+          } else if (locked) {
+            if (choice.val === q.answer) {
+              style = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+            } else if (choice.val === userAns) {
+              style = 'border-rose-400 bg-rose-50 text-rose-950';
+            } else {
+              style = 'border-slate-200 bg-slate-50/70 text-slate-400 opacity-75';
+            }
           }
+
+          btn.className = `option-card p-5 rounded-2xl border-2 text-center flex flex-col items-center justify-center gap-1.5 ${style}`;
+          btn.innerHTML = `
+            <i data-lucide="${choice.icon}" class="w-6 h-6"></i>
+            <span class="text-base font-extrabold">${choice.title}</span>
+            <span class="text-xs opacity-75">${choice.sub}</span>
+          `;
+          btn.addEventListener('click', () => selectOption(choice.val));
+          grid.appendChild(btn);
+        });
+        container.appendChild(grid);
+      } else if (q.type === 'short') {
+        $('shortcutHint').textContent = 'Nhập số (dùng dấu chấm hoặc phẩy), nhấn Enter để kiểm tra';
+        const locked = qz.mode === 'practice' && qz.checkedShort[idx];
+        showFeedback = locked;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'space-y-3';
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5';
+
+        const inputGroup = document.createElement('div');
+        inputGroup.className = 'relative flex-1 flex items-center';
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.id = 'shortAnswerInput';
+        inp.placeholder = 'Nhập đáp số (VD: 12 hoặc 1,2)...';
+        inp.value = userAns !== null ? String(userAns) : '';
+        inp.disabled = locked;
+        inp.className = 'w-full rounded-xl border-2 border-slate-300 px-4 py-3 pr-16 text-base font-bold text-slate-900 bg-white focus:outline-none focus:border-indigo-600 disabled:bg-slate-100';
+
+        const unitBadge = document.createElement('span');
+        unitBadge.className = 'absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-600';
+        unitBadge.textContent = q.unit || '';
+
+        inp.addEventListener('input', (e) => {
+          qz.userAnswers[idx] = e.target.value;
+          renderPalette();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && qz.mode === 'practice' && !qz.checkedShort[idx]) {
+            e.preventDefault();
+            checkShortAnswer();
+          }
+        });
+
+        inputGroup.appendChild(inp);
+        if (q.unit) inputGroup.appendChild(unitBadge);
+        row.appendChild(inputGroup);
+
+        if (qz.mode === 'practice' && !locked) {
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shrink-0';
+          checkBtn.textContent = 'Kiểm tra';
+          checkBtn.addEventListener('click', checkShortAnswer);
+          row.appendChild(checkBtn);
         }
 
-        btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${style}`;
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${letters[optIdx]}</span>
-          <span class="text-sm sm:text-[15px] leading-snug font-medium">${optText}</span>
-        `;
-        btn.addEventListener('click', () => selectOption(optIdx));
-        container.appendChild(btn);
-      });
+        wrap.appendChild(row);
+        if (qz.mode === 'exam') {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-slate-500';
+          note.textContent = 'Đáp án của bạn được lưu tự động. Chấp nhận cả dấu phẩy (,) và dấu chấm (.) cho số thập phân.';
+          wrap.appendChild(note);
+        }
+        container.appendChild(wrap);
+      }
 
       // Instant Feedback
       const fb = $('feedbackBox');
-      if (lockedInPractice) {
-        const isRight = userAns === q.correctIndex;
+      if (showFeedback) {
+        const isRight = evaluateAnswer(q, qz.userAnswers[idx]);
         fb.classList.remove('hidden');
         fb.className = isRight
           ? 'rounded-xl p-4 border border-emerald-200 bg-emerald-50/70 text-emerald-950 text-sm leading-relaxed space-y-1.5 fade-in'
           : 'rounded-xl p-4 border border-rose-200 bg-rose-50/70 text-rose-950 text-sm leading-relaxed space-y-1.5 fade-in';
-        fb.innerHTML = `
-          <div class="font-bold flex items-center gap-2">
-            <span>${isRight ? '✓ Chính xác!' : '✗ Chưa chính xác — Giảng viên nhắc lại:'}</span>
-          </div>
-          <p class="text-slate-700">${q.explanation}</p>
-        `;
+        fb.innerHTML = '';
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'font-bold';
+        titleDiv.textContent = isRight
+          ? '✓ Chính xác!'
+          : (q.type === 'short' ? `✗ Chưa chính xác — Đáp số đúng: ${q.displayAnswer}` : '✗ Chưa chính xác — Giảng viên nhắc lại:');
+        const expP = document.createElement('p');
+        expP.className = 'text-slate-700 leading-relaxed';
+        expP.textContent = q.explanation;
+        fb.appendChild(titleDiv);
+        fb.appendChild(expP);
       } else {
         fb.classList.add('hidden');
       }
 
-      // Prev / Next buttons
       $('btnPrevQ').disabled = idx === 0;
       $('btnNextQ').querySelector('span').textContent = idx === total - 1 ? 'Nộp bài' : 'Câu tiếp';
 
+      renderMathIn($('viewQuiz'));
       renderPalette();
       lucide.createIcons();
     }
 
-    function selectOption(optIdx) {
+    function checkShortAnswer() {
+      const qz = state.quiz;
+      if (!qz) return;
+      const idx = qz.currentIndex;
+      if (!isAnswered(qz.questions[idx], qz.userAnswers[idx])) {
+        showToast('Hãy nhập đáp số trước khi kiểm tra!');
+        return;
+      }
+      qz.checkedShort[idx] = true;
+      renderQuizQuestion();
+    }
+
+    function selectOption(val) {
       const qz = state.quiz;
       if (!qz || qz.finished) return;
       if (qz.mode === 'practice' && qz.userAnswers[qz.currentIndex] !== null) return;
-      qz.userAnswers[qz.currentIndex] = optIdx;
+      qz.userAnswers[qz.currentIndex] = val;
       renderQuizQuestion();
     }
 
@@ -1163,7 +1840,7 @@
       const qz = state.quiz;
       const grid = $('paletteGrid');
       grid.innerHTML = '';
-      const answeredCount = qz.userAnswers.filter(a => a !== null).length;
+      const answeredCount = qz.questions.filter((q, i) => isAnswered(q, qz.userAnswers[i])).length;
       $('answeredSummary').textContent = `${answeredCount}/${qz.questions.length} đã làm`;
 
       qz.questions.forEach((q, i) => {
@@ -1171,12 +1848,13 @@
         btn.type = 'button';
         const isCurrent = i === qz.currentIndex;
         const ans = qz.userAnswers[i];
+        const done = isAnswered(q, ans);
         const isFlagged = qz.flagged[i];
 
         let cls = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
-        if (ans !== null) {
-          if (qz.mode === 'practice') {
-            cls = ans === q.correctIndex
+        if (done) {
+          if (qz.mode === 'practice' && (q.type !== 'short' || qz.checkedShort[i])) {
+            cls = evaluateAnswer(q, ans)
               ? 'bg-emerald-100 border-emerald-400 text-emerald-800'
               : 'bg-rose-100 border-rose-400 text-rose-800';
           } else {
@@ -1206,7 +1884,7 @@
     function confirmSubmitQuiz() {
       const qz = state.quiz;
       if (!qz) return;
-      const unanswered = qz.userAnswers.filter(a => a === null).length;
+      const unanswered = qz.questions.filter((q, i) => !isAnswered(q, qz.userAnswers[i])).length;
       if (unanswered > 0) {
         openModal(
           'Nộp bài kiểm tra?',
@@ -1233,7 +1911,7 @@
       qz.questions.forEach((q, i) => {
         if (!chapterStats[q.chapter]) chapterStats[q.chapter] = { total: 0, correct: 0 };
         chapterStats[q.chapter].total++;
-        const isRight = qz.userAnswers[i] === q.correctIndex;
+        const isRight = evaluateAnswer(q, qz.userAnswers[i]);
         if (isRight) {
           correct++;
           chapterStats[q.chapter].correct++;
@@ -1248,6 +1926,7 @@
       const scoreTen = total > 0 ? Number(((correct / total) * 10).toFixed(1)) : 0;
 
       savedData.history.unshift({
+        title: qz.title,
         date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
         mode: qz.mode,
         correct,
@@ -1255,35 +1934,34 @@
         scoreTen,
         elapsedSec
       });
-      if (savedData.history.length > 20) savedData.history.pop();
+      if (savedData.history.length > 30) savedData.history.pop();
       persistData(savedData);
 
-      // Render Results
+      $('resHeading').textContent = `Kết quả: ${qz.title}`;
       $('resScoreTen').textContent = scoreTen.toFixed(1);
       $('resCorrectRatio').textContent = `${correct}/${total}`;
       $('resTimeUsed').textContent = formatTime(elapsedSec);
 
       let gradeText = 'Cần ôn tập lại';
       let gradeCls = 'bg-rose-100 text-rose-700';
-      let comment = 'Bạn còn hổng khá nhiều kiến thức nền. Hãy xem kỹ lời giải từng câu sai bên dưới rồi bấm "Làm lại các câu sai ngay".';
+      let comment = 'Bạn còn hổng khá nhiều kiến thức. Hãy xem kỹ lời giải từng câu sai bên dưới rồi bấm "Làm lại các câu sai ngay".';
       if (scoreTen >= 8.5) {
-        gradeText = 'Xuất sắc';
+        gradeText = 'Xuất sắc (Điểm A)';
         gradeCls = 'bg-emerald-100 text-emerald-700';
-        comment = 'Rất vững bản chất vật lí! Bạn đã làm chủ tốt các khái niệm và công thức cốt lõi.';
+        comment = 'Rất vững bản chất Vật Lí 1! Bạn hoàn toàn tự tin bước vào kỳ thi kết thúc học phần.';
       } else if (scoreTen >= 7.0) {
-        gradeText = 'Khá tốt';
+        gradeText = 'Khá tốt (Điểm B)';
         gradeCls = 'bg-sky-100 text-sky-700';
-        comment = 'Nền tảng khá ổn, chỉ còn một vài chi tiết vận dụng hoặc bẫy khái niệm cần rà soát lại.';
+        comment = 'Nền tảng khá ổn, chỉ còn một vài chi tiết vận dụng hoặc bẫy Đúng/Sai cần rà soát lại.';
       } else if (scoreTen >= 5.0) {
-        gradeText = 'Trung bình';
+        gradeText = 'Trung bình (Điểm C)';
         gradeCls = 'bg-amber-100 text-amber-800';
-        comment = 'Bạn nắm được ý chính nhưng dễ nhầm khi sang bài toán suy luận. Hãy tập trung ôn các chương có tỉ lệ thấp.';
+        comment = 'Đạt mức qua môn nhưng còn rủi ro ở phần tính toán. Hãy tập trung ôn lại các chương có tỉ lệ thấp.';
       }
       $('resGradeBadge').textContent = gradeText;
       $('resGradeBadge').className = `inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ${gradeCls}`;
       $('resComment').textContent = comment;
 
-      // Chapter bars
       const bars = $('resChapterBars');
       bars.innerHTML = '';
       Object.keys(chapterStats).map(Number).sort((a, b) => a - b).forEach(chId => {
@@ -1304,12 +1982,11 @@
         bars.appendChild(row);
       });
 
-      // Retry missed button
       if (missedNow.length > 0) {
         $('btnRetryMissed').classList.remove('hidden');
         $('btnRetryMissed').onclick = () => {
           const rawMissed = missedNow.map(mq => QUESTION_BANK.find(b => b.id === mq.id)).filter(Boolean);
-          startQuiz(rawMissed, 'practice');
+          startQuiz(rawMissed, 'practice', 'Ôn lại các câu sai');
         };
       } else {
         $('btnRetryMissed').classList.add('hidden');
@@ -1318,6 +1995,25 @@
       state.reviewFilter = 'all';
       renderReviewList();
       doSwitchView('results');
+    }
+
+    function formatUserAnswerDisplay(q, userAns) {
+      if (!isAnswered(q, userAns)) return 'Bỏ trống';
+      if (q.type === 'mcq') {
+        const letters = ['A', 'B', 'C', 'D'];
+        return `(${letters[userAns]}) ${q.renderedOptions[userAns]}`;
+      }
+      if (q.type === 'tf') return userAns ? 'ĐÚNG' : 'SAI';
+      return `${userAns} ${q.unit || ''}`.trim();
+    }
+
+    function formatCorrectAnswerDisplay(q) {
+      if (q.type === 'mcq') {
+        const letters = ['A', 'B', 'C', 'D'];
+        return `(${letters[q.correctIndex]}) ${q.renderedOptions[q.correctIndex]}`;
+      }
+      if (q.type === 'tf') return q.answer ? 'ĐÚNG' : 'SAI';
+      return q.displayAnswer || `${q.expectedNumber} ${q.unit || ''}`.trim();
     }
 
     function renderReviewList() {
@@ -1333,14 +2029,13 @@
 
       const list = $('reviewList');
       list.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
 
       const items = qz.questions.map((q, i) => ({
         q,
         idx: i,
         userAns: qz.userAnswers[i],
         flagged: qz.flagged[i],
-        isRight: qz.userAnswers[i] === q.correctIndex
+        isRight: evaluateAnswer(q, qz.userAnswers[i])
       })).filter(item => {
         if (state.reviewFilter === 'wrong') return !item.isRight;
         if (state.reviewFilter === 'flagged') return item.flagged;
@@ -1358,25 +2053,47 @@
         card.className = `rounded-xl border p-4 space-y-3 ${isRight ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'}`;
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isRight ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                Câu ${idx + 1} · ${isRight ? 'Đúng' : (userAns === null ? 'Bỏ trống' : 'Sai')}
+                Câu ${idx + 1} · ${isRight ? 'Đúng' : (!isAnswered(q, userAns) ? 'Bỏ trống' : 'Sai')}
               </span>
-              <span class="text-xs text-slate-500 font-medium">${meta.short}</span>
+              <span class="text-xs text-slate-500 font-medium">${meta.short} · ${getTypeLabel(q.type)}</span>
               ${flagged ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Đã đánh dấu</span>' : ''}
             </div>
           </div>
-          <div class="text-sm font-bold text-slate-900">${q.text}</div>
-          <div class="space-y-1.5 text-xs sm:text-sm">
-            ${!isRight && userAns !== null ? `<div class="text-rose-700"><strong>Bạn chọn (${letters[userAns]}):</strong> ${q.renderedOptions[userAns]}</div>` : ''}
-            <div class="text-emerald-700"><strong>Đáp án đúng (${letters[q.correctIndex]}):</strong> ${q.renderedOptions[q.correctIndex]}</div>
-          </div>
-          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 border border-slate-200/80 rounded-lg p-3 leading-relaxed">
-            <strong class="text-indigo-700">Giải thích:</strong> ${q.explanation}
-          </div>
+          <div class="text-sm font-bold text-slate-900 leading-relaxed rev-q-text"></div>
+          <div class="space-y-1.5 text-xs sm:text-sm rev-ans-wrap"></div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 border border-slate-200/80 rounded-lg p-3 leading-relaxed rev-exp-box"></div>
         `;
+        card.querySelector('.rev-q-text').textContent = q.text;
+        const ansWrap = card.querySelector('.rev-ans-wrap');
+        if (!isRight && isAnswered(q, userAns)) {
+          const wrongDiv = document.createElement('div');
+          wrongDiv.className = 'text-rose-700';
+          wrongDiv.innerHTML = `<strong>Bạn trả lời:</strong> `;
+          const sp = document.createElement('span');
+          sp.textContent = formatUserAnswerDisplay(q, userAns);
+          wrongDiv.appendChild(sp);
+          ansWrap.appendChild(wrongDiv);
+        }
+        const rightDiv = document.createElement('div');
+        rightDiv.className = 'text-emerald-700';
+        rightDiv.innerHTML = `<strong>Đáp án đúng:</strong> `;
+        const spR = document.createElement('span');
+        spR.textContent = formatCorrectAnswerDisplay(q);
+        rightDiv.appendChild(spR);
+        ansWrap.appendChild(rightDiv);
+
+        const expBox = card.querySelector('.rev-exp-box');
+        expBox.innerHTML = `<strong class="text-indigo-700">Giải thích:</strong> `;
+        const spE = document.createElement('span');
+        spE.textContent = q.explanation;
+        expBox.appendChild(spE);
+
         list.appendChild(card);
       });
+
+      renderMathIn(list);
     }
 
     // RENDER FORMULAS
@@ -1390,28 +2107,45 @@
           !qLower ||
           it.name.toLowerCase().includes(qLower) ||
           it.eq.toLowerCase().includes(qLower) ||
+          (it.keywords && it.keywords.toLowerCase().includes(qLower)) ||
           group.chapter.toLowerCase().includes(qLower)
         );
         if (matched.length === 0) return;
 
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3';
-        card.innerHTML = `
-          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg ${group.badge}">${group.chapter}</span>
-          <div class="divide-y divide-slate-100">
-            ${matched.map(it => `
-              <div class="py-2.5 first:pt-1 last:pb-0">
-                <div class="text-xs font-semibold text-slate-500 mb-1">${it.name}</div>
-                <div class="font-mono text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100 overflow-x-auto">${it.eq}</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
+        const headerSpan = document.createElement('span');
+        headerSpan.className = `inline-block text-xs font-bold px-2.5 py-1 rounded-lg ${group.badge}`;
+        headerSpan.textContent = group.chapter;
+        card.appendChild(headerSpan);
+
+        const listWrap = document.createElement('div');
+        listWrap.className = 'divide-y divide-slate-100';
+        matched.forEach(it => {
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'py-3 first:pt-1 last:pb-0';
+
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'text-xs font-semibold text-slate-500 mb-1.5';
+          nameDiv.textContent = it.name;
+
+          const eqDiv = document.createElement('div');
+          eqDiv.className = 'formula-box text-sm text-slate-900 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-100 overflow-x-auto leading-relaxed';
+          eqDiv.textContent = it.eq;
+
+          itemDiv.appendChild(nameDiv);
+          itemDiv.appendChild(eqDiv);
+          listWrap.appendChild(itemDiv);
+        });
+
+        card.appendChild(listWrap);
         container.appendChild(card);
       });
 
       if (container.children.length === 0) {
         container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Không tìm thấy công thức phù hợp với "${query}".</div>`;
+      } else {
+        renderMathIn(container);
       }
     }
 
@@ -1424,7 +2158,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
             <div class="text-slate-400 flex justify-center"><i data-lucide="clipboard-list" class="w-10 h-10"></i></div>
             <div class="font-bold text-slate-800">Chưa có lượt làm bài nào</div>
-            <p class="text-sm text-slate-500">Hoàn thành bài kiểm tra đầu tiên để hệ thống ghi nhận điểm số và câu cần ôn.</p>
+            <p class="text-sm text-slate-500">Hoàn thành một bộ đề để hệ thống ghi nhận điểm số và câu cần ôn.</p>
           </div>
         `;
         lucide.createIcons();
@@ -1437,9 +2171,9 @@
         row.className = 'bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs';
         row.innerHTML = `
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl font-extrabold text-sm flex items-center justify-center ${badgeCls}">${h.scoreTen.toFixed(1)}</div>
+            <div class="w-11 h-11 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${badgeCls}">${h.scoreTen.toFixed(1)}</div>
             <div>
-              <div class="text-sm font-bold text-slate-900">Lần #${savedData.history.length - i} · ${h.mode === 'exam' ? 'Thi thử bấm giờ' : 'Luyện tập'}</div>
+              <div class="text-sm font-bold text-slate-900">${h.title || ('Lần #' + (savedData.history.length - i))} · ${h.mode === 'exam' ? 'Thi thử' : 'Luyện tập'}</div>
               <div class="text-xs text-slate-500">${h.date} · Thời gian ${formatTime(h.elapsedSec)}</div>
             </div>
           </div>
@@ -1462,6 +2196,14 @@
       });
     });
 
+    $('btnSelectPart12').addEventListener('click', () => {
+      state.config.chapters = [1, 2, 3, 4, 5];
+      renderHome();
+    });
+    $('btnSelectPart345').addEventListener('click', () => {
+      state.config.chapters = [6, 7, 8, 9, 10, 11];
+      renderHome();
+    });
     $('btnToggleAllChapters').addEventListener('click', () => {
       state.config.chapters = state.config.chapters.length === CHAPTERS.length
         ? [1]
@@ -1469,6 +2211,10 @@
       renderHome();
     });
 
+    $('selectType').addEventListener('change', (e) => {
+      state.config.type = e.target.value;
+      renderHome();
+    });
     $('selectCount').addEventListener('change', (e) => {
       state.config.count = Number(e.target.value);
       renderHome();
@@ -1484,7 +2230,7 @@
     $('btnStartQuiz').addEventListener('click', () => startQuiz());
     $('btnStartWeak').addEventListener('click', () => {
       const weakQs = QUESTION_BANK.filter(q => savedData.missedIds.includes(q.id));
-      startQuiz(weakQs, 'practice');
+      startQuiz(weakQs, 'practice', 'Ôn tập các câu từng sai');
     });
 
     $('btnExitQuiz').addEventListener('click', () => switchView('home'));
@@ -1549,12 +2295,18 @@
     document.addEventListener('keydown', (e) => {
       if (state.view !== 'quiz' || !state.quiz || state.quiz.finished) return;
       if (!$('modalOverlay').classList.contains('hidden')) return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+      const q = state.quiz.questions[state.quiz.currentIndex];
       const key = e.key.toLowerCase();
-      if (['1', '2', '3', '4'].includes(key)) {
-        selectOption(Number(key) - 1);
-      } else if (['a', 'b', 'c', 'd'].includes(key)) {
-        selectOption(key.charCodeAt(0) - 97);
-      } else if (e.key === 'ArrowRight') {
+      if (q.type === 'mcq') {
+        if (['1', '2', '3', '4'].includes(key)) selectOption(Number(key) - 1);
+        else if (['a', 'b', 'c', 'd'].includes(key)) selectOption(key.charCodeAt(0) - 97);
+      } else if (q.type === 'tf') {
+        if (key === '1' || key === 'd') selectOption(true);
+        else if (key === '2' || key === 's') selectOption(false);
+      }
+      if (e.key === 'ArrowRight') {
         if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
           state.quiz.currentIndex++;
           renderQuizQuestion();
@@ -1565,6 +2317,13 @@
           renderQuizQuestion();
         }
       }
+    });
+
+    // Re-render math once deferred KaTeX finishes loading
+    window.addEventListener('load', () => {
+      if (state.view === 'quiz') renderMathIn($('viewQuiz'));
+      if (state.view === 'formulas') renderMathIn($('formulaContainer'));
+      if (state.view === 'results') renderMathIn($('reviewList'));
     });
 
     // Init
