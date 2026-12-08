@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vật Lí 1 — Hệ Thống Kiểm Tra & Ôn Tập</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .formula {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    .formula-block {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #0f172a;
+      display: inline-block;
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vec {
+      display: inline-block;
+      position: relative;
+      font-style: italic;
+    }
+    .vec::after {
+      content: "→";
+      position: absolute;
+      top: -0.58em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65em;
+      font-style: normal;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 text-left group">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition">
+          <i data-lucide="atom" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-sm sm:text-base">Vật Lí 1</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">Kiểm tra &amp; Ôn tập 7.0102.01</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button id="navHome" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-indigo-50 text-indigo-700">
+          Tạo đề
+        </button>
+        <button id="navFormulas" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:bg-slate-100">
+          Công thức
+        </button>
+        <button id="navHistory" type="button" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:bg-slate-100">
+          Tiến độ
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2"></div>
+
+  <!-- Modal Overlay -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <div class="flex items-start gap-3">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900">Xác nhận</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Hủy</button>
+        <button id="modalConfirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW 1: HOME / CONFIG -->
+    <section id="viewHome" class="fade-in space-y-6">
+      <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium mb-3">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            25 câu hỏi chuẩn bám sát 5 chương tài liệu
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hệ thống Kiểm tra Vật Lí 1</h1>
+          <p class="text-indigo-100 text-sm sm:text-base mt-2 leading-relaxed">
+            Chọn chế độ thi thử có bấm giờ hoặc luyện tập chấm ngay cùng nhận xét chi tiết của giảng viên để phát hiện và lấp đầy lỗ hổng kiến thức.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/15 max-w-lg text-center sm:text-left">
+          <div>
+            <div id="statTotalAttempts" class="text-xl sm:text-2xl font-bold">0</div>
+            <div class="text-xs text-indigo-200">Lượt làm bài</div>
+          </div>
+          <div>
+            <div id="statAvgScore" class="text-xl sm:text-2xl font-bold">—</div>
+            <div class="text-xs text-indigo-200">Điểm TB (thang 10)</div>
+          </div>
+          <div>
+            <div id="statWeakCount" class="text-xl sm:text-2xl font-bold">0</div>
+            <div class="text-xs text-indigo-200">Câu cần ôn lại</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Config Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
+        <!-- Mode Selection -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-3">1. Chọn chế độ kiểm tra</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-mode="practice" class="mode-card text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="book-open-check" class="w-4 h-4 text-indigo-600"></i>
+                  Luyện tập (Chấm ngay)
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Khuyên dùng</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5">Xem ngay đáp án đúng/sai và phân tích bản chất từ giảng viên sau từng câu.</p>
+            </button>
+
+            <button type="button" data-mode="exam" class="mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="timer" class="w-4 h-4 text-rose-600"></i>
+                  Thi thử (Bấm giờ)
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Nghiêm túc</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5">Ẩn đáp án cho đến khi nộp bài, có đồng hồ đếm ngược (1 phút/câu) và đánh giá điểm.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter Filter -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-sm font-bold text-slate-900">2. Phạm vi kiến thức</label>
+            <button id="btnToggleAllChapters" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">Chọn tất cả</button>
+          </div>
+          <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Count & Difficulty -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+          <div>
+            <label for="selectCount" class="block text-xs font-bold text-slate-700 mb-1.5">Số lượng câu hỏi</label>
+            <select id="selectCount" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="5">5 câu (Nhanh)</option>
+              <option value="10" selected>10 câu (Tiêu chuẩn)</option>
+              <option value="15">15 câu (Tổng hợp)</option>
+              <option value="99">Toàn bộ câu khớp lọc</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectDifficulty" class="block text-xs font-bold text-slate-700 mb-1.5">Mức độ</label>
+            <select id="selectDifficulty" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all" selected>Tất cả mức độ</option>
+              <option value="basic">Cơ bản (Bản chất &amp; khái niệm)</option>
+              <option value="applied">Vận dụng (Tính toán &amp; suy luận)</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer select-none">
+              <input id="chkShuffle" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+              <span class="text-sm font-medium text-slate-700">Xáo trộn câu &amp; đáp án</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div id="matchingCountHint" class="text-xs text-slate-500">Đang có 25 câu hỏi khả dụng.</div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnStartWeak" type="button" class="hidden px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 transition flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span id="btnStartWeakLabel">Ôn câu từng sai</span>
+            </button>
+            <button id="btnStartQuiz" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Bắt đầu làm bài
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ WORKSPACE -->
+    <section id="viewQuiz" class="hidden fade-in space-y-4">
+      <!-- Quiz Header Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btnExitQuiz" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Thoát bài kiểm tra">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="quizModeBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Luyện tập</span>
+              <span id="quizProgressText" class="text-sm font-bold text-slate-800">Câu 1 / 10</span>
+            </div>
+            <div class="w-36 sm:w-52 h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+              <div id="quizProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="timerBox" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-mono text-sm font-bold border border-rose-200">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="timerDisplay">10:00</span>
+          </div>
+          <button id="btnFlag" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
+            <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Đánh dấu</span>
+          </button>
+          <button id="btnSubmitQuiz" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Body Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="qChapterTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Chương 1</span>
+            <span id="qDiffTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700">Cơ bản</span>
+          </div>
+
+          <h2 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h2>
+
+          <div id="optionsContainer" class="space-y-2.5"></div>
+
+          <!-- Instant Feedback (Practice Mode) -->
+          <div id="feedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed space-y-1.5"></div>
+
+          <!-- Footer Navigation -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button id="btnPrevQ" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition flex items-center gap-1.5">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              Câu trước
+            </button>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Phím tắt: 1-4 chọn đáp án, ← / → chuyển câu</span>
+            <button id="btnNextQ" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition flex items-center gap-1.5">
+              <span>Câu tiếp</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Danh sách câu hỏi</h3>
+            <span id="answeredSummary" class="text-xs font-semibold text-slate-500">0/10 đã làm</span>
+          </div>
+          <div id="paletteGrid" class="grid grid-cols-5 gap-2"></div>
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-500">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đang xem</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Đã chọn</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Chưa làm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & DIAGNOSTICS -->
+    <section id="viewResults" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span id="resGradeBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 mb-2">Xuất sắc</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Kết quả kiểm tra</h2>
+            <p id="resComment" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 shrink-0">
+            <div class="text-center">
+              <div id="resScoreTen" class="text-3xl font-extrabold text-indigo-600">0.0</div>
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Thang 10</div>
+            </div>
+            <div class="h-10 w-px bg-slate-200"></div>
+            <div class="text-sm space-y-1">
+              <div class="font-semibold text-slate-800">Đúng: <span id="resCorrectRatio" class="text-emerald-600">0/0</span></div>
+              <div class="text-xs text-slate-500">Thời gian: <span id="resTimeUsed">00:00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter Breakdown -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Phân tích độ vững theo từng chương</h3>
+          <div id="resChapterBars" class="space-y-3"></div>
+        </div>
+
+        <!-- Result Actions -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2.5">
+          <button id="btnRetryMissed" type="button" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            Làm lại các câu sai ngay
+          </button>
+          <button id="btnNewQuizFromRes" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            Tạo đề mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-900">Chi tiết lời giải &amp; Nhận xét</h3>
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-review-filter="all" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs">Tất cả</button>
+            <button type="button" data-review-filter="wrong" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold text-slate-600">Câu sai</button>
+            <button type="button" data-review-filter="flagged" class="rev-filter px-3 py-1 rounded-lg text-xs font-semibold text-slate-600">Đánh dấu</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FORMULA CHEAT SHEET -->
+    <section id="viewFormulas" class="hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Kho công thức cốt lõi Vật Lí 1</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Tổng hợp chuẩn từ 5 chương trong slide bài giảng để tra cứu nhanh trước khi thi.</p>
+        </div>
+        <input id="formulaSearch" type="text" placeholder="Tìm công thức, định luật..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div id="formulaContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- VIEW 5: PROGRESS HISTORY -->
+    <section id="viewHistory" class="hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Lịch sử &amp; Tiến độ ôn tập</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Theo dõi các lần kiểm tra và danh sách câu hỏi bạn cần củng cố.</p>
+        </div>
+        <button id="btnClearHistory" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
+          Xóa dữ liệu tiến độ
+        </button>
+      </div>
+      <div id="historyList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const CHAPTERS = [
+      { id: 1, short: 'Chương 1', name: 'Cơ học chất điểm', color: 'indigo' },
+      { id: 2, short: 'Chương 2', name: 'Cơ học vật rắn', color: 'violet' },
+      { id: 4, short: 'Chương 4', name: 'Thuyết ĐHPT & Khí lí tưởng', color: 'amber' },
+      { id: 5, short: 'Chương 5', name: 'Nguyên lí Nhiệt động lực học', color: 'rose' },
+      { id: 6, short: 'Chương 6', name: 'Trường tĩnh điện', color: 'sky' }
+    ];
+
+    const QUESTION_BANK = [
+      // CHƯƠNG 1: CƠ HỌC CHẤT ĐIỂM
+      {
+        id: 'c1_1', chapter: 1, difficulty: 'basic',
+        text: 'Một chiếc ô tô chạy với tốc độ không đổi 40 km/h đi qua một khúc cua hình cung tròn bán kính r. Kết luận nào sau đây là đúng?',
+        options: [
+          'Gia tốc tiếp tuyến a_t = 0, nhưng gia tốc pháp tuyến a_n = v²/r ≠ 0 nên tổng hợp lực tác dụng lên xe khác 0.',
+          'Vì tốc độ không đổi nên vectơ gia tốc bằng 0 và tổng hợp lực tác dụng lên xe bằng 0.',
+          'Gia tốc tiếp tuyến a_t ≠ 0, còn gia tốc pháp tuyến a_n = 0.',
+          'Gia tốc của xe bằng 0 vì xe chuyển động tròn đều.'
+        ],
+        answer: 0,
+        explanation: 'Vận tốc là đại lượng vectơ. Khi vào cua, độ lớn v không đổi nên gia tốc tiếp tuyến a_t = dv/dt = 0, nhưng phương vận tốc liên tục đổi nên có gia tốc pháp tuyến (hướng tâm) a_n = v²/r ≠ 0. Theo định luật 2 Newton (∑F = ma), tổng hợp lực tác dụng lên xe bắt buộc khác 0.'
+      },
+      {
+        id: 'c1_2', chapter: 1, difficulty: 'basic',
+        text: 'Trong chuyển động ném xiên trong trường trọng lực (bỏ qua sức cản không khí), tầm xa được tính bằng công thức x_max = (v₀²·sin 2α)/g. Với cùng vận tốc đầu v₀, tầm xa đạt lớn nhất khi góc ném α bằng bao nhiêu?',
+        options: [
+          'α = 45°',
+          'α = 60°',
+          'α = 30°',
+          'α = 90°'
+        ],
+        answer: 0,
+        explanation: 'Tầm xa x_max = (v₀²·sin 2α)/g đạt cực đại khi sin 2α = 1, tức 2α = 90° hay α = 45°. (Còn độ cao cực đại y_max = v₀²sin²α / (2g) đạt lớn nhất khi α = 90°).'
+      },
+      {
+        id: 'c1_3', chapter: 1, difficulty: 'applied',
+        text: 'Một vật khối lượng m trượt xuống một mặt phẳng nghiêng góc θ so với phương ngang, hệ số ma sát trượt là μ_k. Biểu thức gia tốc của vật dọc theo mặt phẳng nghiêng là:',
+        options: [
+          'a = (sin θ − μ_k·cos θ)·g',
+          'a = (cos θ − μ_k·sin θ)·g',
+          'a = (sin θ + μ_k·cos θ)·g',
+          'a = g·sin θ'
+        ],
+        answer: 0,
+        explanation: 'Chiếu định luật 2 Newton lên trục vuông góc mặt phẳng nghiêng: N = mg·cos θ ⇒ f_k = μ_k·mg·cos θ. Chiếu lên trục song song hướng xuống: mg·sin θ − f_k = ma ⇒ a = (sin θ − μ_k·cos θ)·g.'
+      },
+      {
+        id: 'c1_4', chapter: 1, difficulty: 'basic',
+        text: 'Xét một hệ quy chiếu phi quán tính O\' chuyển động tịnh tiến với gia tốc A ≠ 0 so với hệ quy chiếu quán tính O. Lực quán tính tác dụng lên vật khối lượng m trong hệ O\' có đặc điểm nào?',
+        options: [
+          'F_qt = −m·A, luôn ngược chiều với gia tốc của hệ quy chiếu và chỉ xuất hiện trong hệ phi quán tính.',
+          'F_qt = +m·A, luôn cùng chiều với gia tốc của hệ quy chiếu.',
+          'Xuất hiện trong cả hệ quy chiếu quán tính và phi quán tính.',
+          'Có độ lớn tỉ lệ với vận tốc của hệ quy chiếu O\'.'
+        ],
+        answer: 0,
+        explanation: 'Từ quy tắc cộng gia tốc a\' = a − A ⇒ ma\' = F − mA. Số hạng F_qt = −mA là lực quán tính, luôn ngược chiều gia tốc A của hệ quy chiếu và chỉ xuất hiện khi khảo sát trong hệ phi quán tính.'
+      },
+      {
+        id: 'c1_5', chapter: 1, difficulty: 'applied',
+        text: 'Một ngoại lực không đổi F tác dụng lên chất điểm đang chuyển động, hợp với vectơ dịch chuyển s một góc θ > 90°. Nếu đây là ngoại lực duy nhất sinh công, kết luận nào đúng?',
+        options: [
+          'Lực thực hiện công cản (A < 0) và làm động năng của chất điểm giảm.',
+          'Lực thực hiện công phát động (A > 0) và làm động năng tăng.',
+          'Công của lực bằng 0 và động năng không đổi.',
+          'Công luôn dương vì lực có độ lớn dương.'
+        ],
+        answer: 0,
+        explanation: 'A = F·s·cos θ. Khi θ > 90° thì cos θ < 0 ⇒ A < 0 (công cản). Theo định lí động năng: E_d2 − E_d1 = A < 0, do đó động năng giảm.'
+      },
+
+      // CHƯƠNG 2: CƠ HỌC VẬT RẮN
+      {
+        id: 'c2_1', chapter: 2, difficulty: 'basic',
+        text: 'Phương trình cơ bản của chuyển động quay của vật rắn quanh một trục cố định Δ là biểu thức nào sau đây?',
+        options: [
+          'M_Δ = I·β (với M_Δ là momen ngoại lực đối với trục, I là momen quán tính, β là gia tốc góc)',
+          'M_Δ = m·β',
+          'M_Δ = I·ω',
+          'F = I·a_t'
+        ],
+        answer: 0,
+        explanation: 'Trong chuyển động quay quanh trục cố định, momen lực M_Δ đóng vai trò như lực F, momen quán tính I = ∑m_i·r_i² đóng vai trò như khối lượng m, và gia tốc góc β tương ứng với gia tốc a: M_Δ = I·β.'
+      },
+      {
+        id: 'c2_2', chapter: 2, difficulty: 'applied',
+        text: 'Biết momen quán tính của thanh đồng chất dài l, khối lượng m đối với trục đi qua khối tâm và vuông góc với thanh là I_CM = (1/12)ml². Áp dụng định lí Huyghens–Steiner, momen quán tính đối với trục song song đi qua một đầu thanh là:',
+        options: [
+          'I = (1/3)ml²',
+          'I = (1/4)ml²',
+          'I = (7/12)ml²',
+          'I = (1/2)ml²'
+        ],
+        answer: 0,
+        explanation: 'Khoảng cách giữa hai trục song song là d = l/2. Theo định lí Huyghens–Steiner: I = I_CM + m·d² = (1/12)ml² + m(l/2)² = (1/12 + 3/12)ml² = (1/3)ml².'
+      },
+      {
+        id: 'c2_3', chapter: 2, difficulty: 'basic',
+        text: 'Một vật rắn khối lượng m, momen quán tính đối với trục qua khối tâm là I_CM đang lăn không trượt trên mặt phẳng với vận tốc khối tâm v_CM và vận tốc góc ω. Động năng toàn phần của vật là:',
+        options: [
+          'E_d = (1/2)m·v_CM² + (1/2)I_CM·ω²',
+          'E_d = (1/2)I_CM·ω²',
+          'E_d = (1/2)m·v_CM²',
+          'E_d = I_CM·ω² + m·v_CM²'
+        ],
+        answer: 0,
+        explanation: 'Chuyển động lăn không trượt là sự kết hợp của chuyển động tịnh tiến khối tâm và chuyển động quay quanh khối tâm, nên động năng bằng tổng động năng tịnh tiến (1/2)mv_CM² và động năng quay (1/2)I_CM·ω².'
+      },
+      {
+        id: 'c2_4', chapter: 2, difficulty: 'applied',
+        text: 'Thả đồng thời 3 vật đồng chất cùng khối lượng M, cùng bán kính R lăn không trượt từ đỉnh một mặt phẳng nghiêng: quả cầu đặc (I = 2/5 MR²), trụ đặc (I = 1/2 MR²) và vành tròn mỏng (I = MR²). Vật nào tới chân dốc đầu tiên?',
+        options: [
+          'Quả cầu đặc tới đầu tiên, vành tròn mỏng tới sau cùng.',
+          'Vành tròn mỏng tới đầu tiên, quả cầu đặc tới sau cùng.',
+          'Cả ba vật tới chân dốc cùng một lúc vì có cùng khối lượng M.',
+          'Trụ đặc tới đầu tiên.'
+        ],
+        answer: 0,
+        explanation: 'Gia tốc khối tâm khi lăn không trượt là a_CM = (g·sin θ) / (1 + I/(MR²)). Quả cầu đặc có tỉ số I/(MR²) = 2/5 nhỏ nhất nên tốn ít thế năng cho việc quay nhất, chuyển nhiều năng lượng thành tịnh tiến nhất ⇒ gia tốc lớn nhất và về đích đầu tiên.'
+      },
+      {
+        id: 'c2_5', chapter: 2, difficulty: 'basic',
+        text: 'Theo định lí momen động lượng đối với một trục cố định (dL_Δ/dt = M_Δ), khi nào momen động lượng L_Δ = I·ω của hệ được bảo toàn?',
+        options: [
+          'Khi tổng momen ngoại lực đối với trục quay bằng 0 (M_Δ = 0).',
+          'Khi tổng ngoại lực bằng 0 và vận tốc góc luôn bằng 0.',
+          'Khi momen quán tính I không đổi theo thời gian.',
+          'Khi vật chỉ có chuyển động tịnh tiến.'
+        ],
+        answer: 0,
+        explanation: 'Từ dL_Δ/dt = M_Δ, nếu M_Δ = 0 thì L_Δ = I·ω = const. Nhờ đó, nếu nội lực làm thay đổi sự phân bố khối lượng (I thay đổi), vận tốc góc ω sẽ tự điều chỉnh ngược lại để tích I·ω không đổi.'
+      },
+
+      // CHƯƠNG 4: THUYẾT ĐỘNG HỌC PHÂN TỬ - KHÍ LÍ TƯỞNG
+      {
+        id: 'c4_1', chapter: 4, difficulty: 'basic',
+        text: 'Theo thuyết động học phân tử, công thức cơ bản liên hệ áp suất p của khối khí lí tưởng với mật độ phân tử n₀ và động năng tịnh tiến trung bình E_dtt của một phân tử là:',
+        options: [
+          'p = (2/3)·n₀·E_dtt',
+          'p = (3/2)·n₀·E_dtt',
+          'p = (1/3)·n₀·E_dtt',
+          'p = n₀·E_dtt'
+        ],
+        answer: 0,
+        explanation: 'Từ phân tích va chạm đàn hồi của phân tử lên thành bình: p = (1/3)n₀·m·v²_tb = (2/3)n₀·(m·v²_tb / 2) = (2/3)n₀·E_dtt.'
+      },
+      {
+        id: 'c4_2', chapter: 4, difficulty: 'basic',
+        text: 'Trong tài liệu Chương 4, số bậc tự do i của các phân tử khí lí tưởng 1 nguyên tử (như He), 2 nguyên tử (như O₂) và 3 nguyên tử trở lên (như NH₃, CO₂) lần lượt là:',
+        options: [
+          'i = 3; i = 5; i = 6',
+          'i = 1; i = 2; i = 3',
+          'i = 3; i = 4; i = 5',
+          'i = 2; i = 4; i = 6'
+        ],
+        answer: 0,
+        explanation: 'Phân tử 1 nguyên tử chỉ tịnh tiến theo 3 trục (i = 3); phân tử 2 nguyên tử thêm 2 bậc quay (i = 5); phân tử từ 3 nguyên tử trở lên (theo bảng trong slide Chương 4) có 3 bậc tịnh tiến + 3 bậc quay (i = 6).'
+      },
+      {
+        id: 'c4_3', chapter: 4, difficulty: 'basic',
+        text: 'Theo định luật phân đều động năng cho các bậc tự do của Maxwell, động năng trung bình ứng với MỘT bậc tự do của một phân tử khí ở nhiệt độ tuyệt đối T bằng:',
+        options: [
+          '(1/2)·k_B·T',
+          '(3/2)·k_B·T',
+          'k_B·T',
+          '(1/2)·R·T'
+        ],
+        answer: 0,
+        explanation: 'Maxwell chứng minh động năng trung bình của phân tử phân đều cho các bậc tự do, mỗi bậc tự do nhận đúng (1/2)k_B·T (với k_B = 1,38×10⁻²³ J/K là hằng số Boltzmann).'
+      },
+      {
+        id: 'c4_4', chapter: 4, difficulty: 'applied',
+        text: 'Một khối khí lí tưởng gồm 2 mol khí O₂ (phân tử 2 nguyên tử, i = 5) ở nhiệt độ tuyệt đối T. Nội năng U của khối khí này là:',
+        options: [
+          'U = 5RT',
+          'U = 3RT',
+          'U = (5/2)RT',
+          'U = 6RT'
+        ],
+        answer: 0,
+        explanation: 'Nội năng khí lí tưởng là tổng động năng các phân tử: U = (m/M)·(i/2)·RT. Với số mol n = m/M = 2 và i = 5, ta có U = 2·(5/2)RT = 5RT.'
+      },
+      {
+        id: 'c4_5', chapter: 4, difficulty: 'basic',
+        text: 'Phát biểu nào sau đây KHÔNG đúng với mô hình khí lí tưởng trong Thuyết động học phân tử?',
+        options: [
+          'Các phân tử khí luôn tương tác hút/đẩy mạnh với nhau ở mọi khoảng cách.',
+          'Kích thước của các phân tử rất nhỏ so với khoảng cách giữa chúng.',
+          'Các phân tử chuyển động hỗn loạn không ngừng và va chạm đàn hồi.',
+          'Nhiệt độ tuyệt đối tỉ lệ với động năng phân tử trung bình.'
+        ],
+        answer: 0,
+        explanation: 'Trong mô hình khí lí tưởng, các phân tử không tương tác với nhau trừ lúc va chạm, do đó thế năng tương tác phân tử bằng 0 và nội năng chỉ còn là tổng động năng của các phân tử.'
+      },
+
+      // CHƯƠNG 5: CÁC NGUYÊN LÍ NHIỆT ĐỘNG LỰC HỌC
+      {
+        id: 'c5_1', chapter: 5, difficulty: 'basic',
+        text: 'Trong nhiệt động lực học, cặp đại lượng nào sau đây đều là HÀM TRẠNG THÁI (độ biến thiên chỉ phụ thuộc trạng thái đầu và cuối, không phụ thuộc cách thức biến đổi)?',
+        options: [
+          'Nội năng (U) và Entropy (S)',
+          'Công (A) và Nhiệt lượng (Q)',
+          'Nội năng (U) và Công (A)',
+          'Nhiệt lượng (Q) và Entropy (S)'
+        ],
+        answer: 0,
+        explanation: 'Nội năng U và Entropy S là hàm trạng thái (trong một chu trình kín, ΔU = 0 và ΔS = 0). Ngược lại, công A và nhiệt lượng Q phụ thuộc vào đường đi trên đồ thị p–V nên là hàm quá trình.'
+      },
+      {
+        id: 'c5_2', chapter: 5, difficulty: 'applied',
+        text: 'Một khối khí lí tưởng thực hiện quá trình giãn nở ĐẲNG NHIỆT (T = const). Theo Nguyên lí I nhiệt động lực học (ΔU = A + Q), kết luận nào đúng?',
+        options: [
+          'ΔU = 0; nhiệt lượng khối khí nhận vào chuyển hoàn toàn thành công mà khí sinh ra (Q = −A = A\').',
+          'Q = 0; công sinh ra lấy từ độ giảm nội năng.',
+          'A = 0; toàn bộ nhiệt lượng làm tăng nội năng.',
+          'Nội năng tăng tỉ lệ thuận với thể tích V.'
+        ],
+        answer: 0,
+        explanation: 'Với khí lí tưởng, U = (m/M)(i/2)RT chỉ phụ thuộc T. Khi T = const thì ΔU = 0 ⇒ A + Q = 0 ⇒ Q = −A = A\'. Toàn bộ nhiệt nhận được dùng để sinh công giãn nở.'
+      },
+      {
+        id: 'c5_3', chapter: 5, difficulty: 'basic',
+        text: 'Trong quá trình ĐOẠN NHIỆT thuận nghịch (Q = 0) của khí lí tưởng, phương trình liên hệ p–V và độ biến thiên Entropy ΔS là:',
+        options: [
+          'p·V^γ = const (với γ = C_p/C_V = (i+2)/i) và ΔS = 0 (đẳng entropy).',
+          'p·V = const và ΔS > 0.',
+          'p/T = const và ΔS = 0.',
+          'p·V^γ = const và ΔS < 0.'
+        ],
+        answer: 0,
+        explanation: 'Quá trình đoạn nhiệt không trao đổi nhiệt (δQ = 0) nên tuân theo phương trình Poisson p·V^γ = const. Vì thuận nghịch và δQ = 0 nên dS = δQ/T = 0 ⇒ ΔS = 0 (còn gọi là quá trình đẳng entropy).'
+      },
+      {
+        id: 'c5_4', chapter: 5, difficulty: 'basic',
+        text: 'Nguyên lí tăng Entropy khẳng định điều gì về động cơ vĩnh cửu loại II (động cơ hoạt động tuần hoàn, sinh công chỉ bằng cách lấy nhiệt từ MỘT nguồn nhiệt duy nhất)?',
+        options: [
+          'Không tồn tại; muốn tạo động cơ nhiệt sinh công phải có ít nhất 2 nguồn nhiệt (nguồn nóng và nguồn lạnh).',
+          'Có thể tồn tại nếu loại bỏ hoàn toàn lực ma sát.',
+          'Tồn tại miễn là tuân thủ định luật bảo toàn năng lượng (Nguyên lí I).',
+          'Chỉ tồn tại khi tác nhân là khí lí tưởng đơn nguyên tử.'
+        ],
+        answer: 0,
+        explanation: 'Với 1 nguồn nhiệt T, sau 1 chu trình ΔS_tác nhân = 0 nên ΔS_hệ = −Q/T ≥ 0 ⇒ Q ≤ 0. Kết hợp ΔU = A + Q = 0 ⇒ công sinh ra A\' = −A = Q ≤ 0. Do đó không thể sinh công dương chỉ từ 1 nguồn nhiệt.'
+      },
+      {
+        id: 'c5_5', chapter: 5, difficulty: 'applied',
+        text: 'Một động cơ nhiệt chạy theo chu trình Carnot thuận nghịch giữa nguồn nóng có nhiệt độ T₁ = 600 K và nguồn lạnh T₂ = 300 K. Hiệu suất cực đại của động cơ là bao nhiêu?',
+        options: [
+          '50%',
+          '100%',
+          '25%',
+          '66,7%'
+        ],
+        answer: 0,
+        explanation: 'Theo định lí Carnot, hiệu suất của động cơ chạy theo chu trình Carnot là η_C = 1 − T₂/T₁ = 1 − 300/600 = 0,5 = 50%. Mọi động cơ thực tế cùng hai nguồn này đều có hiệu suất nhỏ hơn 50%.'
+      },
+
+      // CHƯƠNG 6: TRƯỜNG TĨNH ĐIỆN
+      {
+        id: 'c6_1', chapter: 6, difficulty: 'basic',
+        text: 'Tính chất thế của trường tĩnh điện được thể hiện qua hệ thức lưu số của vectơ cường độ điện trường dọc theo một đường cong kín bất kỳ như thế nào?',
+        options: [
+          '∮ E·ds = 0 (công của lực tĩnh điện không phụ thuộc hình dạng đường đi).',
+          '∮ E·ds = ∑q_i / ε₀',
+          '∮ E·ds = V₁ − V₂ ≠ 0',
+          '∮ E·ds luôn dương nếu có điện tích dương bên trong.'
+        ],
+        answer: 0,
+        explanation: 'Công dịch chuyển điện tích q₀ trong trường tĩnh điện chỉ phụ thuộc điểm đầu và điểm cuối. Khi đi hết một đường cong kín (điểm đầu trùng điểm cuối), công A = 0 ⇒ ∮ E·ds = 0.'
+      },
+      {
+        id: 'c6_2', chapter: 6, difficulty: 'basic',
+        text: 'Theo định lí Ostrogradski–Gauss trong môi trường đồng nhất, đẳng hướng, điện thông Φ_e = ∮ D·dS gửi qua một mặt kín (S) bằng:',
+        options: [
+          'Tổng đại số các điện tích nằm bên trong mặt kín (S).',
+          'Tổng đại số tất cả các điện tích nằm bên ngoài mặt kín (S).',
+          'Luôn bằng 0 với mọi mặt kín.',
+          'Tích của cường độ điện trường và diện tích mặt kín.'
+        ],
+        answer: 0,
+        explanation: 'Định lí Ostrogradski–Gauss: Φ_e = ∮_(S) D·dS = ∑q_i (với q_i nằm trong S). Các điện tích nằm ngoài mặt kín đóng góp điện thông tổng cộng bằng 0.'
+      },
+      {
+        id: 'c6_3', chapter: 6, difficulty: 'applied',
+        text: 'Một mặt phẳng rộng vô hạn tích điện đều với mật độ điện mặt σ đặt trong môi trường đồng nhất có hằng số điện môi ε. Cường độ điện trường tại điểm cách mặt phẳng một khoảng h có độ lớn là:',
+        options: [
+          'E = σ / (2εε₀) — là điện trường đều, không phụ thuộc khoảng cách h.',
+          'E = σ / (εε₀) — giảm theo khoảng cách h.',
+          'E = σ / (4πεε₀h²)',
+          'E = σ·h / (2εε₀)'
+        ],
+        answer: 0,
+        explanation: 'Chọn mặt kín Gauss hình trụ dài 2h xuyên vuông góc qua mặt phẳng, ta được 2D·S_đáy = σ·S_đáy ⇒ D = σ/2 ⇒ E = D/(εε₀) = σ/(2εε₀), hoàn toàn không phụ thuộc h.'
+      },
+      {
+        id: 'c6_4', chapter: 6, difficulty: 'basic',
+        text: 'Khi một vật dẫn ở trạng thái cân bằng tĩnh điện, phát biểu nào sau đây là SAI?',
+        options: [
+          'Điện tích phân bố đều khắp toàn bộ thể tích bên trong lòng vật dẫn.',
+          'Cường độ điện trường bên trong vật dẫn bằng 0.',
+          'Vật dẫn là một khối đẳng thế (điện thế bên trong và trên bề mặt bằng nhau).',
+          'Ở sát bên ngoài mặt vật dẫn, các đường sức điện trường vuông góc với mặt vật dẫn.'
+        ],
+        answer: 0,
+        explanation: 'Ở trạng thái cân bằng tĩnh điện, E_trong = 0. Áp dụng định lí Gauss cho bất kỳ mặt kín nào nằm trong lòng vật dẫn sẽ suy ra ∑q_trong = 0. Do đó điện tích chỉ phân bố trên bề mặt ngoài của vật dẫn.'
+      },
+      {
+        id: 'c6_5', chapter: 6, difficulty: 'applied',
+        text: 'Điện dung C của tụ điện phẳng (diện tích mỗi bản S, khoảng cách giữa hai bản d, hằng số điện môi ε) và mật độ năng lượng điện trường w giữa hai bản tụ lần lượt có biểu thức:',
+        options: [
+          'C = (εε₀S)/d  và  w = (1/2)E·D = (1/2)εε₀E²',
+          'C = (εε₀d)/S  và  w = E·D',
+          'C = (εε₀S)/(2d)  và  w = (1/2)C·U²',
+          'C = S/(εε₀d)  và  w = (1/2)ε₀E'
+        ],
+        answer: 0,
+        explanation: 'Tụ phẳng có C = q/(V₁−V₂) = εε₀S/d. Năng lượng tích trữ W = (1/2)C(V₁−V₂)² = (1/2)(εε₀E)·E·(S·d). Chia cho thể tích S·d ta được mật độ năng lượng điện trường w = (1/2)E·D = (1/2)εε₀E².'
+      }
+    ];
+
+    const FORMULAS = [
+      {
+        chapter: 'Chương 1 — Cơ học chất điểm',
+        badge: 'bg-indigo-100 text-indigo-700',
+        items: [
+          { name: 'Vận tốc & Gia tốc', eq: 'v = dr/dt ;  a = dv/dt = a_t + a_n' },
+          { name: 'Gia tốc tiếp tuyến & pháp tuyến', eq: 'a_t = dv/dt ;  a_n = v² / r' },
+          { name: 'Chuyển động tròn', eq: 'v = ω × r ;  a_t = β × r ;  a_n = ω × v' },
+          { name: 'Định luật 2 Newton & Lực quán tính', eq: '∑F = m·a ;  F_qt = −m·A' },
+          { name: 'Động lượng & Định lí động lượng', eq: 'p = m·v ;  dp/dt = ∑F_ngoại lực' },
+          { name: 'Công, Động năng & Cơ năng', eq: 'A = ∫F·ds ;  E_d = mv²/2 ;  E_d2 − E_d1 = A' }
+        ]
+      },
+      {
+        chapter: 'Chương 2 — Cơ học vật rắn',
+        badge: 'bg-violet-100 text-violet-700',
+        items: [
+          { name: 'Tọa độ khối tâm', eq: 'r_CM = (1/M)·∑m_i·r_i = (1/M)∫r·dm' },
+          { name: 'Momen lực & PT chuyển động quay', eq: 'M = r × F ;  M_Δ = I·β' },
+          { name: 'Momen quán tính & Huyghens–Steiner', eq: 'I = ∑m_i·r_i² ;  I = I_CM + m·d²' },
+          { name: 'I_CM một số vật hay gặp', eq: 'Thanh: ml²/12 ; Đĩa/trụ đặc: MR²/2 ; Cầu đặc: 2MR²/5' },
+          { name: 'Momen động lượng', eq: 'L_Δ = I·ω ;  dL_Δ/dt = M_Δ' },
+          { name: 'Động năng lăn không trượt', eq: 'E_d = (1/2)m·v_CM² + (1/2)I_CM·ω²  (v_CM = R·ω)' }
+        ]
+      },
+      {
+        chapter: 'Chương 4 — Thuyết ĐHPT & Khí lí tưởng',
+        badge: 'bg-amber-100 text-amber-800',
+        items: [
+          { name: 'Áp suất khí lí tưởng', eq: 'p = (2/3)·n₀·E_dtt  với  E_dtt = m·v²_tb / 2' },
+          { name: 'Phân đều động năng Maxwell', eq: 'E_1 bậc tự do = (1/2)·k_B·T  (k_B = 1,38×10⁻²³ J/K)' },
+          { name: 'Số bậc tự do i', eq: '1 nguyên tử: 3 ;  2 nguyên tử: 5 ;  ≥3 nguyên tử: 6' },
+          { name: 'Nội năng khí lí tưởng', eq: 'U = (m/M)·(i/2)·R·T  (R = 8,31 J/mol·K)' },
+          { name: 'Phương trình trạng thái', eq: 'p·V = (m/M)·R·T' }
+        ]
+      },
+      {
+        chapter: 'Chương 5 — Nguyên lí Nhiệt động lực học',
+        badge: 'bg-rose-100 text-rose-700',
+        items: [
+          { name: 'Công & Nhiệt lượng nhận vào', eq: 'A = −∫p·dV ;  Q = ∫(m/M)·C·dT' },
+          { name: 'Nguyên lí I Nhiệt động lực học', eq: 'ΔU = A + Q  (Chu trình: ΔU = 0 ⇒ A + Q = 0)' },
+          { name: 'Nhiệt dung phân tử & chỉ số Poisson', eq: 'C_V = (i/2)R ;  C_p = C_V + R ;  γ = C_p/C_V = (i+2)/i' },
+          { name: 'Đẳng nhiệt & Đoạn nhiệt', eq: 'Đẳng nhiệt: pV = const, ΔU = 0 ; Đoạn nhiệt: pV^γ = const, Q = 0' },
+          { name: 'Entropy & Nguyên lí tăng Entropy', eq: 'dS ≥ δQ/T ;  Hệ cô lập thực tế: ΔS > 0' },
+          { name: 'Hiệu suất động cơ & Chu trình Carnot', eq: 'η = A\'/Q₁ = 1 + Q₂/Q₁ ≤ 1 − T₂/T₁ = η_C' }
+        ]
+      },
+      {
+        chapter: 'Chương 6 — Trường tĩnh điện',
+        badge: 'bg-sky-100 text-sky-700',
+        items: [
+          { name: 'Định luật Coulomb & Điện trường', eq: 'F = k·|q₁q₂|/(εr²) ;  E = F/q₀ = k·q/(εr²)' },
+          { name: 'Tính chất thế & Hiệu điện thế', eq: '∮E·ds = 0 ;  V₁ − V₂ = ∫E·ds = A₁₂/q₀' },
+          { name: 'Vectơ điện cảm & Định lí Gauss', eq: 'D = εε₀E ;  Φ_e = ∮D·dS = ∑q_trong' },
+          { name: 'Mặt phẳng vô hạn tích điện đều', eq: 'D = σ/2 ;  E = σ/(2εε₀)' },
+          { name: 'Tụ điện phẳng', eq: 'C = q/(V₁−V₂) = εε₀S / d' },
+          { name: 'Năng lượng & Mật độ năng lượng', eq: 'W = (1/2)CU² = (1/2)QV ;  w = (1/2)E·D = (1/2)εε₀E²' }
+        ]
+      }
+    ];
+
+    // Safe Storage Helpers
+    const STORAGE_KEY = 'vatli1_quiz_state_v1';
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            missedIds: Array.isArray(parsed.missedIds) ? parsed.missedIds : []
+          };
+        }
+      } catch (e) {}
+      return { history: [], missedIds: [] };
+    }
+    function persistData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    // App State
+    let savedData = loadSavedData();
+    const state = {
+      view: 'home',
+      config: {
+        mode: 'practice',
+        chapters: [1, 2, 4, 5, 6],
+        count: 10,
+        difficulty: 'all',
+        shuffle: true
+      },
+      quiz: null, // { mode, questions, currentIndex, userAnswers, flagged, startTime, timerId, remainingSec, finished }
+      reviewFilter: 'all',
+      modalAction: null
+    };
+
+    // DOM Shortcuts
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const box = $('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel = 'Xác nhận') {
+      $('modalTitle').textContent = title;
+      $('modalMessage').textContent = message;
+      $('modalConfirm').textContent = confirmLabel;
+      state.modalAction = onConfirm;
+      $('modalOverlay').classList.remove('hidden');
+    }
+    function closeModal() {
+      $('modalOverlay').classList.add('hidden');
+      state.modalAction = null;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getChapterMeta(chId) {
+      return CHAPTERS.find(c => c.id === chId) || CHAPTERS[0];
+    }
+
+    function switchView(target) {
+      if (state.quiz && !state.quiz.finished && target !== 'quiz') {
+        if (target === 'formulas' && state.quiz.mode === 'exam') {
+          showToast('Đang trong chế độ Thi thử — không thể mở kho công thức!');
+          return;
+        }
+        openModal(
+          'Rời khỏi bài kiểm tra?',
+          'Tiến trình bài làm hiện tại sẽ không được lưu nếu bạn rời đi ngay bây giờ.',
+          () => {
+            clearInterval(state.quiz.timerId);
+            state.quiz = null;
+            doSwitchView(target);
+          },
+          'Rời khỏi'
+        );
+        return;
+      }
+      doSwitchView(target);
+    }
+
+    function doSwitchView(target) {
+      state.view = target;
+      ['viewHome', 'viewQuiz', 'viewResults', 'viewFormulas', 'viewHistory'].forEach(id => {
+        $(id).classList.add('hidden');
+      });
+      const map = {
+        home: 'viewHome',
+        quiz: 'viewQuiz',
+        results: 'viewResults',
+        formulas: 'viewFormulas',
+        history: 'viewHistory'
+      };
+      $(map[target]).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const navMap = { home: 'navHome', formulas: 'navFormulas', history: 'navHistory' };
+      if (navMap[target]) {
+        const activeBtn = $(navMap[target]);
+        activeBtn.classList.add('bg-indigo-50', 'text-indigo-700');
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+      }
+
+      if (target === 'home') renderHome();
+      if (target === 'formulas') renderFormulas($('formulaSearch').value);
+      if (target === 'history') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // RENDER HOME
+    function getFilteredPool() {
+      return QUESTION_BANK.filter(q => {
+        const chOk = state.config.chapters.includes(q.chapter);
+        const diffOk = state.config.difficulty === 'all' || q.difficulty === state.config.difficulty;
+        return chOk && diffOk;
+      });
+    }
+
+    function renderHome() {
+      // Stats
+      const attempts = savedData.history.length;
+      $('statTotalAttempts').textContent = attempts;
+      if (attempts > 0) {
+        const avg = savedData.history.reduce((s, h) => s + h.scoreTen, 0) / attempts;
+        $('statAvgScore').textContent = avg.toFixed(1);
+      } else {
+        $('statAvgScore').textContent = '—';
+      }
+      $('statWeakCount').textContent = savedData.missedIds.length;
+
+      // Weak review button
+      if (savedData.missedIds.length > 0) {
+        $('btnStartWeak').classList.remove('hidden');
+        $('btnStartWeakLabel').textContent = `Ôn ${savedData.missedIds.length} câu từng sai`;
+      } else {
+        $('btnStartWeak').classList.add('hidden');
+      }
+
+      // Mode buttons
+      document.querySelectorAll('.mode-card').forEach(card => {
+        const active = card.dataset.mode === state.config.mode;
+        card.className = active
+          ? 'mode-card text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition'
+          : 'mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition';
+      });
+
+      // Chapter cards
+      const grid = $('chapterGrid');
+      grid.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const selected = state.config.chapters.includes(ch.id);
+        const qCount = QUESTION_BANK.filter(q => q.chapter === ch.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = selected
+          ? 'flex items-center justify-between p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 text-left transition'
+          : 'flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition';
+        btn.innerHTML = `
+          <div>
+            <div class="text-xs font-bold ${selected ? 'text-indigo-700' : 'text-slate-500'}">${ch.short}</div>
+            <div class="text-sm font-semibold text-slate-800">${ch.name}</div>
+          </div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}">${qCount} câu</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.config.chapters.includes(ch.id)) {
+            if (state.config.chapters.length === 1) {
+              showToast('Cần chọn ít nhất 1 chương!');
+              return;
+            }
+            state.config.chapters = state.config.chapters.filter(id => id !== ch.id);
+          } else {
+            state.config.chapters.push(ch.id);
+          }
+          renderHome();
+        });
+        grid.appendChild(btn);
+      });
+
+      const allSelected = state.config.chapters.length === CHAPTERS.length;
+      $('btnToggleAllChapters').textContent = allSelected ? 'Chỉ chọn Chương 1' : 'Chọn tất cả';
+
+      const pool = getFilteredPool();
+      const targetCount = Math.min(pool.length, state.config.count);
+      $('matchingCountHint').textContent = pool.length > 0
+        ? `Khớp ${pool.length} câu trong ngân hàng — đề sẽ gồm ${targetCount} câu.`
+        : 'Không có câu nào khớp bộ lọc hiện tại.';
+      $('btnStartQuiz').disabled = pool.length === 0;
+    }
+
+    // START QUIZ
+    function buildQuestionInstance(q, shuffleOptions) {
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const finalOpts = shuffleOptions ? shuffleArr(indexed) : indexed;
+      return {
+        ...q,
+        renderedOptions: finalOpts.map(o => o.text),
+        correctIndex: finalOpts.findIndex(o => o.isCorrect)
+      };
+    }
+
+    function startQuiz(customQuestions = null, forcedMode = null) {
+      const mode = forcedMode || state.config.mode;
+      let pool = customQuestions || getFilteredPool();
+      if (pool.length === 0) {
+        showToast('Không có câu hỏi nào để bắt đầu.');
+        return;
+      }
+      if (state.config.shuffle || customQuestions) {
+        pool = shuffleArr(pool);
+      }
+      const limit = customQuestions ? pool.length : Math.min(pool.length, state.config.count);
+      const selected = pool.slice(0, limit).map(q => buildQuestionInstance(q, state.config.shuffle));
+
+      if (state.quiz && state.quiz.timerId) clearInterval(state.quiz.timerId);
+
+      state.quiz = {
+        mode,
+        questions: selected,
+        currentIndex: 0,
+        userAnswers: new Array(selected.length).fill(null),
+        flagged: new Array(selected.length).fill(false),
+        startTime: Date.now(),
+        remainingSec: selected.length * 60,
+        timerId: null,
+        finished: false
+      };
+
+      if (mode === 'exam') {
+        $('timerBox').classList.remove('hidden');
+        $('timerBox').classList.add('flex');
+        $('timerDisplay').textContent = formatTime(state.quiz.remainingSec);
+        state.quiz.timerId = setInterval(() => {
+          if (!state.quiz || state.quiz.finished) return;
+          state.quiz.remainingSec--;
+          $('timerDisplay').textContent = formatTime(state.quiz.remainingSec);
+          if (state.quiz.remainingSec <= 60) {
+            $('timerBox').classList.add('animate-pulse');
+          }
+          if (state.quiz.remainingSec <= 0) {
+            clearInterval(state.quiz.timerId);
+            showToast('Hết giờ! Hệ thống tự động nộp bài.');
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        $('timerBox').classList.add('hidden');
+        $('timerBox').classList.remove('flex', 'animate-pulse');
+      }
+
+      doSwitchView('quiz');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const qz = state.quiz;
+      if (!qz) return;
+      const idx = qz.currentIndex;
+      const q = qz.questions[idx];
+      const total = qz.questions.length;
+      const meta = getChapterMeta(q.chapter);
+      const userAns = qz.userAnswers[idx];
+
+      $('quizModeBadge').textContent = qz.mode === 'exam' ? 'Thi thử bấm giờ' : 'Luyện tập';
+      $('quizModeBadge').className = qz.mode === 'exam'
+        ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700'
+        : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700';
+
+      $('quizProgressText').textContent = `Câu ${idx + 1} / ${total}`;
+      $('quizProgressBar').style.width = `${((idx + 1) / total) * 100}%`;
+
+      $('qChapterTag').textContent = `${meta.short}: ${meta.name}`;
+      $('qDiffTag').textContent = q.difficulty === 'basic' ? 'Mức độ: Cơ bản' : 'Mức độ: Vận dụng';
+      $('qDiffTag').className = q.difficulty === 'basic'
+        ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700'
+        : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800';
+
+      $('qText').textContent = q.text;
+
+      // Flag button state
+      const flagged = qz.flagged[idx];
+      $('btnFlag').className = flagged
+        ? 'px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-xs sm:text-sm font-semibold text-amber-700 transition flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5';
+
+      // Options
+      const container = $('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const lockedInPractice = qz.mode === 'practice' && userAns !== null;
+
+      q.renderedOptions.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = lockedInPractice;
+
+        let style = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800';
+        let badgeStyle = 'bg-slate-100 text-slate-600';
+
+        if (qz.mode === 'exam') {
+          if (userAns === optIdx) {
+            style = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600';
+            badgeStyle = 'bg-indigo-600 text-white';
+          }
+        } else if (lockedInPractice) {
+          if (optIdx === q.correctIndex) {
+            style = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+            badgeStyle = 'bg-emerald-600 text-white';
+          } else if (optIdx === userAns) {
+            style = 'border-rose-400 bg-rose-50 text-rose-950';
+            badgeStyle = 'bg-rose-600 text-white';
+          } else {
+            style = 'border-slate-200 bg-slate-50/70 text-slate-500 opacity-75';
+          }
+        }
+
+        btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${style}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${letters[optIdx]}</span>
+          <span class="text-sm sm:text-[15px] leading-snug font-medium">${optText}</span>
+        `;
+        btn.addEventListener('click', () => selectOption(optIdx));
+        container.appendChild(btn);
+      });
+
+      // Instant Feedback
+      const fb = $('feedbackBox');
+      if (lockedInPractice) {
+        const isRight = userAns === q.correctIndex;
+        fb.classList.remove('hidden');
+        fb.className = isRight
+          ? 'rounded-xl p-4 border border-emerald-200 bg-emerald-50/70 text-emerald-950 text-sm leading-relaxed space-y-1.5 fade-in'
+          : 'rounded-xl p-4 border border-rose-200 bg-rose-50/70 text-rose-950 text-sm leading-relaxed space-y-1.5 fade-in';
+        fb.innerHTML = `
+          <div class="font-bold flex items-center gap-2">
+            <span>${isRight ? '✓ Chính xác!' : '✗ Chưa chính xác — Giảng viên nhắc lại:'}</span>
+          </div>
+          <p class="text-slate-700">${q.explanation}</p>
+        `;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      $('btnPrevQ').disabled = idx === 0;
+      $('btnNextQ').querySelector('span').textContent = idx === total - 1 ? 'Nộp bài' : 'Câu tiếp';
+
+      renderPalette();
+      lucide.createIcons();
+    }
+
+    function selectOption(optIdx) {
+      const qz = state.quiz;
+      if (!qz || qz.finished) return;
+      if (qz.mode === 'practice' && qz.userAnswers[qz.currentIndex] !== null) return;
+      qz.userAnswers[qz.currentIndex] = optIdx;
+      renderQuizQuestion();
+    }
+
+    function renderPalette() {
+      const qz = state.quiz;
+      const grid = $('paletteGrid');
+      grid.innerHTML = '';
+      const answeredCount = qz.userAnswers.filter(a => a !== null).length;
+      $('answeredSummary').textContent = `${answeredCount}/${qz.questions.length} đã làm`;
+
+      qz.questions.forEach((q, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isCurrent = i === qz.currentIndex;
+        const ans = qz.userAnswers[i];
+        const isFlagged = qz.flagged[i];
+
+        let cls = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
+        if (ans !== null) {
+          if (qz.mode === 'practice') {
+            cls = ans === q.correctIndex
+              ? 'bg-emerald-100 border-emerald-400 text-emerald-800'
+              : 'bg-rose-100 border-rose-400 text-rose-800';
+          } else {
+            cls = 'bg-slate-200 border-slate-300 text-slate-900';
+          }
+        }
+        if (isFlagged && !isCurrent) {
+          cls = 'bg-amber-100 border-amber-400 text-amber-900';
+        }
+        if (isCurrent) {
+          cls = 'bg-indigo-600 border-indigo-600 text-white shadow-xs';
+        }
+
+        btn.className = `h-9 rounded-lg border text-xs font-bold transition relative ${cls}`;
+        btn.textContent = i + 1;
+        if (isFlagged && isCurrent) {
+          btn.innerHTML = `${i + 1}<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-amber-300"></span>`;
+        }
+        btn.addEventListener('click', () => {
+          qz.currentIndex = i;
+          renderQuizQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function confirmSubmitQuiz() {
+      const qz = state.quiz;
+      if (!qz) return;
+      const unanswered = qz.userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        openModal(
+          'Nộp bài kiểm tra?',
+          `Bạn vẫn còn ${unanswered} câu chưa trả lời. Các câu bỏ trống sẽ tính 0 điểm. Bạn có chắc muốn nộp bài không?`,
+          finishQuiz,
+          'Nộp bài ngay'
+        );
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      const qz = state.quiz;
+      if (!qz || qz.finished) return;
+      qz.finished = true;
+      if (qz.timerId) clearInterval(qz.timerId);
+
+      const elapsedSec = Math.round((Date.now() - qz.startTime) / 1000);
+      let correct = 0;
+      const chapterStats = {};
+      const missedNow = [];
+
+      qz.questions.forEach((q, i) => {
+        if (!chapterStats[q.chapter]) chapterStats[q.chapter] = { total: 0, correct: 0 };
+        chapterStats[q.chapter].total++;
+        const isRight = qz.userAnswers[i] === q.correctIndex;
+        if (isRight) {
+          correct++;
+          chapterStats[q.chapter].correct++;
+          savedData.missedIds = savedData.missedIds.filter(id => id !== q.id);
+        } else {
+          missedNow.push(q);
+          if (!savedData.missedIds.includes(q.id)) savedData.missedIds.push(q.id);
+        }
+      });
+
+      const total = qz.questions.length;
+      const scoreTen = total > 0 ? Number(((correct / total) * 10).toFixed(1)) : 0;
+
+      savedData.history.unshift({
+        date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
+        mode: qz.mode,
+        correct,
+        total,
+        scoreTen,
+        elapsedSec
+      });
+      if (savedData.history.length > 20) savedData.history.pop();
+      persistData(savedData);
+
+      // Render Results
+      $('resScoreTen').textContent = scoreTen.toFixed(1);
+      $('resCorrectRatio').textContent = `${correct}/${total}`;
+      $('resTimeUsed').textContent = formatTime(elapsedSec);
+
+      let gradeText = 'Cần ôn tập lại';
+      let gradeCls = 'bg-rose-100 text-rose-700';
+      let comment = 'Bạn còn hổng khá nhiều kiến thức nền. Hãy xem kỹ lời giải từng câu sai bên dưới rồi bấm "Làm lại các câu sai ngay".';
+      if (scoreTen >= 8.5) {
+        gradeText = 'Xuất sắc';
+        gradeCls = 'bg-emerald-100 text-emerald-700';
+        comment = 'Rất vững bản chất vật lí! Bạn đã làm chủ tốt các khái niệm và công thức cốt lõi.';
+      } else if (scoreTen >= 7.0) {
+        gradeText = 'Khá tốt';
+        gradeCls = 'bg-sky-100 text-sky-700';
+        comment = 'Nền tảng khá ổn, chỉ còn một vài chi tiết vận dụng hoặc bẫy khái niệm cần rà soát lại.';
+      } else if (scoreTen >= 5.0) {
+        gradeText = 'Trung bình';
+        gradeCls = 'bg-amber-100 text-amber-800';
+        comment = 'Bạn nắm được ý chính nhưng dễ nhầm khi sang bài toán suy luận. Hãy tập trung ôn các chương có tỉ lệ thấp.';
+      }
+      $('resGradeBadge').textContent = gradeText;
+      $('resGradeBadge').className = `inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ${gradeCls}`;
+      $('resComment').textContent = comment;
+
+      // Chapter bars
+      const bars = $('resChapterBars');
+      bars.innerHTML = '';
+      Object.keys(chapterStats).map(Number).sort((a, b) => a - b).forEach(chId => {
+        const st = chapterStats[chId];
+        const pct = Math.round((st.correct / st.total) * 100);
+        const meta = getChapterMeta(chId);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-700">${meta.short}: ${meta.name}</span>
+            <span class="text-slate-900">${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+        `;
+        bars.appendChild(row);
+      });
+
+      // Retry missed button
+      if (missedNow.length > 0) {
+        $('btnRetryMissed').classList.remove('hidden');
+        $('btnRetryMissed').onclick = () => {
+          const rawMissed = missedNow.map(mq => QUESTION_BANK.find(b => b.id === mq.id)).filter(Boolean);
+          startQuiz(rawMissed, 'practice');
+        };
+      } else {
+        $('btnRetryMissed').classList.add('hidden');
+      }
+
+      state.reviewFilter = 'all';
+      renderReviewList();
+      doSwitchView('results');
+    }
+
+    function renderReviewList() {
+      const qz = state.quiz;
+      if (!qz) return;
+
+      document.querySelectorAll('.rev-filter').forEach(btn => {
+        const active = btn.dataset.reviewFilter === state.reviewFilter;
+        btn.className = active
+          ? 'rev-filter px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs'
+          : 'rev-filter px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      });
+
+      const list = $('reviewList');
+      list.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const items = qz.questions.map((q, i) => ({
+        q,
+        idx: i,
+        userAns: qz.userAnswers[i],
+        flagged: qz.flagged[i],
+        isRight: qz.userAnswers[i] === q.correctIndex
+      })).filter(item => {
+        if (state.reviewFilter === 'wrong') return !item.isRight;
+        if (state.reviewFilter === 'flagged') return item.flagged;
+        return true;
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Không có câu hỏi nào trong mục lọc này.</div>`;
+        return;
+      }
+
+      items.forEach(({ q, idx, userAns, flagged, isRight }) => {
+        const meta = getChapterMeta(q.chapter);
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-4 space-y-3 ${isRight ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isRight ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                Câu ${idx + 1} · ${isRight ? 'Đúng' : (userAns === null ? 'Bỏ trống' : 'Sai')}
+              </span>
+              <span class="text-xs text-slate-500 font-medium">${meta.short}</span>
+              ${flagged ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Đã đánh dấu</span>' : ''}
+            </div>
+          </div>
+          <div class="text-sm font-bold text-slate-900">${q.text}</div>
+          <div class="space-y-1.5 text-xs sm:text-sm">
+            ${!isRight && userAns !== null ? `<div class="text-rose-700"><strong>Bạn chọn (${letters[userAns]}):</strong> ${q.renderedOptions[userAns]}</div>` : ''}
+            <div class="text-emerald-700"><strong>Đáp án đúng (${letters[q.correctIndex]}):</strong> ${q.renderedOptions[q.correctIndex]}</div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 border border-slate-200/80 rounded-lg p-3 leading-relaxed">
+            <strong class="text-indigo-700">Giải thích:</strong> ${q.explanation}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // RENDER FORMULAS
+    function renderFormulas(query = '') {
+      const container = $('formulaContainer');
+      container.innerHTML = '';
+      const qLower = query.trim().toLowerCase();
+
+      FORMULAS.forEach(group => {
+        const matched = group.items.filter(it =>
+          !qLower ||
+          it.name.toLowerCase().includes(qLower) ||
+          it.eq.toLowerCase().includes(qLower) ||
+          group.chapter.toLowerCase().includes(qLower)
+        );
+        if (matched.length === 0) return;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3';
+        card.innerHTML = `
+          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg ${group.badge}">${group.chapter}</span>
+          <div class="divide-y divide-slate-100">
+            ${matched.map(it => `
+              <div class="py-2.5 first:pt-1 last:pb-0">
+                <div class="text-xs font-semibold text-slate-500 mb-1">${it.name}</div>
+                <div class="font-mono text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100 overflow-x-auto">${it.eq}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.children.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Không tìm thấy công thức phù hợp với "${query}".</div>`;
+      }
+    }
+
+    // RENDER HISTORY
+    function renderHistory() {
+      const list = $('historyList');
+      list.innerHTML = '';
+      if (savedData.history.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-slate-400 flex justify-center"><i data-lucide="clipboard-list" class="w-10 h-10"></i></div>
+            <div class="font-bold text-slate-800">Chưa có lượt làm bài nào</div>
+            <p class="text-sm text-slate-500">Hoàn thành bài kiểm tra đầu tiên để hệ thống ghi nhận điểm số và câu cần ôn.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      savedData.history.forEach((h, i) => {
+        const badgeCls = h.scoreTen >= 8 ? 'bg-emerald-100 text-emerald-700' : h.scoreTen >= 5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700';
+        const row = document.createElement('div');
+        row.className = 'bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl font-extrabold text-sm flex items-center justify-center ${badgeCls}">${h.scoreTen.toFixed(1)}</div>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Lần #${savedData.history.length - i} · ${h.mode === 'exam' ? 'Thi thử bấm giờ' : 'Luyện tập'}</div>
+              <div class="text-xs text-slate-500">${h.date} · Thời gian ${formatTime(h.elapsedSec)}</div>
+            </div>
+          </div>
+          <div class="text-sm font-bold text-slate-700">Đúng ${h.correct}/${h.total} câu</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // EVENT LISTENERS
+    $('btnLogoHome').addEventListener('click', () => switchView('home'));
+    $('navHome').addEventListener('click', () => switchView('home'));
+    $('navFormulas').addEventListener('click', () => switchView('formulas'));
+    $('navHistory').addEventListener('click', () => switchView('history'));
+
+    document.querySelectorAll('.mode-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.config.mode = card.dataset.mode;
+        renderHome();
+      });
+    });
+
+    $('btnToggleAllChapters').addEventListener('click', () => {
+      state.config.chapters = state.config.chapters.length === CHAPTERS.length
+        ? [1]
+        : CHAPTERS.map(c => c.id);
+      renderHome();
+    });
+
+    $('selectCount').addEventListener('change', (e) => {
+      state.config.count = Number(e.target.value);
+      renderHome();
+    });
+    $('selectDifficulty').addEventListener('change', (e) => {
+      state.config.difficulty = e.target.value;
+      renderHome();
+    });
+    $('chkShuffle').addEventListener('change', (e) => {
+      state.config.shuffle = e.target.checked;
+    });
+
+    $('btnStartQuiz').addEventListener('click', () => startQuiz());
+    $('btnStartWeak').addEventListener('click', () => {
+      const weakQs = QUESTION_BANK.filter(q => savedData.missedIds.includes(q.id));
+      startQuiz(weakQs, 'practice');
+    });
+
+    $('btnExitQuiz').addEventListener('click', () => switchView('home'));
+    $('btnSubmitQuiz').addEventListener('click', confirmSubmitQuiz);
+    $('btnFlag').addEventListener('click', () => {
+      if (!state.quiz) return;
+      state.quiz.flagged[state.quiz.currentIndex] = !state.quiz.flagged[state.quiz.currentIndex];
+      renderQuizQuestion();
+    });
+    $('btnPrevQ').addEventListener('click', () => {
+      if (state.quiz && state.quiz.currentIndex > 0) {
+        state.quiz.currentIndex--;
+        renderQuizQuestion();
+      }
+    });
+    $('btnNextQ').addEventListener('click', () => {
+      if (!state.quiz) return;
+      if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+        state.quiz.currentIndex++;
+        renderQuizQuestion();
+      } else {
+        confirmSubmitQuiz();
+      }
+    });
+
+    $('btnNewQuizFromRes').addEventListener('click', () => {
+      state.quiz = null;
+      doSwitchView('home');
+    });
+
+    document.querySelectorAll('.rev-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.reviewFilter;
+        renderReviewList();
+      });
+    });
+
+    $('formulaSearch').addEventListener('input', (e) => renderFormulas(e.target.value));
+
+    $('btnClearHistory').addEventListener('click', () => {
+      openModal(
+        'Xóa toàn bộ tiến độ?',
+        'Lịch sử điểm số và danh sách các câu từng làm sai sẽ bị xóa vĩnh viễn trên trình duyệt này.',
+        () => {
+          savedData = { history: [], missedIds: [] };
+          persistData(savedData);
+          renderHistory();
+          showToast('Đã xóa dữ liệu tiến độ.');
+        },
+        'Xóa hết'
+      );
+    });
+
+    $('modalCancel').addEventListener('click', closeModal);
+    $('modalConfirm').addEventListener('click', () => {
+      const fn = state.modalAction;
+      closeModal();
+      if (typeof fn === 'function') fn();
+    });
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'quiz' || !state.quiz || state.quiz.finished) return;
+      if (!$('modalOverlay').classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        selectOption(key.charCodeAt(0) - 97);
+      } else if (e.key === 'ArrowRight') {
+        if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+          state.quiz.currentIndex++;
+          renderQuizQuestion();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.quiz.currentIndex > 0) {
+          state.quiz.currentIndex--;
+          renderQuizQuestion();
+        }
+      }
+    });
+
+    // Init
+    renderHome();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
