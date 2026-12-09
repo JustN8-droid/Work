@@ -72,6 +72,9 @@
         <button id="navHistory" type="button" class="nav-btn px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">
           Tiến độ
         </button>
+        <button id="navLeaderboard" type="button" class="nav-btn px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          Xếp hạng
+        </button>
         <button id="navAdmin" type="button" class="nav-btn hidden px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-bold transition text-rose-700 bg-rose-50 hover:bg-rose-100 whitespace-nowrap">
           Quản trị
         </button>
@@ -134,6 +137,10 @@
         <button id="btnCloseAccountModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
+      </div>
+
+      <div id="accountGateNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+        🔒 <strong>Yêu cầu tài khoản:</strong> Bạn cần tạo tài khoản hoặc đăng nhập để bắt đầu làm bài thi và lưu kết quả.
       </div>
 
       <!-- Current Active Profile -->
@@ -238,6 +245,20 @@
             <div class="text-xs text-indigo-200">Câu cần ôn lại</div>
           </div>
         </div>
+      </div>
+
+      <!-- GUEST LOGIN REQUIREMENT BANNER -->
+      <div id="guestGateBanner" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/90 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="lock" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="text-sm font-extrabold text-amber-950">Yêu cầu đăng nhập / tạo tài khoản để làm bài</div>
+            <div class="text-xs text-amber-800 mt-0.5">Bạn có thể xem Lý thuyết và Công thức tự do, nhưng cần tạo tài khoản học viên trước khi làm đề thi hoặc luyện tập.</div>
+          </div>
+        </div>
+        <button id="btnGuestBannerLogin" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shrink-0">
+          Tạo tài khoản / Đăng nhập
+        </button>
       </div>
 
       <!-- PRESET EXAM SETS -->
@@ -643,6 +664,28 @@
     </section>
 
     <!-- VIEW 6: ADMIN DASHBOARD -->
+    <section id="viewLeaderboard" class="hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-2xl p-6 text-white shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold mb-2">
+              <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+              Bảng Xếp Hạng Học Viên
+            </span>
+            <h2 class="text-2xl font-extrabold">Bảng Vàng Thành Tích Vật Lí 1</h2>
+            <p class="text-xs sm:text-sm text-amber-50 mt-1">Xếp hạng theo Điểm trung bình (thang 10), số lượt làm bài và tốc độ hoàn thành của các tài khoản trên thiết bị.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 bg-white/15 p-1 rounded-xl text-xs font-bold">
+            <button type="button" data-lb-filter="all" class="lb-filter-btn px-3 py-1.5 rounded-lg bg-white text-orange-700 shadow-xs">Tất cả</button>
+            <button type="button" data-lb-filter="exam" class="lb-filter-btn px-3 py-1.5 rounded-lg text-white hover:bg-white/10">Thi thử</button>
+            <button type="button" data-lb-filter="practice" class="lb-filter-btn px-3 py-1.5 rounded-lg text-white hover:bg-white/10">Luyện tập</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="leaderboardContent" class="space-y-5"></div>
+    </section>
+
     <section id="viewAdmin" class="hidden fade-in space-y-6">
       <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-rose-950 rounded-2xl p-6 text-white shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -655,13 +698,26 @@
             <p class="text-xs sm:text-sm text-slate-300 mt-1">Xem chi tiết điểm số, thời gian làm bài, từng câu đúng/sai của tất cả tài khoản và gộp file kết quả học viên.</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button id="btnAdminToggleCreate" type="button" class="px-3 py-2 rounded-xl bg-violet-500 hover:bg-violet-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>+ Tạo tài khoản</span>
+            </button>
             <button id="btnAdminChangePass" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
               Đổi mật khẩu Admin
             </button>
             <label class="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              <span>Nhập bài học viên (.json)</span>
+              <span>Nhập bài (.json)</span>
               <input id="inputAdminImportUser" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btnAdminExportAllDb" type="button" class="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Sao lưu lớp (.json)</span>
+            </button>
+            <label class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i>
+              <span>Khôi phục lớp</span>
+              <input id="inputAdminImportAllDb" type="file" accept=".json,application/json" class="hidden" />
             </label>
             <button id="btnAdminExportCsv" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
@@ -691,6 +747,31 @@
         </div>
       </div>
 
+      <!-- Admin Create Account Modal -->
+      <div id="adminCreateUserBox" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Tạo tài khoản mới (Quyền Admin)</h3>
+            <button id="btnAdminCloseCreate" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="space-y-2.5">
+            <input id="admNewUsername" type="text" placeholder="Tên đăng nhập / MSSV (VD: sv01)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <input id="admNewFullname" type="text" placeholder="Họ và tên (VD: Nguyễn Văn A)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <input id="admNewPassword" type="text" placeholder="Mật khẩu (có thể để trống)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <select id="admNewRole" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-semibold">
+              <option value="student">Học viên</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button id="btnAdminCancelCreate" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>
+            <button id="btnAdminSubmitCreate" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition">Tạo tài khoản ngay</button>
+          </div>
+        </div>
+      </div>
+
       <!-- User List & Inspector Split -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left: User Directory -->
@@ -715,7 +796,10 @@
                 <p id="admSelMeta" class="text-xs text-slate-500 mt-0.5"></p>
               </div>
               <div class="flex flex-wrap gap-1.5">
+                <button id="btnAdmRenameUser" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">Đổi tên</button>
                 <button id="btnAdmResetPw" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">Đổi mật khẩu</button>
+                <button id="btnAdmToggleLock" type="button" class="px-3 py-1.5 rounded-lg border border-amber-200 hover:bg-amber-50 text-xs font-semibold text-amber-800">Khóa TK</button>
+                <button id="btnAdmToggleRole" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-200 hover:bg-indigo-50 text-xs font-semibold text-indigo-700">Cấp Admin</button>
                 <button id="btnAdmClearHist" type="button" class="px-3 py-1.5 rounded-lg border border-amber-200 hover:bg-amber-50 text-xs font-semibold text-amber-800">Xóa lịch sử</button>
                 <button id="btnAdmDeleteUser" type="button" class="px-3 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-xs font-semibold text-rose-700">Xóa tài khoản</button>
               </div>
@@ -735,6 +819,8 @@
                 <div class="text-[11px] text-slate-500">Tổng thời gian</div>
               </div>
             </div>
+
+            <div id="admSelChapterStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
 
             <div class="space-y-2.5">
               <h4 class="text-xs font-bold uppercase tracking-wide text-slate-500">Lịch sử bài làm &amp; Chi tiết câu trả lời</h4>
@@ -769,9 +855,12 @@
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button id="btnToggleAiSettings" type="button" title="Cấu hình Gemini API Key (tùy chọn)"
+          <button id="btnToggleAiSettings" type="button" title="Cấu hình Gemini API Key (tùy chọn)" style="display:none"
             class="p-2 rounded-lg hover:bg-white/15 transition text-white">
             <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button id="btnClearAiChat" type="button" title="Xóa lịch sử chat của tài khoản này" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white text-[11px] font-bold">
+            Xóa chat
           </button>
           <button id="btnCloseAiDrawer" type="button" title="Đóng"
             class="p-2 rounded-lg hover:bg-white/15 transition text-white">
@@ -780,19 +869,23 @@
         </div>
       </div>
 
-      <!-- Optional Gemini API Settings Panel -->
+      <!-- Optional Gemini API / Proxy Settings Panel -->
       <div id="aiSettingsPanel" class="hidden px-4 py-3 bg-slate-50 border-b border-slate-200 space-y-2.5">
-        <div class="text-xs font-bold text-slate-800">Kết nối Gemini API trực tiếp (Tùy chọn)</div>
+        <div class="text-xs font-bold text-slate-800">Kết nối Google Gemini 3.5 Flash</div>
         <p class="text-[11px] text-slate-600 leading-relaxed">
-          Mặc định Trợ lí AI đã chạy miễn phí ngay trên trình duyệt cho cả 240 câu trong sách. Nếu muốn hỏi đáp tự do nâng cao bằng <strong>Gemini 2.5 Flash</strong>, dán API Key tại đây (chỉ lưu trên trình duyệt của bạn):
+          Dán <strong>Link Cloudflare Worker Proxy</strong> (để mọi sinh viên dùng chung không cần key) hoặc <strong>Gemini API Key cá nhân</strong> (lấy miễn phí tại <code>aistudio.google.com/apikey</code>):
         </p>
-        <div class="flex items-center gap-2">
-          <input id="inputGeminiKey" type="password" placeholder="AIza..."
-            class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button id="btnSaveGeminiKey" type="button"
-            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">Lưu</button>
-          <button id="btnClearGeminiKey" type="button"
-            class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition shrink-0">Xóa</button>
+        <div class="space-y-1.5">
+          <input id="inputGeminiProxy" type="url" placeholder="Link Worker Proxy (VD: https://gemini-proxy.ten-ban.workers.dev)"
+            class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="flex items-center gap-2">
+            <input id="inputGeminiKey" type="password" placeholder="Hoặc Gemini API Key (AIza...)"
+              class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btnSaveGeminiKey" type="button"
+              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">Lưu</button>
+            <button id="btnClearGeminiKey" type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition shrink-0">Xóa</button>
+          </div>
         </div>
       </div>
 
@@ -1234,12 +1327,14 @@
         : `${prof.history.length} lượt thi · ${prof.missedIds.length} câu cần ôn lại`;
       $('btnLogoutGuest').classList.toggle('hidden', prof.username === 'guest');
       $('navAdmin').classList.toggle('hidden', !isAdminUser());
+      if ($('guestGateBanner')) $('guestGateBanner').classList.toggle('hidden', prof.username !== 'guest');
     }
 
-    function openAccountModal(tab = 'login') {
+    function openAccountModal(tab = 'login', showGateNotice = false) {
       updateAccountHeader();
       renderSavedAccountsList();
       switchAccountTab(tab);
+      if ($('accountGateNotice')) $('accountGateNotice').classList.toggle('hidden', !showGateNotice);
       $('accountModal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1329,7 +1424,7 @@
 
     function doSwitchView(target) {
       state.view = target;
-      ['viewHome', 'viewQuiz', 'viewResults', 'viewTheory', 'viewFormulas', 'viewHistory', 'viewAdmin'].forEach(id => {
+      ['viewHome', 'viewQuiz', 'viewResults', 'viewTheory', 'viewFormulas', 'viewHistory', 'viewLeaderboard', 'viewAdmin'].forEach(id => {
         $(id).classList.add('hidden');
       });
       const map = {
@@ -1339,6 +1434,7 @@
         theory: 'viewTheory',
         formulas: 'viewFormulas',
         history: 'viewHistory',
+        leaderboard: 'viewLeaderboard',
         admin: 'viewAdmin'
       };
       $(map[target]).classList.remove('hidden');
@@ -1354,7 +1450,7 @@
           btn.classList.add('text-slate-600', 'hover:bg-slate-100');
         }
       });
-      const navMap = { home: 'navHome', theory: 'navTheory', formulas: 'navFormulas', history: 'navHistory' };
+      const navMap = { home: 'navHome', theory: 'navTheory', formulas: 'navFormulas', history: 'navHistory', leaderboard: 'navLeaderboard' };
       if (navMap[target]) {
         const activeBtn = $(navMap[target]);
         activeBtn.classList.add('bg-indigo-50', 'text-indigo-700');
@@ -1365,6 +1461,7 @@
       if (target === 'theory') renderTheoryView();
       if (target === 'formulas') renderFormulas($('formulaSearch').value);
       if (target === 'history') renderHistory();
+      if (target === 'leaderboard') renderLeaderboard();
       if (target === 'admin') renderAdminDashboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
@@ -1545,6 +1642,17 @@
     }
 
     function startQuiz(customQuestions, forcedMode = null, customTitle = '', customTimeSec = null) {
+      const curProf = getCurrentProfile();
+      if (curProf.username === 'guest') {
+        const hasStudents = Object.values(accountsDB.profiles).some(p => p.username !== 'guest' && p.role !== 'admin');
+        showToast('Vui lòng tạo tài khoản hoặc đăng nhập để bắt đầu làm bài!');
+        openAccountModal(hasStudents ? 'login' : 'register', true);
+        return;
+      }
+      if (curProf.locked) {
+        showToast('Tài khoản của bạn đang bị Quản trị viên tạm khóa!');
+        return;
+      }
       const mode = forcedMode || state.config.mode;
       if (!customQuestions || customQuestions.length === 0) {
         showToast('Không có câu hỏi nào để bắt đầu.');
@@ -1774,6 +1882,7 @@
             b.textContent = opt.lbl;
             b.addEventListener('click', () => {
               if (locked) return;
+              if (!Array.isArray(qz.userAnswers[idx])) qz.userAnswers[idx] = [null, null, null, null];
               qz.userAnswers[idx][sIdx] = opt.val;
               renderQuizQuestion();
             });
@@ -1920,7 +2029,8 @@
     function retryPracticeQuestion(idx) {
       const qz = state.quiz;
       if (!qz || qz.mode !== 'practice' || qz.finished) return;
-      qz.userAnswers[idx] = null;
+      const qObj = qz.questions[idx];
+      qz.userAnswers[idx] = (qObj && qObj.type === 'tf') ? [null, null, null, null] : null;
       qz.checkedMap[idx] = false;
       renderQuizQuestion();
       if (qz.questions[idx] && qz.questions[idx].type === 'short') {
@@ -2268,7 +2378,9 @@
       container.innerHTML = '';
       const qLower = query.trim().toLowerCase();
 
-      FORMULAS.forEach(group => {
+      const isGuest = getCurrentProfile().username === 'guest';
+      FORMULAS.forEach((group, gIdx) => {
+        if (isGuest && gIdx > 1) return;
         const matched = group.items.filter(it =>
           !qLower ||
           it.name.toLowerCase().includes(qLower) ||
@@ -2304,6 +2416,17 @@
         container.appendChild(card);
       });
 
+      if (isGuest) {
+        const lockCard = document.createElement('div');
+        lockCard.className = 'col-span-full rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 text-center space-y-2.5';
+        lockCard.innerHTML = `
+          <div class="text-sm font-extrabold text-amber-950">🔒 Chế độ Khách chỉ xem được Hằng số &amp; Công thức Phần I</div>
+          <p class="text-xs text-amber-800">Tạo tài khoản học viên miễn phí để mở khóa toàn bộ công thức Phần II (Nhiệt học), Phần III (Điện trường) và Phần IV (Từ trường).</p>
+          <button type="button" class="guest-unlock-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Tạo tài khoản / Đăng nhập ngay</button>
+        `;
+        lockCard.querySelector('.guest-unlock-btn').addEventListener('click', () => requireAccountForFeature());
+        container.appendChild(lockCard);
+      }
       if (container.children.length === 0) {
         container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Không tìm thấy công thức phù hợp với "${query}".</div>`;
       } else {
@@ -2320,6 +2443,17 @@
 
       const list = $('historyList');
       list.innerHTML = '';
+      if (prof.username === 'guest') {
+        list.innerHTML = `
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-6 text-center space-y-3">
+            <div class="text-sm font-extrabold text-amber-950">🔒 Tiến độ học tập chỉ dành cho tài khoản đã đăng nhập</div>
+            <p class="text-xs text-amber-800">Tạo tài khoản học viên để lưu lịch sử làm bài, theo dõi điểm số và ôn lại các câu từng sai.</p>
+            <button type="button" class="guest-unlock-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Tạo tài khoản / Đăng nhập</button>
+          </div>
+        `;
+        list.querySelector('.guest-unlock-btn').addEventListener('click', () => requireAccountForFeature());
+        return;
+      }
       if (prof.history.length === 0) {
         list.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
@@ -2351,6 +2485,108 @@
     }
 
     // =========================================================================
+    // LEADERBOARD
+    let leaderboardFilter = 'all';
+    function renderLeaderboard() {
+      const wrap = $('leaderboardContent');
+      if (!wrap) return;
+      document.querySelectorAll('.lb-filter-btn').forEach(b => {
+        const act = b.dataset.lbFilter === leaderboardFilter;
+        b.className = act
+          ? 'lb-filter-btn px-3 py-1.5 rounded-lg bg-white text-orange-700 shadow-xs'
+          : 'lb-filter-btn px-3 py-1.5 rounded-lg text-white hover:bg-white/10';
+      });
+
+      const cur = getCurrentProfile();
+      if (cur.username === 'guest') {
+        wrap.innerHTML = `
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-6 text-center space-y-3">
+            <div class="text-sm font-extrabold text-amber-950">🔒 Tạo tài khoản để xem Bảng Xếp Hạng</div>
+            <p class="text-xs text-amber-800">Đăng nhập hoặc tạo tài khoản học viên để tham gia đua top điểm số và theo dõi thứ hạng của bạn.</p>
+            <button type="button" class="guest-unlock-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Tạo tài khoản / Đăng nhập</button>
+          </div>
+        `;
+        wrap.querySelector('.guest-unlock-btn').addEventListener('click', () => requireAccountForFeature());
+        return;
+      }
+
+      const students = Object.values(accountsDB.profiles)
+        .filter(u => u.username !== 'guest' && u.role !== 'admin' && !u.locked)
+        .map(u => {
+          const hist = (u.history || []).filter(h => leaderboardFilter === 'all' || h.mode === leaderboardFilter);
+          const count = hist.length;
+          const avg = count > 0 ? hist.reduce((s, h) => s + Number(h.scoreTen || 0), 0) / count : 0;
+          const best = count > 0 ? Math.max(...hist.map(h => Number(h.scoreTen || 0))) : 0;
+          const totalSec = hist.reduce((s, h) => s + (h.elapsedSec || 0), 0);
+          return { username: u.username, fullname: u.fullname, count, avg, best, totalSec };
+        })
+        .sort((a, b) => (b.avg - a.avg) || (b.count - a.count) || (a.totalSec - b.totalSec));
+
+      if (students.length === 0) {
+        wrap.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Chưa có tài khoản học viên nào để xếp hạng.</div>`;
+        return;
+      }
+
+      const medals = ['🥇', '🥈', '🥉'];
+      const top3 = students.slice(0, 3);
+      const podiumHtml = top3.map((s, idx) => {
+        const ring = idx === 0 ? 'border-amber-400 bg-amber-50/50' : idx === 1 ? 'border-slate-300 bg-slate-50/70' : 'border-orange-300 bg-orange-50/40';
+        const isMe = s.username === cur.username;
+        return `
+          <div class="rounded-2xl border-2 ${ring} p-4 shadow-xs text-center space-y-1.5">
+            <div class="text-2xl">${medals[idx]}</div>
+            <div class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(s.fullname)} ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">Bạn</span>' : ''}</div>
+            <div class="text-[11px] text-slate-500">@${escapeHtml(s.username)}</div>
+            <div class="text-xl font-black text-indigo-600">${s.count > 0 ? s.avg.toFixed(2) : '—'} <span class="text-xs font-semibold text-slate-500">đ</span></div>
+            <div class="text-[11px] text-slate-600">${s.count} lượt · Cao nhất: ${s.count > 0 ? s.best.toFixed(2) : '—'}đ</div>
+          </div>
+        `;
+      }).join('');
+
+      const rowsHtml = students.map((s, idx) => {
+        const isMe = s.username === cur.username;
+        return `
+          <tr class="${isMe ? 'bg-indigo-50/70 font-bold' : 'hover:bg-slate-50'} border-t border-slate-100">
+            <td class="px-3 py-2.5 text-center font-extrabold text-slate-700">${idx < 3 ? medals[idx] : idx + 1}</td>
+            <td class="px-3 py-2.5">
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(s.fullname)} ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white ml-1">Bạn</span>' : ''}</div>
+              <div class="text-[11px] text-slate-500">@${escapeHtml(s.username)}</div>
+            </td>
+            <td class="px-3 py-2.5 text-center font-extrabold text-indigo-600">${s.count > 0 ? s.avg.toFixed(2) : '—'}</td>
+            <td class="px-3 py-2.5 text-center text-xs text-slate-700">${s.count > 0 ? s.best.toFixed(2) : '—'}</td>
+            <td class="px-3 py-2.5 text-center text-xs text-slate-700">${s.count}</td>
+            <td class="px-3 py-2.5 text-right text-xs text-slate-500">${formatMinutesShort(s.totalSec)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${podiumHtml}</div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                <th class="px-3 py-2.5 text-center w-12">Hạng</th>
+                <th class="px-3 py-2.5">Học viên</th>
+                <th class="px-3 py-2.5 text-center">Điểm TB</th>
+                <th class="px-3 py-2.5 text-center">Cao nhất</th>
+                <th class="px-3 py-2.5 text-center">Lượt làm</th>
+                <th class="px-3 py-2.5 text-right">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.lb-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        leaderboardFilter = btn.dataset.lbFilter;
+        renderLeaderboard();
+      });
+    });
+
     // ADMIN DASHBOARD LOGIC
     // =========================================================================
     function renderAdminDashboard() {
@@ -2421,8 +2657,8 @@
       $('adminDetailEmpty').classList.add('hidden');
       $('adminDetailPanel').classList.remove('hidden');
 
-      $('admSelName').textContent = `${u.fullname} (@${u.username})`;
-      $('admSelMeta').textContent = `${u.role === 'admin' ? 'Quản trị viên' : 'Học viên'} · Mật khẩu: ${u.password ? 'Đã đặt' : 'Không đặt'} · ${u.missedIds.length} câu yếu`;
+      $('admSelName').textContent = `${u.fullname} (@${u.username})${u.locked ? ' [ĐÃ KHÓA]' : ''}`;
+      $('admSelMeta').textContent = `${u.role === 'admin' ? 'Quản trị viên' : 'Học viên'} · ${u.locked ? 'Đang bị khóa' : 'Đang hoạt động'} · Mật khẩu: ${u.password ? 'Đã đặt' : 'Không đặt'} · ${u.missedIds.length} câu yếu`;
 
       const attCount = u.history.length;
       const avg = attCount > 0 ? (u.history.reduce((s, h) => s + Number(h.scoreTen || 0), 0) / attCount).toFixed(2) : '—';
@@ -2432,8 +2668,27 @@
       $('admSelAvg').textContent = avg;
       $('admSelTime').textContent = formatMinutesShort(sec);
 
-      $('btnAdmDeleteUser').classList.toggle('hidden', u.username === 'guest' || u.username === 'admin');
+      const isSys = (u.username === 'guest' || u.username === 'admin');
+      $('btnAdmDeleteUser').classList.toggle('hidden', isSys);
+      $('btnAdmToggleLock').classList.toggle('hidden', isSys);
+      $('btnAdmToggleRole').classList.toggle('hidden', isSys);
+      $('btnAdmRenameUser').classList.toggle('hidden', u.username === 'guest');
       $('btnAdmResetPw').classList.toggle('hidden', u.username === 'guest');
+      $('btnAdmToggleLock').textContent = u.locked ? 'Mở khóa TK' : 'Khóa TK';
+      $('btnAdmToggleRole').textContent = u.role === 'admin' ? 'Hạ về Học viên' : 'Cấp Admin';
+
+      // Chapter accuracy stats for selected user
+      const chStatsEl = $('admSelChapterStats');
+      if (chStatsEl) {
+        const chMap = { 1: { e: 0, m: 0 }, 2: { e: 0, m: 0 }, 3: { e: 0, m: 0 }, 4: { e: 0, m: 0 } };
+        u.history.forEach(h => (h.details || []).forEach(d => {
+          if (chMap[d.chapter]) { chMap[d.chapter].e += (d.earned || 0); chMap[d.chapter].m += (d.maxW || 0); }
+        }));
+        chStatsEl.innerHTML = [1, 2, 3, 4].map(cid => {
+          const pct = chMap[cid].m > 0 ? Math.round((chMap[cid].e / chMap[cid].m) * 100) + '%' : '—';
+          return `<div class="p-2 rounded-xl bg-slate-50 border border-slate-100 text-center"><div class="text-xs font-extrabold text-slate-900">${pct}</div><div class="text-[10px] text-slate-500">Phần ${['I','II','III','IV'][cid-1]}</div></div>`;
+        }).join('');
+      }
 
       const hList = $('admSelHistoryList');
       hList.innerHTML = '';
@@ -2457,9 +2712,16 @@
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${scoreCls}">${Number(h.scoreTen).toFixed(2)} đ</span>
             ${Array.isArray(h.details) && h.details.length > 0 ? `<button type="button" class="toggle-det px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-slate-700">Xem bài làm</button>` : ''}
+            <button type="button" class="del-hist-item px-2 py-1 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-[11px] font-bold text-rose-600" title="Xóa lượt thi này">Xóa</button>
           </div>
         `;
         card.appendChild(header);
+        header.querySelector('.del-hist-item').addEventListener('click', () => {
+          u.history.splice(idx, 1);
+          saveAccountsDB();
+          renderAdminDashboard();
+          showToast('Đã xóa lượt làm bài.');
+        });
 
         if (Array.isArray(h.details) && h.details.length > 0) {
           const detWrap = document.createElement('div');
@@ -2510,8 +2772,15 @@
     $('navTheory').addEventListener('click', () => switchView('theory'));
     $('navFormulas').addEventListener('click', () => switchView('formulas'));
     $('navHistory').addEventListener('click', () => switchView('history'));
+    $('navLeaderboard').addEventListener('click', () => switchView('leaderboard'));
     $('navAdmin').addEventListener('click', () => switchView('admin'));
     $('btnAccount').addEventListener('click', () => openAccountModal('login'));
+    if ($('btnGuestBannerLogin')) {
+      $('btnGuestBannerLogin').addEventListener('click', () => {
+        const hasStudents = Object.values(accountsDB.profiles).some(p => p.username !== 'guest' && p.role !== 'admin');
+        openAccountModal(hasStudents ? 'login' : 'register', false);
+      });
+    }
     $('btnCloseAccountModal').addEventListener('click', closeAccountModal);
 
     document.querySelectorAll('.acc-tab').forEach(btn => {
@@ -2562,6 +2831,10 @@
       const prof = accountsDB.profiles[u];
       if (!prof || u === 'guest') {
         showToast('Không tìm thấy tài khoản này.');
+        return;
+      }
+      if (prof.locked) {
+        showToast('Tài khoản này đã bị Quản trị viên tạm khóa!');
         return;
       }
       if (prof.password && prof.password !== pw) {
@@ -2644,6 +2917,113 @@
     });
 
     $('adminSearchUser').addEventListener('input', renderAdminDashboard);
+
+    $('btnAdminToggleCreate').addEventListener('click', () => {
+      $('adminCreateUserBox').classList.remove('hidden');
+      lucide.createIcons();
+      if ($('admNewUsername')) $('admNewUsername').focus();
+    });
+    $('btnAdminCloseCreate').addEventListener('click', () => {
+      $('adminCreateUserBox').classList.add('hidden');
+    });
+    if ($('btnAdminCancelCreate')) {
+      $('btnAdminCancelCreate').addEventListener('click', () => $('adminCreateUserBox').classList.add('hidden'));
+    }
+    $('adminCreateUserBox').addEventListener('click', (e) => {
+      if (e.target === $('adminCreateUserBox')) $('adminCreateUserBox').classList.add('hidden');
+    });
+    $('btnAdminSubmitCreate').addEventListener('click', () => {
+      const u = ($('admNewUsername').value || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
+      const f = ($('admNewFullname').value || '').trim();
+      const pw = $('admNewPassword').value || '';
+      const role = $('admNewRole').value === 'admin' ? 'admin' : 'student';
+      if (!u || u.length < 2 || u === 'guest' || u === 'admin') {
+        showToast('Tên đăng nhập không hợp lệ (cần ≥ 2 ký tự, khác guest/admin).');
+        return;
+      }
+      if (!f) { showToast('Hãy nhập họ và tên.'); return; }
+      if (accountsDB.profiles[u]) { showToast('Tên đăng nhập đã tồn tại!'); return; }
+      accountsDB.profiles[u] = { username: u, fullname: f, role, password: pw, locked: false, history: [], missedIds: [] };
+      saveAccountsDB();
+      $('admNewUsername').value = '';
+      $('admNewFullname').value = '';
+      $('admNewPassword').value = '';
+      $('adminCreateUserBox').classList.add('hidden');
+      state.adminSelectedUser = u;
+      renderAdminDashboard();
+      showToast(`Đã tạo tài khoản ${f} (@${u})!`);
+    });
+
+    $('btnAdmRenameUser').addEventListener('click', () => {
+      const u = accountsDB.profiles[state.adminSelectedUser];
+      if (!u || u.username === 'guest') return;
+      openAdminInputModal(`Đổi tên cho @${u.username}`, 'Nhập họ và tên hiển thị mới.', (val) => {
+        if (!val.trim()) return;
+        u.fullname = val.trim();
+        saveAccountsDB();
+        updateAccountHeader();
+        renderAdminDashboard();
+        showToast(`Đã đổi tên thành ${u.fullname}.`);
+      });
+    });
+
+    $('btnAdmToggleLock').addEventListener('click', () => {
+      const u = accountsDB.profiles[state.adminSelectedUser];
+      if (!u || u.username === 'guest' || u.username === 'admin') return;
+      u.locked = !u.locked;
+      saveAccountsDB();
+      renderAdminDashboard();
+      showToast(u.locked ? `Đã khóa tài khoản @${u.username}.` : `Đã mở khóa tài khoản @${u.username}.`);
+    });
+
+    $('btnAdmToggleRole').addEventListener('click', () => {
+      const u = accountsDB.profiles[state.adminSelectedUser];
+      if (!u || u.username === 'guest' || u.username === 'admin') return;
+      u.role = u.role === 'admin' ? 'student' : 'admin';
+      saveAccountsDB();
+      renderAdminDashboard();
+      showToast(u.role === 'admin' ? `Đã cấp quyền Admin cho @${u.username}.` : `Đã hạ @${u.username} về Học viên.`);
+    });
+
+    $('btnAdminExportAllDb').addEventListener('click', () => {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), db: accountsDB }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vatli1_toan_bo_lop_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Đã xuất toàn bộ dữ liệu lớp (.json)!');
+    });
+
+    $('inputAdminImportAllDb').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const incoming = parsed.db && parsed.db.profiles ? parsed.db.profiles : null;
+          if (!incoming) throw new Error('Invalid DB');
+          let cnt = 0;
+          Object.values(incoming).forEach(p => {
+            if (!p || !p.username || p.username === 'guest' || p.username === 'admin') return;
+            accountsDB.profiles[p.username] = p;
+            cnt++;
+          });
+          saveAccountsDB();
+          renderAdminDashboard();
+          showToast(`Đã khôi phục/gộp ${cnt} tài khoản vào hệ thống!`);
+        } catch (err) {
+          showToast('File sao lưu lớp không hợp lệ.');
+        }
+      };
+      reader.readAsText(f);
+      e.target.value = '';
+    });
 
     $('btnAdminChangePass').addEventListener('click', () => {
       openAdminInputModal('Đổi mật khẩu Admin', 'Nhập mật khẩu mới cho tài khoản quản trị viên (@admin).', (val) => {
@@ -2893,6 +3273,8 @@
     // =========================================================================
     // TRỢ LÍ AI VẬT LÍ 1 (SMART BUILT-IN TUTOR + OPTIONAL GEMINI API)
     // =========================================================================
+    const DEFAULT_GEMINI_PROXY_URL = 'https://geminivatly1.namm72653.workers.dev'; // Cloudflare Worker Proxy kết nối Google Gemini 3.5 Flash
+    const AI_PROXY_STORAGE = 'vatli1_gemini_proxy_url';
     const AI_KEY_STORAGE = 'vatli1_gemini_api_key';
     const aiState = {
       open: false,
@@ -2902,6 +3284,15 @@
       history: []
     };
 
+    function getStoredProxyUrl() {
+      try { return (localStorage.getItem(AI_PROXY_STORAGE) || DEFAULT_GEMINI_PROXY_URL || '').trim(); } catch (e) { return DEFAULT_GEMINI_PROXY_URL; }
+    }
+    function saveStoredProxyUrl(val) {
+      try {
+        if (val) localStorage.setItem(AI_PROXY_STORAGE, val.trim());
+        else localStorage.removeItem(AI_PROXY_STORAGE);
+      } catch (e) {}
+    }
     function getStoredGeminiKey() {
       try { return (localStorage.getItem(AI_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
     }
@@ -2912,13 +3303,58 @@
       } catch (e) {}
     }
     function updateAiModeBadge() {
+      const hasProxy = !!getStoredProxyUrl();
       const hasKey = !!getStoredGeminiKey();
-      $('aiModeSubtitle').textContent = hasKey
-        ? 'Đã kết nối Gemini 2.5 Flash (có dự phòng cục bộ)'
+      $('aiModeSubtitle').textContent = (hasProxy || hasKey)
+        ? 'Google Gemini 3.5 Flash · Sẵn sàng'
         : 'Trợ lí thông minh tích hợp sẵn (240 câu + công thức)';
     }
 
-    function appendAiBubble(role, text) {
+    function renderAiFormattedMessage(el, rawText) {
+      const text = String(rawText || '');
+      const mathBlocks = [];
+      let safe = text.replace(/\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$/g, (m) => {
+        const idx = mathBlocks.length;
+        mathBlocks.push(m);
+        return `@@MATH_${idx}@@`;
+      });
+      safe = escapeHtml(safe);
+      safe = safe.replace(/^\s*---+\s*$/gm, '<hr class="my-2 border-slate-200">');
+      safe = safe.replace(/^\s*#{1,4}\s+(.+)$/gm, '<div class="font-extrabold text-slate-900 mt-2 mb-0.5">$1</div>');
+      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/^\s*[\*\-]\s+/gm, '• ');
+      safe = safe.replace(/@@MATH_(\d+)@@/g, (_, idx) => mathBlocks[Number(idx)] || '');
+      el.innerHTML = safe;
+      renderMathIn(el);
+    }
+
+    function getAccountAiHistory() {
+      const prof = getCurrentProfile();
+      if (!Array.isArray(prof.aiHistory)) prof.aiHistory = [];
+      return prof.aiHistory;
+    }
+
+    function saveAccountAiMessage(role, text) {
+      const prof = getCurrentProfile();
+      if (!Array.isArray(prof.aiHistory)) prof.aiHistory = [];
+      prof.aiHistory.push({ role, text, ts: Date.now() });
+      if (prof.aiHistory.length > 40) prof.aiHistory = prof.aiHistory.slice(-40);
+      saveAccountsDB();
+    }
+
+    function renderStoredAiChat() {
+      const wrap = $('aiMessages');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const hist = getAccountAiHistory();
+      if (hist.length === 0) {
+        appendAiBubble('assistant', 'Chào bạn! Mình là Trợ lí AI Vật Lí Đại Cương 1. Bạn có thể bấm các nút gợi ý bên dưới hoặc gõ bất kỳ câu hỏi nào (VD: "Gợi ý cách làm", "Tại sao ý c sai?", "Đổi đơn vị bài này", "Định luật Gauss là gì?").', false);
+      } else {
+        hist.forEach(item => appendAiBubble(item.role, item.text, false));
+      }
+    }
+
+    function appendAiBubble(role, text, persist = false) {
       const wrap = $('aiMessages');
       const row = document.createElement('div');
       row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
@@ -2926,11 +3362,15 @@
       bubble.className = role === 'user'
         ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 text-white px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-xs'
         : 'max-w-[92%] rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-xs';
-      bubble.textContent = text;
+      if (role === 'user') {
+        bubble.textContent = text;
+      } else {
+        renderAiFormattedMessage(bubble, text);
+      }
       row.appendChild(bubble);
       wrap.appendChild(row);
-      renderMathIn(bubble);
       wrap.scrollTop = wrap.scrollHeight;
+      if (persist) saveAccountAiMessage(role, text);
       return bubble;
     }
 
@@ -2948,7 +3388,23 @@
       renderMathIn(bar);
     }
 
+    function requireAccountForFeature(msg = 'Vui lòng tạo tài khoản học viên hoặc đăng nhập để sử dụng tính năng này!') {
+      const cur = getCurrentProfile();
+      if (cur.username === 'guest') {
+        const hasStudents = Object.values(accountsDB.profiles).some(p => p.username !== 'guest' && p.role !== 'admin');
+        showToast(msg);
+        openAccountModal(hasStudents ? 'login' : 'register', true);
+        return false;
+      }
+      if (cur.locked) {
+        showToast('Tài khoản của bạn đang bị Quản trị viên tạm khóa!');
+        return false;
+      }
+      return true;
+    }
+
     function openAiTutor(questionObj = null, allowReveal = true) {
+      if (!requireAccountForFeature('Tạo tài khoản học viên để mở khóa Trợ lí AI Vật Lí 1!')) return;
       aiState.open = true;
       if (questionObj) {
         aiState.currentQuestion = questionObj;
@@ -2956,7 +3412,9 @@
       }
       updateAiModeBadge();
       updateAiContextUI();
+      renderStoredAiChat();
       $('aiDrawerBackdrop').classList.remove('hidden');
+      if ($('inputGeminiProxy')) $('inputGeminiProxy').value = '';
       $('inputGeminiKey').value = getStoredGeminiKey();
       if ($('aiMessages').children.length === 0) {
         appendAiBubble('assistant',
@@ -3467,6 +3925,7 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
     }
 
     function detectPartIntent(norm) {
+      if (/\b(?:cau|bai)\s*\d+/.test(norm)) return null;
       const partPatterns = [
         { id: 1, re: /(?:chuong|phan)\s*(?:1|i)\b|co hoc\b/ },
         { id: 2, re: /(?:chuong|phan)\s*(?:2|ii)\b|nhiet hoc\b/ },
@@ -3562,9 +4021,9 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
         const pMap = { '1': 1, 'i': 1, '2': 2, 'ii': 2, '3': 3, 'iii': 3, '4': 4, 'iv': 4 };
         const partNum = pMap[pm[1]];
         let wantedType = null;
-        if (normMsg.includes('tu luan')) wantedType = 'short';
-        else if (normMsg.includes('dung sai')) wantedType = 'tf';
-        else if (normMsg.includes('trac nghiem')) wantedType = 'mcq';
+        if (normMsg.includes('tu luan') || /\b[1-4][\s.]*3\b/.test(normMsg)) wantedType = 'short';
+        else if (normMsg.includes('dung sai') || /\b[1-4][\s.]*2\b/.test(normMsg)) wantedType = 'tf';
+        else if (normMsg.includes('trac nghiem') || /\b[1-4][\s.]*1\b/.test(normMsg)) wantedType = 'mcq';
 
         const cands = QUESTION_BANK.filter(x => {
           if (x.chapter !== partNum) return false;
@@ -3594,6 +4053,7 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
     }
 
     function formatQuestionSolutionReply(q) {
+      if (q) aiState.lastQuestion = q;
       if (q.type === 'mcq') {
         const correctText = q.renderedOptions ? q.renderedOptions[q.correctIndex] : q.options[q.answer];
         return `Lời giải chi tiết (${q.sourceLabel}):\n• Đáp án đúng: ${correctText}\n• Giải thích: ${q.explanation}`;
@@ -3611,12 +4071,15 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
       const tokens = tokenizeMeaningful(norm);
       const q = aiState.currentQuestion;
 
-      // 0. Greetings / small talk
-      if (/^(xin chao|chao|hello|hi|alo|cam on|thank|thanks|ok|hay qua)$/.test(norm)) {
+      // 0. Greetings / identity / small talk
+      if (/^(xin chao|chao|hello|hi|alo|cam on|thank|thanks|ok|hay qua|ten|ban ten gi|ten gi|ban la ai|ai vay)$/.test(norm)) {
         if (norm.includes('cam on') || norm.includes('thank')) {
           return 'Không có gì đâu! Cần giải bài nào, xem công thức chương nào hay kiểm tra lại kiến thức phần nào cứ nhắn mình ngay nhé.';
         }
-        return 'Chào bạn! Mình là Trợ lí AI Vật Lí Đại Cương 1. Bạn có thể hỏi tự do bất kì điều gì: công thức từng chương (VD: "Công thức chương 4"), giải thích khái niệm, đổi đơn vị, mẹo tránh bẫy thi, hoặc hỏi trực tiếp câu bài tập bất kì trong 240 câu sách!';
+        if (norm.includes('ten') || norm.includes('la ai') || norm.includes('ai vay')) {
+          return 'Mình là **Trợ lí AI Vật Lí Đại Cương 1**! Mình hỗ trợ giải thích bản chất 4 phần (Cơ – Nhiệt – Điện – Từ), tra công thức, giải chi tiết 340 câu bài tập và đổi đơn vị SI cho bạn.';
+        }
+        return 'Chào bạn! Mình là Trợ lí AI Vật Lí Đại Cương 1. Bạn có thể hỏi tự do bất kì điều gì: công thức từng chương (VD: "Công thức chương 4"), giải thích khái niệm, đổi đơn vị, mẹo tránh bẫy thi, hoặc hỏi trực tiếp câu bài tập bất kì!';
       }
 
       // 1. Asking about a specific TF statement (ý a, b, c, d) of current linked question
@@ -3676,6 +4139,49 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
         if (norm.includes('giai thich') || norm.includes('dap an') || norm.includes('loi giai') || norm.includes('tai sao')) {
           return formatQuestionSolutionReply(q);
         }
+      }
+
+      // 3b. User pasted part of the attached question or its sourceLabel (e.g. "Phần III · 3.2 · Câu 7")
+      if (q && !norm.includes('cong thuc')) {
+        const qNormText = stripVi(q.text + ' ' + (q.statements ? q.statements.map(s => s.text).join(' ') : ''));
+        const qNormSrc = stripVi(q.sourceLabel || '');
+        const overlapCount = tokens.filter(t => t.length >= 3 && qNormText.includes(t)).length;
+        const pastedSnippet = norm.length >= 12 && (qNormText.includes(norm) || qNormSrc.includes(norm));
+        const asksSameNum = /\bcau\s*(\d+)/.test(norm) && qNormSrc.includes(norm.match(/\bcau\s*\d+/)[0]);
+        if (pastedSnippet || asksSameNum || overlapCount >= 3) {
+          if (q.type === 'tf' && q.statements) {
+            let bestSt = null, bestStHits = 0;
+            for (const st of q.statements) {
+              const stNorm = stripVi(st.text);
+              const hits = tokens.filter(t => t.length >= 3 && stNorm.includes(t)).length;
+              if (hits > bestStHits) { bestStHits = hits; bestSt = st; }
+            }
+            if (bestSt && bestStHits >= 3 && overlapCount < 5) {
+              return `Phân tích ý ${bestSt.key}) "${bestSt.text}":\n• Kết luận: ${bestSt.answer ? 'ĐÚNG' : 'SAI'}\n• Giải thích: ${bestSt.explanation}`;
+            }
+          }
+          return formatQuestionSolutionReply(q);
+        }
+      }
+
+      // 3c. Explicit workbook/extra question lookup ONLY when user explicitly cites "câu N" / "bài N"
+      const explicitQRef = /\b(?:cau|bai)\s*\d+/.test(norm);
+      if (explicitQRef) {
+        const directQ = searchWorkbookQuestion(norm, tokens);
+        if (directQ) {
+          aiState.lastQuestion = directQ;
+          return `Mình tìm thấy bài khớp trong ngân hàng (${directQ.sourceLabel}):\n• ${directQ.text}\n\n${formatQuestionSolutionReply(directQ)}`;
+        }
+      }
+
+      // 3d. Follow-up on the previously discussed question ("Cách làm cho bài trên ấy", "Trình bày rõ các bước cho tôi")
+      const targetQ = q || aiState.lastQuestion;
+      const isFollowUpOnLastQ = targetQ && (
+        norm.includes('bai tren') || norm.includes('cau tren') || norm.includes('cac buoc') ||
+        norm.includes('cach lam') || norm.includes('trinh bay') || norm.includes('chi tiet hon')
+      );
+      if (isFollowUpOnLastQ) {
+        return formatQuestionSolutionReply(targetQ);
       }
 
       // 4. Part / Chapter level queries ("Công thức của chương 4", "Tóm tắt phần 2", "Tất cả công thức")
@@ -3742,14 +4248,16 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
         return formatQuestionSolutionReply(q);
       }
       if (q) {
-        return `Với ${q.sourceLabel}, bạn có thể:\n• Bấm "💡 Gợi ý từng bước" hoặc "📖 Giải thích chi tiết"\n• Hỏi theo chương/chủ đề như "Công thức chương ${q.chapter}", "Đổi đơn vị bài này", "Bẫy hay gặp phần ${q.chapter}"\n• Hoặc gắn Gemini API Key ở biểu tượng ⚙️ góc trên nếu muốn AI giải bài ngoài giáo trình.`;
+        return `Với ${q.sourceLabel}, bạn có thể:\n• Bấm "💡 Gợi ý từng bước" hoặc "📖 Giải thích chi tiết"\n• Hỏi theo chương/chủ đề như "Công thức chương ${q.chapter}", "Đổi đơn vị bài này", "Bẫy hay gặp phần ${q.chapter}"`;
       }
-      return `Mình chưa bắt đúng từ khóa cụ thể trong câu "${userMsg.trim()}", nhưng mình có thể trả lời ngay nếu bạn nêu rõ hơn theo một trong các hướng sau:\n• **Công thức theo chương**: "Công thức chương 1", "Công thức chương 2", "Công thức chương 3", "Công thức chương 4", hoặc "Tất cả công thức"\n• **Giải thích bản chất**: "Nguyên lí I/II", "Định lí Gauss vỏ cầu", "Lực Lorentz", "Định luật Lenz", "Lăn không trượt"\n• **Tra bài tập trong sách**: "Câu 14 tự luận phần 3" hoặc gõ cụm từ trong đề bài\n• **Đổi đơn vị nhanh**: "Đổi 72 km/h sang m/s", "27 độ C sang K"\n(Mẹo: Nhập Gemini API Key ở biểu tượng ⚙️ góc trên để mở khóa trò chuyện AI không giới hạn mọi chủ đề ngoài sách!)`;
+
+      return `Mình chưa bắt đúng từ khóa cụ thể trong câu "${userMsg.trim()}", nhưng mình có thể trả lời ngay nếu bạn nêu rõ hơn theo một trong các hướng sau:\n• **Công thức theo chương**: "Công thức chương 1", "Công thức chương 2", "Công thức chương 3", "Công thức chương 4", hoặc "Tất cả công thức"\n• **Giải thích bản chất**: "Nguyên lí I/II", "Định lí Gauss vỏ cầu", "Lực Lorentz", "Định luật Lenz", "Lăn không trượt"\n• **Tra bài tập trong sách**: "Câu 14 tự luận phần 3" hoặc gõ cụm từ trong đề bài\n• **Đổi đơn vị nhanh**: "Đổi 72 km/h sang m/s", "27 độ C sang K"`;
     }
 
     async function callGeminiApiIfConfigured(userMsg) {
+      const proxyUrl = getStoredProxyUrl();
       const apiKey = getStoredGeminiKey();
-      if (!apiKey) return null;
+      if (!proxyUrl && !apiKey) return null;
       const q = aiState.currentQuestion;
       let contextText = 'Sinh viên đang ôn thi môn Vật Lí Đại Cương 1 (gồm 4 phần: Cơ học, Nhiệt học, Điện trường, Từ trường & Cảm ứng điện từ).';
       if (q) {
@@ -3762,23 +4270,46 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
           contextText += `\nĐáp số chuẩn: ${q.displayAnswer}\nLời giải chuẩn: ${q.explanation}`;
         }
       }
-      const systemPrompt = `Bạn là gia sư Vật Lí Đại Cương 1 thân thiện, trả lời tự do, toàn diện, dễ hiểu cho người mới nhưng vẫn chính xác tuyệt đối. Dùng tiếng Việt, công thức toán bọc trong $...$ hoặc $$...$$ (chuẩn LaTeX, không dùng ký tự Unicode · ² ³ μ bên trong $...$). Dùng bảng hằng số chuẩn trang 2: g = 9,81 m/s^2, R = 8,31 J/(mol.K), k = 9e9, e = 1,6e-19 C, m_e = 9,11e-31 kg. Nếu sinh viên hỏi chủ đề tự do (như "công thức chương 4", "khí lí tưởng"), hãy trả lời đầy đủ, rõ ràng thay vì ép vào câu hỏi đang mở. Ngữ cảnh:\n${contextText}`;
+      const systemPrompt = `Bạn là gia sư Vật Lí Đại Cương 1 thân thiện, trả lời tự do, toàn diện, dễ hiểu cho người mới nhưng vẫn chính xác tuyệt đối. Dùng tiếng Việt, trình bày gọn gàng (không dùng ### hay ---), công thức toán bọc trong $...$ hoặc $$...$$ (chuẩn LaTeX, không dùng ký tự Unicode · ² ³ μ bên trong $...$). Dùng bảng hằng số chuẩn trang 2: g = 9,81 m/s^2, R = 8,31 J/(mol.K), k = 9e9, e = 1,6e-19 C, m_e = 9,11e-31 kg. Nếu sinh viên hỏi chủ đề tự do, hãy trả lời đầy đủ, rõ ràng. Ngữ cảnh:\n${contextText}`;
 
+      const recentHist = getAccountAiHistory().slice(-6).map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+      const contents = [...recentHist, { role: 'user', parts: [{ text: userMsg }] }];
+
+      aiState.lastError = '';
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const endpoint = proxyUrl
+          ? proxyUrl
+          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             system_instruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-            generationConfig: { temperature: 0.3, maxOutputTokens: 900 }
+            contents,
+            generationConfig: { temperature: 0.3, maxOutputTokens: 4096 }
           })
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+          let errDetail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson?.error?.message) errDetail += `: ${errJson.error.message.slice(0, 120)}`;
+          } catch (_) {}
+          aiState.lastError = errDetail;
+          return null;
+        }
         const data = await res.json();
         const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        return txt ? txt.trim() : null;
+        if (!txt) {
+          aiState.lastError = 'Gemini trả về rỗng';
+          return null;
+        }
+        return txt.trim();
       } catch (e) {
+        aiState.lastError = 'Không kết nối được tới máy chủ AI (CORS/mạng)';
         return null;
       }
     }
@@ -4386,7 +4917,12 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
 
     document.querySelectorAll('.theory-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        theoryState.activeTab = btn.dataset.theoryTab;
+        const targetTab = btn.dataset.theoryTab;
+        if (getCurrentProfile().username === 'guest' && targetTab !== 'roadmap') {
+          requireAccountForFeature('Chế độ Khách chỉ xem được Bản đồ tổng quan. Tạo tài khoản để mở khóa toàn bộ Lý thuyết & Cách giải!');
+          return;
+        }
+        theoryState.activeTab = targetTab;
         renderTheoryView();
       });
     });
@@ -4400,15 +4936,15 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
       if (!clean || aiState.busy) return;
       aiState.busy = true;
       $('aiChatInput').value = '';
-      appendAiBubble('user', clean);
-      const typingBubble = appendAiBubble('assistant', 'Đang phân tích câu hỏi...');
+      appendAiBubble('user', clean, true);
+      const typingBubble = appendAiBubble('assistant', 'Đang phân tích câu hỏi...', false);
 
       let reply = await callGeminiApiIfConfigured(clean);
       if (!reply) {
         reply = buildLocalAiReply(clean);
       }
-      typingBubble.textContent = reply;
-      renderMathIn(typingBubble);
+      renderAiFormattedMessage(typingBubble, reply);
+      saveAccountAiMessage('assistant', reply);
       $('aiMessages').scrollTop = $('aiMessages').scrollHeight;
       aiState.busy = false;
     }
@@ -4431,18 +4967,31 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
       $('aiSettingsPanel').classList.toggle('hidden');
     });
     $('btnSaveGeminiKey').addEventListener('click', () => {
+      const px = $('inputGeminiProxy') ? $('inputGeminiProxy').value.trim() : '';
       const k = $('inputGeminiKey').value.trim();
+      saveStoredProxyUrl(px);
       saveStoredGeminiKey(k);
       updateAiModeBadge();
       $('aiSettingsPanel').classList.add('hidden');
-      showToast(k ? 'Đã lưu Gemini API Key!' : 'Đã xóa API Key, dùng Trợ lí AI tích hợp sẵn.');
+      showToast((px || k) ? 'Đã lưu cấu hình Google Gemini!' : 'Đã chuyển về Trợ lí AI tích hợp sẵn.');
     });
     $('btnClearGeminiKey').addEventListener('click', () => {
+      if ($('inputGeminiProxy')) $('inputGeminiProxy').value = '';
       $('inputGeminiKey').value = '';
+      saveStoredProxyUrl('');
       saveStoredGeminiKey('');
       updateAiModeBadge();
       showToast('Đã chuyển về Trợ lí AI tích hợp sẵn.');
     });
+    if ($('btnClearAiChat')) {
+      $('btnClearAiChat').addEventListener('click', () => {
+        const prof = getCurrentProfile();
+        prof.aiHistory = [];
+        saveAccountsDB();
+        renderStoredAiChat();
+        showToast('Đã xóa lịch sử trò chuyện AI của tài khoản này.');
+      });
+    }
     $('btnClearAiContext').addEventListener('click', () => {
       aiState.currentQuestion = null;
       updateAiContextUI();
