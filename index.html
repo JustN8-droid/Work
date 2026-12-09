@@ -1700,6 +1700,17 @@
           eP.textContent = q.explanation;
           fb.appendChild(tDiv);
           fb.appendChild(eP);
+          if (!isRight) {
+            const retryWrap = document.createElement('div');
+            retryWrap.className = 'pt-1';
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs';
+            retryBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại câu này';
+            retryBtn.addEventListener('click', () => retryPracticeQuestion(idx));
+            retryWrap.appendChild(retryBtn);
+            fb.appendChild(retryWrap);
+          }
         }
       } else if (q.type === 'tf') {
         $('shortcutHint').textContent = 'Chọn Đúng hoặc Sai cho cả 4 ý a, b, c, d (Thang điểm: 0,1 / 0,25 / 0,5 / 1,0đ)';
@@ -1804,9 +1815,20 @@
           const pts = TF_SCORE_TABLE[rightCnt];
           fb.classList.remove('hidden');
           fb.className = rightCnt === 4
-            ? 'rounded-xl p-3.5 border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm font-bold fade-in'
-            : 'rounded-xl p-3.5 border border-amber-200 bg-amber-50 text-amber-900 text-sm font-bold fade-in';
-          fb.textContent = `Kết quả câu này: Đúng ${rightCnt}/4 ý — Đạt ${pts.toFixed(2).replace('.', ',')} / 1,00 điểm (chuẩn THPT 2026).`;
+            ? 'rounded-xl p-3.5 border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm font-bold fade-in space-y-2'
+            : 'rounded-xl p-3.5 border border-amber-200 bg-amber-50 text-amber-900 text-sm font-bold fade-in space-y-2';
+          fb.innerHTML = '';
+          const tfResDiv = document.createElement('div');
+          tfResDiv.textContent = `Kết quả câu này: Đúng ${rightCnt}/4 ý — Đạt ${pts.toFixed(2).replace('.', ',')} / 1,00 điểm (chuẩn THPT 2026).`;
+          fb.appendChild(tfResDiv);
+          if (rightCnt < 4) {
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-xs';
+            retryBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại câu này';
+            retryBtn.addEventListener('click', () => retryPracticeQuestion(idx));
+            fb.appendChild(retryBtn);
+          }
         }
       } else if (q.type === 'short') {
         $('shortcutHint').textContent = 'Nhập đáp số (dùng dấu chấm hoặc phẩy), nhấn Enter để kiểm tra';
@@ -1873,6 +1895,17 @@
           eP.textContent = q.explanation;
           fb.appendChild(tDiv);
           fb.appendChild(eP);
+          if (!isRight) {
+            const retryWrap = document.createElement('div');
+            retryWrap.className = 'pt-1';
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs';
+            retryBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại câu này';
+            retryBtn.addEventListener('click', () => retryPracticeQuestion(idx));
+            retryWrap.appendChild(retryBtn);
+            fb.appendChild(retryWrap);
+          }
         }
       }
 
@@ -1882,6 +1915,18 @@
       renderMathIn($('viewQuiz'));
       renderPalette();
       lucide.createIcons();
+    }
+
+    function retryPracticeQuestion(idx) {
+      const qz = state.quiz;
+      if (!qz || qz.mode !== 'practice' || qz.finished) return;
+      qz.userAnswers[idx] = null;
+      qz.checkedMap[idx] = false;
+      renderQuizQuestion();
+      if (qz.questions[idx] && qz.questions[idx].type === 'short') {
+        const inp = $('shortAnswerInput');
+        if (inp) inp.focus();
+      }
     }
 
     function checkShortAnswer() {
