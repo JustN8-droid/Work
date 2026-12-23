@@ -778,6 +778,46 @@
         </div>
       </div>
 
+
+
+      <!-- Cloud Sync Status & Config Bar (Supabase / Google Sheets / Firebase) -->
+      <div id="adminCloudBar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="cloudStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
+                <span>Đồng bộ Đám mây (Supabase / Google Sheets)</span>
+                <span id="cloudStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Chưa cấu hình</span>
+              </div>
+              <p id="cloudStatusDesc" class="text-[11px] text-slate-500 mt-0.5">
+                Dán <code>SUPABASE_URL</code> và <code>SUPABASE_ANON_KEY</code> vào <code>index.html</code> (hoặc bấm <strong>Cấu hình</strong> để thử nhanh) để đồng bộ tài khoản, điểm số và góp ý giữa mọi thiết bị.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnCloudSyncNow" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Đồng bộ ngay</span>
+            </button>
+            <button id="btnCloudToggleCfg" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              Cấu hình
+            </button>
+          </div>
+        </div>
+        <div id="adminCloudCfgPanel" class="hidden pt-2 border-t border-slate-100 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="inputFirebaseUrl" type="url" placeholder="Supabase URL (https://xxx.supabase.co) hoặc Apps Script URL" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="inputSupabaseKey" type="password" placeholder="Supabase Anon/Publishable Key (bỏ trống nếu dùng Apps Script)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnSaveFirebaseUrl" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0">Lưu &amp; Kiểm tra</button>
+            <button id="btnClearFirebaseUrl" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition shrink-0">Tắt</button>
+            <span class="text-[11px] text-slate-500">Để <strong>cả nhóm bạn</strong> cùng đồng bộ, dán <code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code> vào <code>index.html</code> trên GitHub.</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Admin Create Account Modal -->
       <div id="adminCreateUserBox" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3">
@@ -1413,16 +1453,425 @@
       } catch (e) {}
       return ensureSystemProfiles({ currentUser: 'guest', profiles: {} });
     }
-    function saveAccountsDB() {
+    // =========================================================================
+    // ĐỒNG BỘ ĐÁM MÂY BẢO MẬT: SUPABASE (KHUYÊN DÙNG) / GOOGLE SHEETS / FIREBASE
+    // Dán 2 thông số từ Supabase (Project Settings -> API) vào giữa dấu nháy:
+    //   SUPABASE_URL      = 'https://xxxxxxxxxxxx.supabase.co'
+    //   SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIs...' (hoặc 'sb_publishable_...')
+    // =========================================================================
+    const SUPABASE_URL = 'https://tllqdpbpliecdiwisyor.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_oaunBYRUd_zGAXZ5XVtYsg_0o8C5iII';
+    const CLOUD_SYNC_URL = ''; // Tùy chọn nếu dùng Google Apps Script hoặc Firebase
+    const FIREBASE_DB_URL = CLOUD_SYNC_URL;
+    const FIREBASE_URL_STORAGE = 'vatli1_firebase_db_url';
+    const SUPABASE_KEY_STORAGE = 'vatli1_supabase_anon_key';
+    const cloudState = { syncing: false, lastSyncAt: null, lastError: '', tokens: {} };
+    try { cloudState.tokens = JSON.parse(sessionStorage.getItem('vatli1_cloud_tokens') || '{}') || {}; } catch (e) {}
+    function setCloudToken(username, token) {
+      if (!username) return;
+      if (token) cloudState.tokens[username] = token;
+      else delete cloudState.tokens[username];
+      try { sessionStorage.setItem('vatli1_cloud_tokens', JSON.stringify(cloudState.tokens)); } catch (e) {}
+    }
+    function getCloudToken(username) { return cloudState.tokens[username] || ''; }
+
+    function isSupabaseUrl(url) {
+      return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test((url || '').trim().replace(/\/+$/, ''));
+    }
+    function isAppsScriptUrl(url) {
+      return /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/i.test((url || '').trim().replace(/\/+$/, ''));
+    }
+    function isValidCloudUrl(raw) {
+      if (!raw || typeof raw !== 'string') return false;
+      const u = raw.trim().replace(/\/+$/, '');
+      if (isSupabaseUrl(u)) return true;
+      if (isAppsScriptUrl(u)) return true;
+      if (/^https:\/\/[a-z0-9-]+\.(?:[a-z0-9-]+\.)?(?:firebasedatabase\.app|firebaseio\.com)$/i.test(u)) return true;
+      return false;
+    }
+
+    function getSupabaseKey() {
+      let k = (SUPABASE_ANON_KEY || '').trim();
+      if (!k) {
+        try { k = (localStorage.getItem(SUPABASE_KEY_STORAGE) || '').trim(); } catch (e) {}
+      }
+      return k;
+    }
+
+    function getFirebaseUrl() {
+      let raw = (SUPABASE_URL || CLOUD_SYNC_URL || FIREBASE_DB_URL || '').trim();
+      if (!raw) {
+        try { raw = (localStorage.getItem(FIREBASE_URL_STORAGE) || '').trim(); } catch (e) {}
+      }
+      if (!raw) return '';
+      raw = raw.replace(/\/+$/, '');
+      if (isSupabaseUrl(raw) && !getSupabaseKey()) return '';
+      return isValidCloudUrl(raw) ? raw : '';
+    }
+
+    function isTokenBackend(url) {
+      return isSupabaseUrl(url) || isAppsScriptUrl(url);
+    }
+
+    async function sbRpc(fnName, params = {}) {
+      const url = getFirebaseUrl();
+      const key = getSupabaseKey();
+      const res = await fetch(`${url}/rest/v1/rpc/${fnName}`, {
+        method: 'POST',
+        headers: {
+          'apikey': key,
+          'Authorization': `Bearer ${key}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(params)
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        let msg = 'HTTP ' + res.status;
+        try { const err = safeJsonParse(text); if (err && err.message) msg = err.message; } catch (e) {}
+        throw new Error(msg);
+      }
+      return text ? safeJsonParse(text) : null;
+    }
+
+    function updateCloudStatusUI() {
+      const url = getFirebaseUrl();
+      const dot = $('cloudStatusDot');
+      const badge = $('cloudStatusBadge');
+      const desc = $('cloudStatusDesc');
+      if (!dot || !badge || !desc) return;
+      const provider = isSupabaseUrl(url) ? 'Supabase' : (isAppsScriptUrl(url) ? 'Google Sheets' : 'Firebase');
+      if (!url) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+        badge.textContent = 'Chế độ cục bộ (chưa kết nối)';
+        desc.innerHTML = 'Dán <code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code> vào <code>index.html</code> (hoặc bấm <strong>Cấu hình</strong> để thử nhanh) để đồng bộ tài khoản giữa mọi thiết bị.';
+      } else if (cloudState.lastError) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
+        badge.textContent = `Lỗi kết nối ${provider}`;
+        desc.textContent = cloudState.lastError;
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+        badge.textContent = cloudState.syncing ? `Đang đồng bộ ${provider}...` : `Đã kết nối ${provider}`;
+        const timeStr = cloudState.lastSyncAt ? ` · Cập nhật lúc ${new Date(cloudState.lastSyncAt).toLocaleTimeString('vi-VN')}` : '';
+        desc.textContent = `Đang đồng bộ bảo mật qua ${provider}${timeStr}`;
+      }
+    }
+
+    function sanitizeCloudProfile(p) {
+      if (!p || typeof p !== 'object') return null;
+      const cleanU = typeof p.username === 'string' ? p.username.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '') : '';
+      if (!cleanU || cleanU.length < 2 || cleanU === 'guest') return null;
+      return {
+        username: cleanU,
+        fullname: String(p.fullname || cleanU).slice(0, 80),
+        role: p.role === 'admin' ? 'admin' : 'student',
+        password: typeof p.password === 'string' ? (p.password.startsWith('v1$') ? p.password : hashPasswordSync(p.password)) : '',
+        locked: !!p.locked,
+        updatedAt: Number(p.updatedAt || Date.now()),
+        history: Array.isArray(p.history) ? p.history.slice(0, 500) : [],
+        missedIds: Array.isArray(p.missedIds) ? p.missedIds.slice(0, 500) : [],
+        aiHistory: Array.isArray(p.aiHistory) ? p.aiHistory.slice(-40) : []
+      };
+    }
+
+    async function gsPost(url, payload) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res;
+    }
+
+    async function cloudAuthLogin(username, plainPassword) {
+      const url = getFirebaseUrl();
+      if (!url || !isTokenBackend(url) || !username || username === 'guest') return null;
+      try {
+        let data = null;
+        if (isSupabaseUrl(url)) {
+          data = await sbRpc('vl1_login', { p_username: username, p_password: String(plainPassword || '') });
+        } else {
+          const res = await gsPost(url, { action: 'login', username, password: String(plainPassword || '') });
+          data = safeJsonParse(await res.text());
+        }
+        if (data && data.ok && data.profile) {
+          if (data.token) setCloudToken(username, data.token);
+          const clean = sanitizeCloudProfile(data.profile);
+          if (clean) {
+            if (!clean.password && plainPassword) clean.password = hashPasswordSync(plainPassword);
+            accountsDB.profiles[clean.username] = clean;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accountsDB));
+          }
+          return { ok: true, profile: clean, token: data.token || '' };
+        }
+        return { ok: false, error: (data && data.error) || 'Sai thông tin đăng nhập.' };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function cloudAuthRegister(prof, plainPassword) {
+      const url = getFirebaseUrl();
+      if (!url || !isTokenBackend(url) || !prof || !prof.username) return null;
+      try {
+        let data = null;
+        if (isSupabaseUrl(url)) {
+          data = await sbRpc('vl1_register', {
+            p_username: prof.username,
+            p_fullname: prof.fullname || prof.username,
+            p_password_hash: prof.password || hashPasswordSync(plainPassword || '')
+          });
+        } else {
+          const res = await gsPost(url, { action: 'register', profile: prof, plainPassword: String(plainPassword || '') });
+          data = safeJsonParse(await res.text());
+        }
+        if (data && data.ok) {
+          if (data.token) setCloudToken(prof.username, data.token);
+          return { ok: true, token: data.token || '' };
+        }
+        return { ok: false, error: (data && data.error) || 'Không thể đăng ký trên máy chủ.' };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function cloudPushProfile(username) {
+      const url = getFirebaseUrl();
+      if (!url || !username || username === 'guest') return false;
+      const prof = accountsDB.profiles[username];
+      if (!prof) return false;
+      prof.updatedAt = Date.now();
+      try {
+        if (isSupabaseUrl(url)) {
+          const actor = accountsDB.currentUser || username;
+          const token = getCloudToken(actor) || getCloudToken(username);
+          const data = await sbRpc('vl1_upsert_profile', { p_token: token, p_profile: prof });
+          if (data && data.ok === false) throw new Error(data.error || 'Bị từ chối quyền ghi');
+        } else if (isAppsScriptUrl(url)) {
+          const actor = accountsDB.currentUser || username;
+          const token = getCloudToken(actor) || getCloudToken(username);
+          const res = await gsPost(url, { action: 'upsertProfile', actor, token, profile: prof });
+          const data = safeJsonParse(await res.text());
+          if (data && data.ok === false) throw new Error(data.error || 'Bị từ chối quyền ghi');
+        } else {
+          const res = await fetch(`${url}/profiles/${encodeURIComponent(username)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(prof)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
+        cloudState.lastError = '';
+        cloudState.lastSyncAt = Date.now();
+        updateCloudStatusUI();
+        return true;
+      } catch (e) {
+        cloudState.lastError = 'Không thể ghi lên đám mây (' + (e.message || 'kiểm tra cấu hình / mạng') + ').';
+        updateCloudStatusUI();
+        return false;
+      }
+    }
+
+    async function cloudDeleteProfile(username) {
+      const url = getFirebaseUrl();
+      if (!url || !username || username === 'guest' || username === 'admin') return false;
+      try {
+        const actor = accountsDB.currentUser || 'admin';
+        const token = getCloudToken(actor);
+        if (isSupabaseUrl(url)) {
+          const data = await sbRpc('vl1_delete_profile', { p_token: token, p_username: username });
+          return !!(data && data.ok !== false);
+        }
+        if (isAppsScriptUrl(url)) {
+          const res = await gsPost(url, { action: 'deleteProfile', actor, token, username });
+          const data = safeJsonParse(await res.text());
+          return !!(data && data.ok !== false);
+        }
+        const res = await fetch(`${url}/profiles/${encodeURIComponent(username)}.json`, { method: 'DELETE' });
+        return res.ok;
+      } catch (e) { return false; }
+    }
+
+    async function cloudPushFeedback(fb) {
+      const url = getFirebaseUrl();
+      if (!url || !fb || !fb.id) return false;
+      try {
+        if (isSupabaseUrl(url)) {
+          const data = await sbRpc('vl1_upsert_feedback', { p_feedback: fb });
+          return !!(data && data.ok !== false);
+        }
+        if (isAppsScriptUrl(url)) {
+          await gsPost(url, { action: 'upsertFeedback', feedback: fb });
+          return true;
+        }
+        const res = await fetch(`${url}/feedbacks/${encodeURIComponent(fb.id)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fb)
+        });
+        return res.ok;
+      } catch (e) { return false; }
+    }
+
+    async function cloudDeleteFeedback(fbId) {
+      const url = getFirebaseUrl();
+      if (!url || !fbId) return false;
+      try {
+        const actor = accountsDB.currentUser || 'admin';
+        const token = getCloudToken(actor);
+        if (isSupabaseUrl(url)) {
+          const data = await sbRpc('vl1_delete_feedback', { p_token: token, p_id: fbId });
+          return !!(data && data.ok !== false);
+        }
+        if (isAppsScriptUrl(url)) {
+          const res = await gsPost(url, { action: 'deleteFeedback', actor, token, id: fbId });
+          const data = safeJsonParse(await res.text());
+          return !!(data && data.ok !== false);
+        }
+        const res = await fetch(`${url}/feedbacks/${encodeURIComponent(fbId)}.json`, { method: 'DELETE' });
+        return res.ok;
+      } catch (e) { return false; }
+    }
+
+    async function cloudFetchSingleProfile(username) {
+      const url = getFirebaseUrl();
+      if (!url || !username || username === 'guest') return null;
+      try {
+        let rawObj = null;
+        if (isSupabaseUrl(url)) {
+          const data = await sbRpc('vl1_pull', {});
+          rawObj = data && data.profiles ? data.profiles[username] : null;
+        } else if (isAppsScriptUrl(url)) {
+          const res = await fetch(`${url}?action=getProfile&username=${encodeURIComponent(username)}`, { cache: 'no-store' });
+          if (!res.ok) return null;
+          const parsed = safeJsonParse(await res.text());
+          rawObj = parsed && parsed.profile ? parsed.profile : null;
+        } else {
+          const res = await fetch(`${url}/profiles/${encodeURIComponent(username)}.json`, { cache: 'no-store' });
+          if (!res.ok) return null;
+          const text = await res.text();
+          rawObj = (text && text !== 'null') ? safeJsonParse(text) : null;
+        }
+        const clean = sanitizeCloudProfile(rawObj);
+        if (clean) {
+          const local = accountsDB.profiles[clean.username];
+          if (local && !clean.password && local.password) clean.password = local.password;
+          accountsDB.profiles[clean.username] = clean;
+          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accountsDB));
+        }
+        return clean;
+      } catch (e) { return null; }
+    }
+
+    async function cloudPullAll(silent = true) {
+      const url = getFirebaseUrl();
+      if (!url || cloudState.syncing) return false;
+      cloudState.syncing = true;
+      updateCloudStatusUI();
+      try {
+        let remoteProfiles = {};
+        let remoteFbs = {};
+        if (isSupabaseUrl(url)) {
+          const data = await sbRpc('vl1_pull', {});
+          if (!data || data.ok === false) throw new Error((data && data.error) || 'Không đọc được dữ liệu Supabase');
+          remoteProfiles = data.profiles || {};
+          remoteFbs = data.feedbacks || {};
+        } else if (isAppsScriptUrl(url)) {
+          const res = await fetch(`${url}?action=pull`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = safeJsonParse(await res.text());
+          if (!data || data.ok === false) throw new Error(data && data.error ? data.error : 'Phản hồi không hợp lệ');
+          remoteProfiles = data.profiles || {};
+          remoteFbs = data.feedbacks || {};
+        } else {
+          const [pRes, fRes] = await Promise.all([
+            fetch(`${url}/profiles.json`, { cache: 'no-store' }),
+            fetch(`${url}/feedbacks.json`, { cache: 'no-store' })
+          ]);
+          if (!pRes.ok) throw new Error('HTTP ' + pRes.status);
+          const pText = await pRes.text();
+          remoteProfiles = (pText && pText !== 'null') ? safeJsonParse(pText) : {};
+          if (fRes.ok) {
+            const fText = await fRes.text();
+            remoteFbs = (fText && fText !== 'null') ? safeJsonParse(fText) : {};
+          }
+        }
+        if (remoteProfiles && typeof remoteProfiles === 'object') {
+          Object.values(remoteProfiles).forEach(rawP => {
+            const clean = sanitizeCloudProfile(rawP);
+            if (!clean) return;
+            if (clean.username === 'admin') {
+              if (clean.password && clean.password.startsWith('v1$')) {
+                accountsDB.profiles.admin.password = clean.password;
+              }
+              return;
+            }
+            const local = accountsDB.profiles[clean.username];
+            if (local && !clean.password && local.password) {
+              clean.password = local.password;
+            }
+            if (!local || (clean.updatedAt || 0) >= (local.updatedAt || 0) || clean.history.length > (local.history || []).length) {
+              accountsDB.profiles[clean.username] = clean;
+            }
+          });
+        }
+        if (remoteFbs && typeof remoteFbs === 'object') {
+          const fbMap = new Map();
+          (accountsDB.feedbacks || []).forEach(fb => { if (fb && fb.id) fbMap.set(fb.id, fb); });
+          Object.values(remoteFbs).forEach(fb => {
+            if (fb && typeof fb.id === 'string' && typeof fb.message === 'string') {
+              fbMap.set(fb.id, fb);
+            }
+          });
+          accountsDB.feedbacks = Array.from(fbMap.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        }
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accountsDB));
+        cloudState.lastError = '';
+        cloudState.lastSyncAt = Date.now();
+        cloudState.syncing = false;
+        updateCloudStatusUI();
+        if (typeof updateAdminFeedbackDot === 'function') updateAdminFeedbackDot();
+        if (typeof state !== 'undefined') {
+          if (state.view === 'admin' && typeof renderAdminDashboard === 'function') renderAdminDashboard();
+          else if (state.view === 'leaderboard' && typeof renderLeaderboard === 'function') renderLeaderboard();
+        }
+        if (!silent && typeof showToast === 'function') showToast('Đã đồng bộ dữ liệu đám mây thành công!');
+        return true;
+      } catch (e) {
+        cloudState.syncing = false;
+        cloudState.lastError = 'Lỗi đọc dữ liệu đám mây (' + (e.message || 'kiểm tra URL/Key hoặc SQL') + ').';
+        updateCloudStatusUI();
+        if (!silent && typeof showToast === 'function') showToast(cloudState.lastError);
+        return false;
+      }
+    }
+
+    let _cloudPushTimer = null;
+    function scheduleCloudPush(username) {
+      if (!getFirebaseUrl() || !username || username === 'guest') return;
+      clearTimeout(_cloudPushTimer);
+      _cloudPushTimer = setTimeout(() => { cloudPushProfile(username); }, 350);
+    }
+
+    function saveAccountsDB(syncUsername) {
       try {
         localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accountsDB));
       } catch (e) {}
+      const targetUser = syncUsername || (accountsDB && accountsDB.currentUser);
+      if (targetUser && targetUser !== 'guest') {
+        scheduleCloudPush(targetUser);
+      }
     }
 
     let accountsDB = loadAccountsDB();
     function getCurrentProfile() {
       const u = accountsDB.currentUser || 'guest';
-      if (!accountsDB.profiles[u]) accountsDB.currentUser = 'guest';
+      if (!accountsDB.profiles[u]) setCloudToken(accountsDB.currentUser, '');
+      accountsDB.currentUser = 'guest';
       return accountsDB.profiles[accountsDB.currentUser];
     }
     function isAdminUser() {
@@ -3050,7 +3499,7 @@
       showToast('Đã đăng xuất về Chế độ Khách.');
     });
 
-    $('btnDoRegister').addEventListener('click', () => {
+    $('btnDoRegister').addEventListener('click', async () => {
       const u = $('regUsername').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
       const f = $('regFullname').value.trim();
       const pw = $('regPassword').value;
@@ -3062,11 +3511,22 @@
         showToast('Hãy nhập họ và tên hiển thị.');
         return;
       }
+      if (!accountsDB.profiles[u] && getFirebaseUrl()) {
+        await cloudFetchSingleProfile(u);
+      }
       if (accountsDB.profiles[u]) {
         showToast('Tên đăng nhập này đã tồn tại!');
         return;
       }
-      accountsDB.profiles[u] = { username: u, fullname: f.slice(0, 80), role: 'student', password: hashPasswordSync(pw), history: [], missedIds: [] };
+      const newProf = { username: u, fullname: f.slice(0, 80), role: 'student', password: hashPasswordSync(pw), updatedAt: Date.now(), history: [], missedIds: [] };
+      if (isTokenBackend(getFirebaseUrl())) {
+        const regRes = await cloudAuthRegister(newProf, pw);
+        if (regRes && !regRes.ok) {
+          showToast(regRes.error || 'Tên đăng nhập đã tồn tại hoặc bị từ chối.');
+          return;
+        }
+      }
+      accountsDB.profiles[u] = newProf;
       accountsDB.currentUser = u;
       saveAccountsDB();
       $('regUsername').value = '';
@@ -3078,9 +3538,27 @@
       showToast(`Đã tạo và đăng nhập tài khoản ${f}!`);
     });
 
-    $('btnDoLogin').addEventListener('click', () => {
+    $('btnDoLogin').addEventListener('click', async () => {
       const u = $('loginUsername').value.trim().toLowerCase();
       const pw = $('loginPassword').value;
+      const waitSec = checkLoginRateLimit(u);
+      if (waitSec > 0) {
+        showToast(`Bạn đã nhập sai quá 5 lần. Vui lòng thử lại sau ${waitSec} giây.`);
+        return;
+      }
+      let cloudVerified = false;
+      if (u && u !== 'guest' && isTokenBackend(getFirebaseUrl())) {
+        const authRes = await cloudAuthLogin(u, pw);
+        if (authRes && authRes.ok) {
+          cloudVerified = true;
+        } else if (authRes && !authRes.ok && u !== 'admin') {
+          const rec = recordLoginFailure(u);
+          showToast(authRes.error || (rec.lockUntil ? 'Nhập sai quá 5 lần! Tạm khóa 30 giây.' : 'Tên đăng nhập hoặc mật khẩu chưa chính xác!'));
+          return;
+        }
+      } else if (u && u !== 'guest' && getFirebaseUrl()) {
+        await cloudFetchSingleProfile(u);
+      }
       const prof = accountsDB.profiles[u];
       if (!prof || u === 'guest') {
         showToast('Không tìm thấy tài khoản này.');
@@ -3090,12 +3568,7 @@
         showToast('Tài khoản này đã bị Quản trị viên tạm khóa!');
         return;
       }
-      const waitSec = checkLoginRateLimit(u);
-      if (waitSec > 0) {
-        showToast(`Bạn đã nhập sai quá 5 lần. Vui lòng thử lại sau ${waitSec} giây.`);
-        return;
-      }
-      if (prof.password && !verifyPassword(prof.password, pw)) {
+      if (!cloudVerified && prof.password && !verifyPassword(prof.password, pw)) {
         const rec = recordLoginFailure(u);
         if (rec.lockUntil) {
           showToast('Nhập sai mật khẩu 5 lần liên tiếp! Tạm khóa đăng nhập 30 giây để bảo mật.');
@@ -3213,8 +3686,8 @@
       }
       if (!f) { showToast('Hãy nhập họ và tên.'); return; }
       if (accountsDB.profiles[u]) { showToast('Tên đăng nhập đã tồn tại!'); return; }
-      accountsDB.profiles[u] = { username: u, fullname: f.slice(0, 80), role, password: hashPasswordSync(pw), locked: false, history: [], missedIds: [] };
-      saveAccountsDB();
+      accountsDB.profiles[u] = { username: u, fullname: f.slice(0, 80), role, password: hashPasswordSync(pw), locked: false, updatedAt: Date.now(), history: [], missedIds: [] };
+      saveAccountsDB(u);
       $('admNewUsername').value = '';
       $('admNewFullname').value = '';
       $('admNewPassword').value = '';
@@ -3230,7 +3703,7 @@
       openAdminInputModal(`Đổi tên cho @${u.username}`, 'Nhập họ và tên hiển thị mới.', (val) => {
         if (!val.trim()) return;
         u.fullname = val.trim();
-        saveAccountsDB();
+        saveAccountsDB(u.username);
         updateAccountHeader();
         renderAdminDashboard();
         showToast(`Đã đổi tên thành ${u.fullname}.`);
@@ -3241,7 +3714,7 @@
       const u = accountsDB.profiles[state.adminSelectedUser];
       if (!u || u.username === 'guest' || u.username === 'admin') return;
       u.locked = !u.locked;
-      saveAccountsDB();
+      saveAccountsDB(u.username);
       renderAdminDashboard();
       showToast(u.locked ? `Đã khóa tài khoản @${u.username}.` : `Đã mở khóa tài khoản @${u.username}.`);
     });
@@ -3250,7 +3723,7 @@
       const u = accountsDB.profiles[state.adminSelectedUser];
       if (!u || u.username === 'guest' || u.username === 'admin') return;
       u.role = u.role === 'admin' ? 'student' : 'admin';
-      saveAccountsDB();
+      saveAccountsDB(u.username);
       renderAdminDashboard();
       showToast(u.role === 'admin' ? `Đã cấp quyền Admin cho @${u.username}.` : `Đã hạ @${u.username} về Học viên.`);
     });
@@ -3336,7 +3809,7 @@
       if (!u) return;
       openAdminInputModal(`Đặt mật khẩu cho @${u.username}`, 'Để trống nếu muốn bỏ mật khẩu của tài khoản này.', (val) => {
         u.password = hashPasswordSync(val);
-        saveAccountsDB();
+        saveAccountsDB(u.username);
         renderAdminDashboard();
         showToast(`Đã cập nhật mật khẩu cho ${u.fullname}.`);
       });
@@ -3348,7 +3821,7 @@
       openModal('Xóa lịch sử người dùng?', `Toàn bộ bài làm của "${u.fullname}" sẽ bị xóa.`, () => {
         u.history = [];
         u.missedIds = [];
-        saveAccountsDB();
+        saveAccountsDB(u.username);
         renderAdminDashboard();
         showToast('Đã xóa lịch sử người dùng.');
       }, 'Xóa lịch sử');
@@ -3358,7 +3831,9 @@
       const u = accountsDB.profiles[state.adminSelectedUser];
       if (!u || u.username === 'guest' || u.username === 'admin') return;
       openModal('Xóa tài khoản này?', `Tài khoản "${u.fullname}" (@${u.username}) và toàn bộ bài làm sẽ bị xóa vĩnh viễn.`, () => {
-        delete accountsDB.profiles[u.username];
+        const deletedU = u.username;
+        delete accountsDB.profiles[deletedU];
+        cloudDeleteProfile(deletedU);
         state.adminSelectedUser = null;
         saveAccountsDB();
         renderAdminDashboard();
@@ -6255,7 +6730,7 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
         }
         const prof = getCurrentProfile();
         if (!Array.isArray(accountsDB.feedbacks)) accountsDB.feedbacks = [];
-        accountsDB.feedbacks.push({
+        const newFb = {
           id: 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           ts: Date.now(),
           username: prof.username || 'guest',
@@ -6265,8 +6740,10 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
           questionLabel: fbState.questionLabel,
           message: msg,
           status: 'open'
-        });
+        };
+        accountsDB.feedbacks.push(newFb);
         saveAccountsDB();
+        cloudPushFeedback(newFb);
         updateAdminFeedbackDot();
         if (state.view === 'admin') renderAdminFeedbacks();
         closeFeedbackModal();
@@ -6283,6 +6760,89 @@ Mẹo: Bấm tab **Lý thuyết** trên thanh điều hướng để xem bản �
       _origRenderAdminDashboard();
       renderAdminFeedbacks();
     };
+
+
+    // Wire up Firebase Cloud Sync UI inside Admin Panel
+    if ($('btnCloudSyncNow')) {
+      $('btnCloudSyncNow').addEventListener('click', () => {
+        if (!getFirebaseUrl()) {
+          if ($('adminCloudCfgPanel')) $('adminCloudCfgPanel').classList.remove('hidden');
+          showToast('Hãy dán link Firebase Realtime Database trước để bật đồng bộ.');
+          return;
+        }
+        cloudPullAll(false);
+      });
+    }
+    if ($('btnCloudToggleCfg')) {
+      $('btnCloudToggleCfg').addEventListener('click', () => {
+        const panel = $('adminCloudCfgPanel');
+        if (!panel) return;
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden') && $('inputFirebaseUrl')) {
+          $('inputFirebaseUrl').value = getFirebaseUrl();
+          if ($('inputSupabaseKey')) $('inputSupabaseKey').value = getSupabaseKey();
+          $('inputFirebaseUrl').focus();
+        }
+      });
+    }
+    if ($('btnSaveFirebaseUrl')) {
+      $('btnSaveFirebaseUrl').addEventListener('click', async () => {
+        const raw = ($('inputFirebaseUrl').value || '').trim().replace(/\/+$/, '');
+        const sbKey = $('inputSupabaseKey') ? $('inputSupabaseKey').value.trim() : '';
+        if (!isValidCloudUrl(raw)) {
+          showToast('Link không hợp lệ! Hãy dán link Supabase (https://xxx.supabase.co) hoặc Google Apps Script.');
+          return;
+        }
+        if (isSupabaseUrl(raw) && !sbKey) {
+          showToast('Với Supabase, hãy dán thêm Anon / Publishable Key ở ô bên cạnh!');
+          return;
+        }
+        try {
+          localStorage.setItem(FIREBASE_URL_STORAGE, raw);
+          if (sbKey) localStorage.setItem(SUPABASE_KEY_STORAGE, sbKey);
+          else localStorage.removeItem(SUPABASE_KEY_STORAGE);
+        } catch (e) {}
+        if ($('adminCloudCfgPanel')) $('adminCloudCfgPanel').classList.add('hidden');
+        const ok = await cloudPullAll(false);
+        if (ok) {
+          // Push existing local student accounts up to Firebase on first connect
+          Object.values(accountsDB.profiles).forEach(p => {
+            if (p && p.username && p.username !== 'guest' && p.username !== 'admin') cloudPushProfile(p.username);
+          });
+        }
+      });
+    }
+    if ($('btnClearFirebaseUrl')) {
+      $('btnClearFirebaseUrl').addEventListener('click', () => {
+        try { localStorage.removeItem(FIREBASE_URL_STORAGE); localStorage.removeItem(SUPABASE_KEY_STORAGE); } catch (e) {}
+        if ($('inputSupabaseKey')) $('inputSupabaseKey').value = '';
+        if ($('inputFirebaseUrl')) $('inputFirebaseUrl').value = '';
+        cloudState.lastError = '';
+        updateCloudStatusUI();
+        showToast('Đã tắt đồng bộ cục bộ (nếu đã gắn FIREBASE_DB_URL trong mã nguồn thì cần xóa trong index.html).');
+      });
+    }
+
+    // Hook cloudPullAll into view switches (admin & leaderboard) and periodic refresh
+    const _origDoSwitchView = doSwitchView;
+    doSwitchView = function(target) {
+      _origDoSwitchView(target);
+      if ((target === 'admin' || target === 'leaderboard') && getFirebaseUrl()) {
+        cloudPullAll(true);
+      }
+      if (target === 'admin') updateCloudStatusUI();
+    };
+
+    // Initial cloud sync + 20s background refresh while viewing Admin or Leaderboard
+    updateCloudStatusUI();
+    if (getFirebaseUrl()) {
+      cloudPullAll(true);
+    }
+    setInterval(() => {
+      if (getFirebaseUrl() && (state.view === 'admin' || state.view === 'leaderboard')) {
+        cloudPullAll(true);
+      }
+    }, 20000);
 
     updateAdminFeedbackDot();
     updateAiModeBadge();
